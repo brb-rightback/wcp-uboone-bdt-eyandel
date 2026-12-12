@@ -175,6 +175,10 @@ public:
   };
   vector<ExtraCov> extra_cov;
   static const int extra_cov_key0 = 100;
+
+  // flux / Xs files cov_<idx>.root to read ("XsFlux" row of TLee_config.txt, e.g. 17 for the GENIE XS knobs only); empty: all
+  // of syst_cov_flux_Xs_begin ... syst_cov_flux_Xs_end
+  set<int> flux_Xs_files;
   int syst_cov_mc_stat_begin;
   int syst_cov_mc_stat_end;
 

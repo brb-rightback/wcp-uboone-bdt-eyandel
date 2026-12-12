@@ -1961,6 +1961,58 @@ double LEEana::get_kine_var(KineInfo& kine, EvalInfo& eval, PFevalInfo& pfeval, 
     }
     if (flag_reco_Np) return get_3d_bin_index(Eavail, xs::Eavail_outer_Np, muon_p.Z(), xs::pl_inner_Np, muon_p.Perp(), flag_truth_bins ? xs::truth_pt_bins_3d_Np : pt_bins_3d_Np) + 0.5;
     return get_3d_bin_index(Eavail, xs::Eavail_outer_0p, muon_p.Z(), xs::pl_inner_0p, muon_p.Perp(), flag_truth_bins ? xs::truth_pt_bins_3d_0p : pt_bins_3d_0p) + 0.5;
+  }else if (var_name == "reco_Ksum" || var_name == "reco_Np_Ksum_bin" || var_name == "reco_Kp_sub45_bin"
+            || var_name == "porlnoP_Kp" || var_name == "porlnoP_Ksum" || var_name == "porlnoP_Np_Ksum_bin"){
+    // Reco proton variables of the fake-data studies (configurations/fakedata; numucc/studies/forward_folding ff_unfold_kp.py,
+    // ff_porlmult.py, ff_rw_derive.py), for the 4-channel noPandora selection (numuCC_part_bdt_4chnoP_*):
+    //   reco_Ksum           summed range KE of the primary WireCell protons >= 45 MeV (the protons of reco_Np)
+    //   reco_Np_Ksum_bin    their count block x summed KE, bin index + 0.5: 1 proton 18 x 25 MeV from 45 (bins 0-17), 2 protons
+    //                       16 x 50 MeV from 90 (18-33), >= 3 protons 10 x 100 MeV from 135 (34-43); under- / overflow in the
+    //                       first / last bin of each block; -1 without a proton >= 45 MeV
+    //   reco_Kp_sub45_bin   leading primary WireCell proton KE (0 without a proton) in 3 bins, + 0.5: < 25, 25-35, >= 35 MeV
+    //                       (the Trk0p reco of the data-driven proton-KE function derivation)
+    //   porlnoP_Kp, porlnoP_Ksum, porlnoP_Np_Ksum_bin: the same with the PorLNp tagger of the noPandora set (as
+    //                       get_particle_0pNp_4ch_bins): the first, in the priority order LArPID (primary WireCell tracks with
+    //                       reco_larpid_pdg 2212, range KE) then LANTERN (get_lantern_KE(2212, 10)), with a proton > 45 MeV; its
+    //                       leading KE, the sum of its protons > 45 MeV, or its count block x that sum; -1 if neither tags
+    auto block_bin = [](int n, double ksum){
+      static const int nb[3] = {18, 16, 10};
+      static const double lo[3] = {45, 90, 135}, width[3] = {25, 50, 100};
+      int b = std::min(n, 3) - 1, off = 0;
+      for (int k=0; k<b; k++) off += nb[k];
+      int bin = (int)((ksum - lo[b])/width[b]);
+      return off + std::max(0, std::min(bin, nb[b]-1)) + 0.5;
+    };
+    if (var_name == "reco_Kp_sub45_bin"){
+      double KE_lead = 0;
+      int n_protons = 0;
+      get_reco_leading_proton(pfeval, space, 45, KE_lead, n_protons);
+      return (KE_lead < 25 ? 0 : KE_lead < 35 ? 1 : 2) + 0.5;
+    }
+    std::tuple<std::vector<double>,std::vector<double>,std::vector<double>,std::vector<double>> proton_KEs = get_range_proton_KE(pfeval, space, true);
+    // protons of one tagger above the threshold (>= for WireCell, > for the PorL taggers): count, summed KE, leading KE
+    auto count_sum = [](const std::vector<double>& KEs, double thr, bool inclusive, int& n, double& sum, double& lead){
+      n = 0; sum = 0; lead = 0;
+      for (size_t k=0; k<KEs.size(); k++){
+        if (inclusive ? KEs.at(k) < thr : KEs.at(k) <= thr) continue;
+        n++;
+        sum += KEs.at(k);
+        lead = std::max(lead, KEs.at(k));
+      }
+    };
+    int n = 0;
+    double sum = 0, lead = 0;
+    if (var_name == "reco_Ksum" || var_name == "reco_Np_Ksum_bin"){
+      count_sum(std::get<0>(proton_KEs), 45, true, n, sum, lead);
+      if (n == 0) return -1;
+      return (var_name == "reco_Ksum") ? sum : block_bin(n, sum);
+    }
+    count_sum(std::get<2>(proton_KEs), 45, false, n, sum, lead);   // LArPID
+    if (n == 0) count_sum(get_lantern_KE(lantern, 2212, 10, true), 45, false, n, sum, lead);   // LANTERN
+    if (n == 0) return -1;
+    if (var_name == "porlnoP_Kp") return lead;
+    if (var_name == "porlnoP_Ksum") return sum;
+    return block_bin(n, sum);
   }else if (var_name == "reco_Np" || var_name == "reco_Kp" || var_name == "reco_costhetap" || var_name == "reco_costhetamup"
          || var_name == "Kp_costhetap_bin" || var_name == "Kp_costhetamup_bin" || var_name == "Eavail_costhetamup_bin" || var_name == "Emu_costhetamup_bin"
          || var_name == "costheta_Emu_Kp_bin" || var_name == "costheta_Emu_costhetamup_bin" || var_name == "pl_pt_Kp_bin" || var_name == "pl_pt_costhetamup_bin"
@@ -2383,9 +2435,13 @@ int LEEana::get_xs_signal_no(int cut_file, std::map<TString, int>& map_cut_xs_bi
   //  24: costheta (outer) x Emu (inner) x costhetamup
   //  25: pl (outer) x pt (inner) x Kp
   //  26: pl (outer) x pt (inner) x costhetamup
+  // Summed proton KE (the fake-data studies, configurations/fakedata): the summed KE of the primary protons >= 45 MeV
+  //  27: 0p one bin ("numuCC.0p.inside"), Np in the summed KE ("numuCC.Np.inside.Ksum.le.70" ...), Kp edges + 650, 900
+  //  28: 0p | 1p | 2p | > 2p blocks x summed KE: "numuCC.1p.inside.Ksum..." (Kp edges), "numuCC.2p.inside.Ksum..."
+  //      (170 ... 470), "numuCC.gt2p.inside.Ksum..." (270 ... 650)
   // The edges of all binnings come from one grid per variable (the 1D edges; pt also 50 MeV steps), so the slices and bins
   // of different measurements line up; the slices shared with the reco binnings are in LEEana::xs.
-  if (cut_file>=2 && cut_file<=26){
+  if (cut_file>=2 && cut_file<=28){
     if (eval.truth_nuPdg!=14) return -1;
     // 1D
     static const std::vector<double> Emu_edges = {200, 250, 300, 350, 450, 550, 700, 900, 1150, 1600};
@@ -2399,6 +2455,9 @@ int LEEana::get_xs_signal_no(int cut_file, std::map<TString, int>& map_cut_xs_bi
     static const std::vector<double> costhetamup_edges = {-0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6};
     static const std::vector<double> pt_edges = {100, 200, 300, 450, 650};
     static const std::vector<double> pl_edges = {-150, 0, 75, 150, 300, 450, 625, 850, 1200, 1700};
+    static const std::vector<double> Ksum_edges = {70, 95, 120, 145, 170, 220, 270, 345, 470, 650, 900};
+    static const std::vector<double> Ksum_edges_2p = {170, 220, 270, 345, 470};
+    static const std::vector<double> Ksum_edges_gt2p = {270, 345, 470, 650};
     // multi-differential: bins in each slice (bins and slices in LEEana::xs, shared with the "_bin_t" reco variables)
     const std::vector<std::vector<double>>& Emu_bins_costheta = xs::truth_Emu_bins_costheta;
     const std::vector<std::vector<double>>& Kp_bins_costhetap = xs::truth_Kp_bins_costhetap;
@@ -2419,10 +2478,14 @@ int LEEana::get_xs_signal_no(int cut_file, std::map<TString, int>& map_cut_xs_bi
     int lead_p = -1;
     double Kp = 0;
     int n_p = 0;
+    double Ksum = 0; // summed KE of the primary protons >= 45 MeV
     for (int i=0; i<pfeval.truth_Ntrack; i++){
       if (pfeval.truth_mother[i]!=0 || pfeval.truth_pdg[i]!=2212) continue;
       double KE = pfeval.truth_startMomentum[i][3]*1000 - get_mass_MeV(2212);
-      if (KE>=45) n_p++;
+      if (KE>=45){
+        n_p++;
+        Ksum += KE;
+      }
       if (KE>Kp){
         Kp = KE;
         lead_p = i;
@@ -2450,6 +2513,13 @@ int LEEana::get_xs_signal_no(int cut_file, std::map<TString, int>& map_cut_xs_bi
                                               : get_xs_3d_bin_name(prefix, "Eavail", Eavail_true, xs::Eavail_outer_Np, "costheta", costh, xs::costheta_inner_Np, "Emu", Emuon, Emu_bins_3d_Np);
     else if (cut_file==22) bin_name = flag_0p ? get_xs_3d_bin_name(prefix, "Eavail", Eavail_true, xs::Eavail_outer_0p, "pl", muon_p.Z(), xs::pl_inner_0p, "pt", muon_p.Perp(), pt_bins_3d_0p)
                                               : get_xs_3d_bin_name(prefix, "Eavail", Eavail_true, xs::Eavail_outer_Np, "pl", muon_p.Z(), xs::pl_inner_Np, "pt", muon_p.Perp(), pt_bins_3d_Np);
+    else if (cut_file==27) bin_name = flag_0p ? TString("numuCC.0p.inside") : get_xs_bin_name("numuCC.Np.inside.Ksum", Ksum, Ksum_edges);
+    else if (cut_file==28){
+      if (flag_0p) bin_name = "numuCC.0p.inside";
+      else if (n_p==1) bin_name = get_xs_bin_name("numuCC.1p.inside.Ksum", Ksum, Kp_edges);
+      else if (n_p==2) bin_name = get_xs_bin_name("numuCC.2p.inside.Ksum", Ksum, Ksum_edges_2p);
+      else bin_name = get_xs_bin_name("numuCC.gt2p.inside.Ksum", Ksum, Ksum_edges_gt2p);
+    }
     // one bin for all 0p events, Np bins of the leading proton
     else if (flag_0p) bin_name = "numuCC.0p.inside";
     else{

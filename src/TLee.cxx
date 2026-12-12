@@ -2175,15 +2175,23 @@ void TLee::Set_Spectra_MatrixCov()
   for(size_t k=0; k<extra_cov.size(); k++) {
 	int r = extra_cov[k].replace_index;
 	if( r==0 ) continue;
-	if( r<syst_cov_flux_Xs_begin || r>syst_cov_flux_Xs_end || r>=18 || set_flux_Xs_replaced.count(r) ) {
+	if( r<syst_cov_flux_Xs_begin || r>syst_cov_flux_Xs_end || r>=18 || set_flux_Xs_replaced.count(r)
+	    || (!flux_Xs_files.empty() && !flux_Xs_files.count(r)) ) {
 	  cerr<<endl<<" ERROR: covariance file "<<extra_cov[k].file<<" replaces cov_"<<r<<".root, which is not one of the flux/Xs files "
-	      <<syst_cov_flux_Xs_begin<<" ... "<<min(syst_cov_flux_Xs_end, 17)<<" or is replaced twice"<<endl<<endl;
+	      <<syst_cov_flux_Xs_begin<<" ... "<<min(syst_cov_flux_Xs_end, 17)<<( flux_Xs_files.empty() ? "" : " read (XsFlux)" )
+	      <<" or is replaced twice"<<endl<<endl;
 	  exit(1);
 	}
 	set_flux_Xs_replaced.insert(r);
   }
 
+  if( !flux_Xs_files.empty() ) {
+	cout<<" flux/Xs files read (XsFlux):";
+	for(auto it=flux_Xs_files.begin(); it!=flux_Xs_files.end(); it++) cout<<" "<<*it;
+	cout<<endl;
+  }
   for(int idx=syst_cov_flux_Xs_begin; idx<=syst_cov_flux_Xs_end; idx++) {
+	if( !flux_Xs_files.empty() && !flux_Xs_files.count(idx) ) continue;// not selected (XsFlux row of TLee_config.txt)
 
 /*
 	int disable_BR_uncertainty_2d = 0;

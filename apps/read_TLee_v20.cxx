@@ -38,6 +38,7 @@ struct TLeeConfigGlobal {
   bool flag_lookelsewhere;      // chi2 decomposition (Plotting_singlecase) in the goodness-of-fit tests
   bool flag_file;               // TLee_config.txt was read (otherwise Configure_Lee.h values)
   vector<TLee::ExtraCov> extra_cov;// additional covariance files ("Cov" rows, switched on)
+  vector<int> flux_Xs_files;       // flux / Xs files to read ("XsFlux" row; empty: all)
 };
 
 // Bin list "1,3-6" -> 1,3,4,5,6 (global bin indices); "none" -> empty
@@ -71,6 +72,8 @@ vector<int> parse_bin_list(TString str, TString filename, int line)
 //       Cov  1  cov_18.root  frac_cov_xf_mat_18  0   Reweight_uncor      (total rate, xf_cov_matrix -r18)
 //       Cov  1  cov_xs.root  frac_cov_xf_mat_17  17  XS                  (unfolding, xs_cov_matrix -r17 instead of cov_17.root)
 //       Cov  1  cov_rw.root  frac_cov_xf_mat_18  0   Reweight_uncor      (unfolding, xs_cov_matrix -r18)
+//   and optionally which flux / Xs files cov_<idx>.root to read (default all, syst_cov_flux_Xs_begin ... _end of Configure_Lee.h):
+//                                XsFlux  list            e.g. "XsFlux 17" (GENIE XS knobs only), "XsFlux 1-13,17"
 // Rows with run 0 are skipped; "#" starts a comment; reading stops at a row starting with "End".
 vector<TLeeConfigTest> read_TLee_config(TString filename, TLeeConfigGlobal& global)
 {
@@ -79,6 +82,7 @@ vector<TLeeConfigTest> read_TLee_config(TString filename, TLeeConfigGlobal& glob
   global.flag_lookelsewhere = config_Lee::flag_lookelsewhere;
   global.flag_file = false;
   global.extra_cov.clear();
+  global.flux_Xs_files.clear();
   ifstream infile(filename);
   if( !infile ) {
     cout<<" ---> No "<<filename<<": no goodness-of-fit tests from the configuration file, global options of Configure_Lee.h"<<endl;
@@ -112,6 +116,19 @@ vector<TLeeConfigTest> read_TLee_config(TString filename, TLeeConfigGlobal& glob
       global.channels_observation = val_ch.Atoi();
       global.flag_lookelsewhere = (val_look=="1");
       flag_global_read = true;
+      continue;
+    }
+
+    if( entries.at(0)=="XsFlux" ) {// flux / Xs files to read
+      if( entries.size()!=2 || !global.flux_Xs_files.empty() ) {
+        cerr<<" ---> Error "<<filename<<" line "<<line<<": expected one row \"XsFlux list\" (e.g. XsFlux 17)"<<endl;
+        exit(1);
+      }
+      global.flux_Xs_files = parse_bin_list( entries.at(1), filename, line );
+      if( global.flux_Xs_files.empty() ) {
+        cerr<<" ---> Error "<<filename<<" line "<<line<<": empty XsFlux list (switch the flux / Xs systematics off in the tests instead)"<<endl;
+        exit(1);
+      }
       continue;
     }
 
@@ -300,6 +317,8 @@ int main(int argc, char** argv)
   Lee_test->syst_cov_flux_Xs_begin = config_Lee::syst_cov_flux_Xs_begin;
   Lee_test->syst_cov_flux_Xs_end   = config_Lee::syst_cov_flux_Xs_end;
   Lee_test->extra_cov              = config_global.extra_cov;
+  Lee_test->flux_Xs_files.clear();
+  Lee_test->flux_Xs_files.insert(config_global.flux_Xs_files.begin(), config_global.flux_Xs_files.end());
   Lee_test->syst_cov_mc_stat_begin = config_Lee::syst_cov_mc_stat_begin;
   Lee_test->syst_cov_mc_stat_end   = config_Lee::syst_cov_mc_stat_end;
 
@@ -1559,6 +1578,11 @@ int main(int argc, char** argv)
   cout<<" ---> flag_syst_mc_stat    "<<Lee_test->flag_syst_mc_stat<<endl;
   cout<<" ---> flag_syst_reweight       "<<Lee_test->flag_syst_reweight<<endl;
   cout<<" ---> flag_syst_reweight_cor   "<<Lee_test->flag_syst_reweight_cor<<endl;
+  if( !Lee_test->flux_Xs_files.empty() ) {
+    cout<<" ---> flux/Xs files read     ";
+    for(auto it=Lee_test->flux_Xs_files.begin(); it!=Lee_test->flux_Xs_files.end(); it++) cout<<" "<<*it;
+    cout<<endl;
+  }
   for(size_t k=0; k<Lee_test->extra_cov.size(); k++) {
     cout<<" ---> additional covariance  "<<Lee_test->extra_cov[k].file<<" "<<Lee_test->extra_cov[k].matrix
         <<( Lee_test->extra_cov[k].replace_index>0 ? TString::Format(" (replaces cov_%d.root)", Lee_test->extra_cov[k].replace_index) : TString(" \"")+Lee_test->extra_cov[k].label+"\"" )<<endl;
