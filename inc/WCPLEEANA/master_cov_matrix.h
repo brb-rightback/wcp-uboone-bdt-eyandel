@@ -168,9 +168,11 @@ namespace LEEana{
     bool get_flag_reweight(){return flag_reweight;};
     std::tuple< bool, std::vector< std::tuple<bool, TString, TString, double, double, bool, bool, bool, std::vector<double>, std::vector<double>  > > > get_rw_info(bool ov=false){
       if(!(ov)) return rw_info;
-      std::get<0>(rw_info) = 1;
-      for(size_t rw=0; rw<std::get<1>(rw_info).size(); rw++){ std::get<0>( std::get<1>(rw_info)[rw]  ) = 1; }
-      return rw_info;
+      // all functions on, in a copy: the CV weights (get_rw_info()) keep the flags of the configuration
+      std::tuple< bool, std::vector< std::tuple<bool, TString, TString, double, double, bool, bool, bool, std::vector<double>, std::vector<double>  > > > rw_info_ov = rw_info;
+      std::get<0>(rw_info_ov) = 1;
+      for(size_t rw=0; rw<std::get<1>(rw_info_ov).size(); rw++){ std::get<0>( std::get<1>(rw_info_ov)[rw]  ) = 1; }
+      return rw_info_ov;
     };
 
     //Erin 

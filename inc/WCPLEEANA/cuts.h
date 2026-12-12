@@ -1625,6 +1625,22 @@ double LEEana::get_weight(TString weight_name, EvalInfo& eval, PFevalInfo& pfeva
 double LEEana::get_truth_var(KineInfo& kine, EvalInfo& eval, PFevalInfo& pfeval, TaggerInfo& tagger , TString var_name){
   if(var_name == "truth_energyInside"){
     return eval.truth_energyInside;
+  }else if(var_name == "true_leading_p_KE" || var_name == "true_costheta_Emu_bin"){
+    // leading primary proton KE [MeV], 0 without primary protons (as Kp of get_xs_signal_no)
+    double Kp = 0;
+    for (int i=0; i<pfeval.truth_Ntrack; i++){
+      if (pfeval.truth_mother[i]!=0 || pfeval.truth_pdg[i]!=2212) continue;
+      double KE = pfeval.truth_startMomentum[i][3]*1000 - get_mass_MeV(2212);
+      if (KE>Kp) Kp = KE;
+    }
+    if (var_name == "true_leading_p_KE") return Kp;
+    // muon cos(theta) slice x Emu bin of get_xs_signal_no cut_file 12, 0p (Kp < 45 MeV) bins 0-31 then Np bins 32-63;
+    // + 0.5 for a reweighting function with unit bins from 0 (min 0, max 64, equal binning, no under- / overflow)
+    TLorentzVector muonMomentum(pfeval.truth_muonMomentum[0], pfeval.truth_muonMomentum[1], pfeval.truth_muonMomentum[2], pfeval.truth_muonMomentum[3]);
+    double Emuon = pfeval.truth_muonMomentum[3]*1000;
+    int nbins = 0;
+    for (size_t k=0; k<xs::truth_Emu_bins_costheta.size(); k++) nbins += xs::truth_Emu_bins_costheta.at(k).size() + 1;
+    return (Kp<45 ? 0 : nbins) + get_2d_bin_index(TMath::Cos(muonMomentum.Theta()), xs::costheta_slices, Emuon, xs::truth_Emu_bins_costheta) + 0.5;
   }else {std::cout<<"Unknown truth var, check configurations"<<std::endl;}
   return 0;
 }
@@ -3182,6 +3198,10 @@ bool LEEana::get_rw_cut_pass(TString cut, EvalInfo& eval, PFevalInfo& pfeval, Ta
     return false;
   }else if(cut == "NCPi0_NCDelta_0p"){
     if(eval.truth_isCC==0 && is_true_0p(pfeval) && (pfeval.truth_NprimPio==1 || pfeval.truth_NCDelta==1)) return true;
+    return false;
+  }else if(cut == "numuCC_signal"){
+    // the numuCC signal of get_xs_signal_no: true numu CC with the vertex inside the fiducial volume
+    if(eval.truth_isCC==1 && eval.truth_nuPdg==14 && eval.truth_vtxInside==1) return true;
     return false;
   }else{
     std::cout<<"No matching reweighting cut, check reweight configuration file"<<std::endl;
