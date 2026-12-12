@@ -37,6 +37,11 @@ namespace LEEana{
     void add_det_cv_config(TString det_cv_filename = "./configurations/det_cv_input.txt");
 
     void add_rw_config(int run=1);
+    // generator unisim (systematic number run >= 20, xf_cov_matrix / xs_cov_matrix -r<run> -g<file>): one universe in which the
+    // CV files of the input list with #period run are replaced by the alternative samples listed in gen_filename (one file
+    // per line, ending with "end"; also input files of #period run, with their own #norm_period for the POT)
+    void add_gen_unisim_config(TString gen_filename, int run);
+    bool is_gen_alt_file(TString filename){return set_gen_alt_files.find(filename) != set_gen_alt_files.end();};
     void print_rw(std::tuple< bool, std::vector< std::tuple<bool, TString, TString, double, double, bool, bool, bool, std::vector<double>, std::vector<double>  > > > rw_info);
 
     void print_ch_info();
@@ -100,16 +105,16 @@ namespace LEEana{
 
     // Xs related
     void gen_xs_cov_matrix(int run, std::map<int, std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& map_covch_hists, std::map<TString, std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& map_histoname_hists, TVectorD* vec_mean,  TMatrixD* cov_xf_mat, TVectorD* vec_signal, TMatrixD* mat_R, int flag_save_each_universe);
-    std::pair<std::vector<int>, std::vector<int> > get_events_weights_xs(TString input_filename, std::map<TString, std::set<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > > >& map_passed_events, std::map<TString, double>& map_filename_pot, std::map<TString, std::tuple<int, int, int, TString>>& map_histoname_infos);
+    std::pair<std::vector<int>, std::vector<int> > get_events_weights_xs(TString input_filename, std::map<TString, std::multiset<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > > >& map_passed_events, std::map<TString, double>& map_filename_pot, std::map<TString, std::tuple<int, int, int, TString>>& map_histoname_infos);
 
-    void fill_xs_histograms(int num, int tot_num, int acc_no, int no, int tot_no, std::map<TString, std::set<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > > >& map_passed_events, std::vector<std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& vec_no_hists, std::vector<int>& vec_no_lee,  std::map<TString, std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& map_histoname_hists);
-    void fill_xs_histograms(std::map<TString, std::set<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > > >& map_passed_events, std::vector<std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& vec_no_hists, std::vector<int>& vec_no_lee,  std::map<TString, std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& map_histoname_hists);
+    void fill_xs_histograms(int num, int tot_num, int acc_no, int no, int tot_no, std::map<TString, std::multiset<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > > >& map_passed_events, std::vector<std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& vec_no_hists, std::vector<int>& vec_no_lee,  std::map<TString, std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& map_histoname_hists);
+    void fill_xs_histograms(std::map<TString, std::multiset<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > > >& map_passed_events, std::vector<std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& vec_no_hists, std::vector<int>& vec_no_lee,  std::map<TString, std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& map_histoname_hists);
 
 
     // XsFlux related
     void gen_xf_cov_matrix(int run, std::map<int, TH1F*>& map_covch_hist, std::map<TString, TH1F*>& map_histoname_hist, TVectorD* vec_mean,  TMatrixD* cov_xf_mat);
 
-    std::pair<std::vector<int>, std::vector<int> > get_events_weights(TString input_filename, std::map<TString, std::set<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::pair<int, float> > > > >& map_passed_events, std::map<TString, double>& map_filename_pot, std::map<TString, std::tuple<int, int, int, TString>>& map_histoname_infos);
+    std::pair<std::vector<int>, std::vector<int> > get_events_weights(TString input_filename, std::map<TString, std::multiset<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::pair<int, float> > > > >& map_passed_events, std::map<TString, double>& map_filename_pot, std::map<TString, std::tuple<int, int, int, TString>>& map_histoname_infos);
 
     // flux / cross section systematics (xf_cov_matrix, xs_cov_matrix -r<run>): a file of xf_input.txt is used for the
     // systematic number run if its #period is run, or 0 (a file with the weights of all knobs, merge_xf ... all; run 1-17)
@@ -121,8 +126,8 @@ namespace LEEana{
     // switch off the branches without an address (the other knobs of a file with several knobs)
     void enable_addressed_branches_only(TTree *T);
 
-    void fill_xf_histograms(int num, int tot_num, int acc_no, int no, int tot_no, std::map<TString, std::set<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::pair<int, float> > > > >& map_passed_events, std::vector<TH1F*>& vec_no_hist, std::vector<int>& vec_no_lee,  std::map<TString, TH1F*>& map_histoname_hist);
-     void fill_xf_histograms(std::map<TString, std::set<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::pair<int, float> > > > >& map_passed_events, std::vector<TH1F*>& vec_no_hist, std::vector<int>& vec_no_lee,  std::map<TString, TH1F*>& map_histoname_hist);
+    void fill_xf_histograms(int num, int tot_num, int acc_no, int no, int tot_no, std::map<TString, std::multiset<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::pair<int, float> > > > >& map_passed_events, std::vector<TH1F*>& vec_no_hist, std::vector<int>& vec_no_lee,  std::map<TString, TH1F*>& map_histoname_hist);
+     void fill_xf_histograms(std::map<TString, std::multiset<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::pair<int, float> > > > >& map_passed_events, std::vector<TH1F*>& vec_no_hist, std::vector<int>& vec_no_lee,  std::map<TString, TH1F*>& map_histoname_hist);
 
      // prediction statistics
      void gen_pred_stat_cov_matrix(int run, std::map<int, TH1F*>& map_covch_hist, std::map<TString, TH1F*>& map_histoname_hist, TVectorD* vec_mean, TMatrixD* cov_mat, int seed);
@@ -291,7 +296,8 @@ namespace LEEana{
 
     //reweighting related
     bool flag_reweight = false;
-    int rw_type = 0;
+    int rw_type = 0; // 1: reweight (18), 2: reweight_cor (19), 3: both with the GENIE knobs (xs 0), 4: generator unisim
+    std::set<TString> set_gen_alt_files; // alternative samples of the generator unisim (add_gen_unisim_config)
     int xf_run = 0; // systematic number of gen_xf_cov_matrix / gen_xs_cov_matrix, for the files with all knobs
 
     // DetVar files without the CV events (merge_det -m2), see add_det_cv_config

@@ -32,6 +32,8 @@ int main( int argc, char** argv )
   int flag_spec_weights = 0;
   bool flag_osc = false;
   TString rw_filename = "./configurations/rw_cv_input.txt"; // -w: reweighting functions (runs 18, 19)
+  TString gen_filename = "./configurations/gen_unisim_input.txt"; // -g: alternative samples of a generator unisim (runs >= 20)
+  TString gen_input_filename = "./configurations/gen_sys_input.txt"; // -i: input files of a generator unisim (runs >= 20)
   TString rw_tag = "";                                       // -t: name of the reweighting systematic (output file name)
   argc = LEEana::join_option_values(argc, argv, 1); // also take "-x VALUE" for "-xVALUE"
   for (Int_t i=1;i!=argc;i++){
@@ -51,6 +53,12 @@ int main( int argc, char** argv )
     case 't':
       rw_tag = &argv[i][2];
       break;
+    case 'g':
+      gen_filename = &argv[i][2];
+      break;
+    case 'i':
+      gen_input_filename = &argv[i][2];
+      break;
     }
   }
 
@@ -58,12 +66,15 @@ int main( int argc, char** argv )
   // the files of all knobs). One systematic per reweighting configuration (-w); with -t <name> its own output file
   // (XsFlux/cov_<run>_<name>.root), so several of them can be added in TLee ("Cov" rows of TLee_config.txt)
   TString xf_input_config_file = "./configurations/xf_input.txt";
-  if (run>17 && std::ifstream("./configurations/rw_sys_input.txt").good()) xf_input_config_file = "./configurations/rw_sys_input.txt";
-  if (rw_tag == "" && rw_filename != "./configurations/rw_cv_input.txt" && run>17){
+  if ((run==18 || run==19) && std::ifstream("./configurations/rw_sys_input.txt").good()) xf_input_config_file = "./configurations/rw_sys_input.txt";
+  // generator unisims (run >= 20, add_gen_unisim_config): the CV files to replace and the alternative samples (-g) of #period run
+  // in gen_sys_input.txt (-i), the alternative samples also in xf_file_ch.txt; output the #outfile of the files of #period run (else XsFlux/cov_<run>.root), with -t <name> XsFlux/cov_<run>_<name>.root
+  if (run>=20) xf_input_config_file = gen_input_filename;
+  if (rw_tag == "" && rw_filename != "./configurations/rw_cv_input.txt" && (run==18 || run==19)){
     std::cout << "ERROR: -w " << rw_filename << " without -t <name>: give the reweighting systematic a name for its output file" << std::endl;
     exit(EXIT_FAILURE);
   }
-  if ((run>17 || run==0) && !std::ifstream(rw_filename.Data()).good()){
+  if ((run==18 || run==19 || run==0) && !std::ifstream(rw_filename.Data()).good()){
     std::cout << "ERROR: no reweighting configuration " << rw_filename << std::endl;
     exit(EXIT_FAILURE);
   }
@@ -79,7 +90,8 @@ int main( int argc, char** argv )
   // special weights ...
   if (flag_spec_weights)    cov.init_spec_weights(2000,1000,0.2);
   
-  if(run>17) cov.add_rw_config(run);
+  if(run==18 || run==19) cov.add_rw_config(run);
+  if(run>=20) cov.add_gen_unisim_config(gen_filename, run);
   cov.print_rw(cov.get_rw_info());
 
   // Get the file based on runno ...
@@ -130,7 +142,7 @@ int main( int argc, char** argv )
       //  std::cout << input_filename << " " << filetype << " " << out_filename << std::endl; 
     }
   }
-  if (run>17 && rw_tag != "") outfile_name = Form("./hist_rootfiles/XsFlux/cov_%d_%s.root", run, rw_tag.Data());
+  if ((run==18 || run==19 || run>=20) && rw_tag != "") outfile_name = Form("./hist_rootfiles/XsFlux/cov_%d_%s.root", run, rw_tag.Data());
   std::cout << outfile_name << std::endl;
   TMatrixD* cov_add_mat = cov.get_add_cov_matrix();
   // create a covariance matrix for bootstrapping ...

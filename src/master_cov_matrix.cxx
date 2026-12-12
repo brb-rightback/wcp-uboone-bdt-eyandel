@@ -581,6 +581,47 @@ void LEEana::CovMatrix::add_det_cv_config(TString det_cv_filename){
   std::cout << "===> DetVar files with a separate CV file (" << det_cv_filename << "): " << map_inputfile_cv.size() << std::endl;
 }
 
+void LEEana::CovMatrix::add_gen_unisim_config(TString gen_filename, int run){
+  rw_type = 4;
+  std::ifstream infile(gen_filename);
+  if (!infile.good()){
+    std::cout << "ERROR! No generator unisim configuration " << gen_filename << std::endl;
+    exit(1);
+  }
+  TString alt_filename;
+  while(infile >> alt_filename){
+    if (alt_filename == "end" || alt_filename == "End") break;
+    if (alt_filename.BeginsWith("#")){ std::string rest; std::getline(infile, rest); continue; }
+    auto it = map_inputfile_info.find(alt_filename);
+    if (it == map_inputfile_info.end() || std::get<1>(it->second) != run){
+      std::cout << "ERROR! Alternative sample " << alt_filename << " of " << gen_filename << " is not an input file of #period " << run << std::endl;
+      exit(1);
+    }
+    if (map_inputfile_cuts.find(alt_filename) == map_inputfile_cuts.end()){
+      std::cout << "ERROR! Alternative sample " << alt_filename << " has no channels in the file_ch configuration (xf_file_ch.txt)" << std::endl;
+      exit(1);
+    }
+    set_gen_alt_files.insert(alt_filename);
+  }
+  // the POT of an alternative sample must not be added to that of the CV files it replaces
+  int n_cv = 0;
+  for (auto it = map_inputfile_info.begin(); it != map_inputfile_info.end(); it++){
+    if (std::get<1>(it->second) != run || is_gen_alt_file(it->first)) continue;
+    n_cv++;
+    for (auto it1 = set_gen_alt_files.begin(); it1 != set_gen_alt_files.end(); it1++){
+      if (std::get<6>(map_inputfile_info[*it1]) == std::get<6>(it->second)){
+        std::cout << "ERROR! Alternative sample " << *it1 << " has the #norm_period of the CV file " << it->first << ": give it its own" << std::endl;
+        exit(1);
+      }
+    }
+  }
+  if (set_gen_alt_files.size() == 0 || n_cv == 0){
+    std::cout << "ERROR! Generator unisim " << run << " needs CV files and alternative samples of #period " << run << " (" << n_cv << " CV, " << set_gen_alt_files.size() << " alternative)" << std::endl;
+    exit(1);
+  }
+  std::cout << "===> Generator unisim " << run << ": " << n_cv << " CV files replaced by " << set_gen_alt_files.size() << " alternative samples (" << gen_filename << ")" << std::endl;
+}
+
 void LEEana::CovMatrix::add_rw_config( int run ){
   if (run==18) rw_type=1;
   if (run==19) rw_type=2;
@@ -739,7 +780,7 @@ void LEEana::CovMatrix::gen_xs_cov_matrix(int run, std::map<int, std::tuple<TH1F
     vec_no_lee.at(it->first) = std::get<2>(map_histoname_infos[it->second]);
   }
 
-  std::map<TString, std::set<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > > > map_passed_events; // last one is variable name ...
+  std::map<TString, std::multiset<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > > > map_passed_events; // last one is variable name ...
   std::map<TString, double> map_filename_pot;
   std::vector<int> max_lengths;
   std::vector<int> max_sup_lengths;
@@ -784,6 +825,7 @@ void LEEana::CovMatrix::gen_xs_cov_matrix(int run, std::map<int, std::tuple<TH1F
   if(run==17) {filename = "XsVars"+std::to_string(flag_save_each_universe)+".root";}
   else if(run==18) {filename = "rwVars"+std::to_string(flag_save_each_universe)+".root";}
   else if(run==19) {filename = "rwcorVars"+std::to_string(flag_save_each_universe)+".root";}
+  else if(run>=20) {filename = "gen"+std::to_string(run)+"Vars"+std::to_string(flag_save_each_universe)+".root";}
   TFile* ofile;
   Int_t universes;
   Int_t sup_universes;
@@ -1253,7 +1295,7 @@ void LEEana::CovMatrix::fill_pred_R_signal(int run, TMatrixD* mat_R, TVectorD* v
 }
 
 
-void LEEana::CovMatrix::fill_xs_histograms(int num, int tot_num, int acc_no, int no, int tot_no, std::map<TString, std::set<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > > >& map_passed_events, std::vector<std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& vec_no_hists, std::vector<int>& vec_no_lee,  std::map<TString, std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& map_histoname_hists){
+void LEEana::CovMatrix::fill_xs_histograms(int num, int tot_num, int acc_no, int no, int tot_no, std::map<TString, std::multiset<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > > >& map_passed_events, std::vector<std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& vec_no_hists, std::vector<int>& vec_no_lee,  std::map<TString, std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& map_histoname_hists){
   // int jinput = num; // backup the input
   for (auto it = map_histoname_hists.begin(); it != map_histoname_hists.end(); it++){
     int num = std::get<4>(it->second);
@@ -1274,6 +1316,8 @@ void LEEana::CovMatrix::fill_xs_histograms(int num, int tot_num, int acc_no, int
   // std::cout << "acc_no: " << acc_no << " no: " << no << std::endl;
   for (auto it = map_passed_events.begin(); it != map_passed_events.end(); it++){
     TString filename = it->first;
+    // alternative sample of the generator unisim (relative weight +1): only in the universe, its signal with its own weight
+    bool flag_gen_alt = is_gen_alt_file(filename);
     // loop over events ...
     for (auto it1 = it->second.begin(); it1 != it->second.end(); it1++){
       float weight = std::get<0>(*it1);
@@ -1306,7 +1350,11 @@ void LEEana::CovMatrix::fill_xs_histograms(int num, int tot_num, int acc_no, int
 	    if (flag_pass) h1->Fill(val,  rel_weight_diff * weight); // rel = (genie-cv)/cv
 	  }
 	}else{
-	  if (nsignal_bin != -1){
+	  if (nsignal_bin != -1 && flag_gen_alt){
+	    float w_alt = flag_lee ? weight*weight_lee : weight;
+	    h2->Fill(nsignal_bin, w_alt); // signal of the universe (not the CV h1 / nominal h3)
+	    if (flag_pass) h4->Fill(val, nsignal_bin, w_alt);
+	  }else if (nsignal_bin != -1){
 	    if (flag_lee){
 	      if (flag_pass) h1->Fill(val, weight * weight_lee); // CV as the central one ...
 
@@ -1334,7 +1382,7 @@ void LEEana::CovMatrix::fill_xs_histograms(int num, int tot_num, int acc_no, int
 }
 
 
-void LEEana::CovMatrix::fill_xs_histograms(std::map<TString, std::set<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > > >& map_passed_events, std::vector<std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& vec_no_hists, std::vector<int>& vec_no_lee,  std::map<TString, std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& map_histoname_hists){
+void LEEana::CovMatrix::fill_xs_histograms(std::map<TString, std::multiset<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > > >& map_passed_events, std::vector<std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& vec_no_hists, std::vector<int>& vec_no_lee,  std::map<TString, std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& map_histoname_hists){
   for (auto it = map_histoname_hists.begin(); it != map_histoname_hists.end(); it++){
     int num = std::get<4>(it->second);
     TH1F *h1 = std::get<0>(it->second);
@@ -1353,6 +1401,7 @@ void LEEana::CovMatrix::fill_xs_histograms(std::map<TString, std::set<std::tuple
 
   for (auto it = map_passed_events.begin(); it != map_passed_events.end(); it++){
     TString filename = it->first;
+    if (is_gen_alt_file(filename)) continue; // alternative samples of the generator unisim: not in the CV
     // loop over events ...
     for (auto it1 = it->second.begin(); it1 != it->second.end(); it1++){
       float weight = std::get<0>(*it1);
@@ -1426,7 +1475,7 @@ void LEEana::CovMatrix::fill_xs_histograms(std::map<TString, std::set<std::tuple
 // keeps the knob found from its branches (option); with #period 0 it must be the knob of xf_run. A file with the weights
 // of several knobs (merge_xf ... all) gives the knob of xf_run; returns true for such a file.
 bool LEEana::CovMatrix::get_xf_option(TTree *T_weight, TString& option, TString input_filename){
-  if (rw_type == 1 || rw_type == 2) return false; // reweighting systematics, option given by rw_type
+  if (rw_type == 1 || rw_type == 2 || rw_type == 4) return false; // reweighting / generator unisim, option given by rw_type
   int n_knobs = 0;
   for (int i=1;i<=17;i++){
     TString knob = get_xf_knob_name(i);
@@ -1457,7 +1506,7 @@ void LEEana::CovMatrix::enable_addressed_branches_only(TTree *T){
   }
 }
 
-std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_weights_xs(TString input_filename, std::map<TString, std::set<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > > >& map_passed_events, std::map<TString, double>& map_filename_pot, std::map<TString, std::tuple<int, int, int, TString>>& map_histoname_infos){
+std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_weights_xs(TString input_filename, std::map<TString, std::multiset<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > > >& map_passed_events, std::map<TString, double>& map_filename_pot, std::map<TString, std::tuple<int, int, int, TString>>& map_histoname_infos){
   TFile *file = TFile::Open(input_filename);
 
   AnalysisTrees trees = get_analysis_trees(file);
@@ -1801,6 +1850,8 @@ std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_wei
     option = "reweight";
   }else if (rw_type == 2){
     option = "reweight_cor";
+  }else if (rw_type == 4){
+    option = "gen_unisim"; // the alternative samples have no T_weight
   }else if (T_weight->GetBranch("expskin_FluxUnisim")){
     option = "expskin_FluxUnisim";
   }else if (T_weight->GetBranch("horncurrent_FluxUnisim")){
@@ -1839,7 +1890,7 @@ std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_wei
 
   // file with the weights of all knobs (merge_xf ... all): the knob of this systematic number, read alone
   bool flag_xf_combined = get_xf_option(T_weight, option, input_filename);
-  set_tree_address(T_weight, weight, option);
+  if (T_weight) set_tree_address(T_weight, weight, option);
   if (flag_xf_combined){
     enable_addressed_branches_only(T_weight);
     if (T_weight->GetEntries() != T_eval->GetEntries()){
@@ -1851,7 +1902,7 @@ std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_wei
 
   std::vector< std::tuple<TString,  int, float, float, TString, TString, TString, TString > > histo_infos = get_histograms(input_filename,0);
 
-  std::set<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > >& set_events = map_passed_events[input_filename];
+  std::multiset<std::tuple<float, float, std::vector<float>, std::vector<int>, std::set<std::tuple<int, float, bool, int> > > >& set_events = map_passed_events[input_filename];
 
 
   std::vector<int> max_lengths;
@@ -1865,7 +1916,7 @@ std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_wei
     T_eval->GetEntry(i);
     T_KINEvars->GetEntry(i);
     T_PFeval->GetEntry(i);
-    T_weight->GetEntry(i);
+    if (T_weight) T_weight->GetEntry(i);
     if(T_spacepoints) T_spacepoints->GetEntry(i);
     if(T_pandora) T_pandora->GetEntry(i);
     if(T_lantern) T_lantern->GetEntry(i);
@@ -2024,6 +2075,12 @@ std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_wei
 	for (size_t j=0; j!= weight.reinteractions_proton_Geant4->size(); j++){
 	  std::get<2>(event_info).at(j) = weight.reinteractions_proton_Geant4->at(j) - 1.0;
 	}
+      }else if (option == "gen_unisim"){
+        // generator unisim (add_gen_unisim_config): one universe in which the CV files are replaced by the alternative
+        // samples, -1 for the CV events and +1 for those of the alternative samples (which are not in the CV)
+        std::get<2>(event_info).resize(1);
+        std::get<3>(event_info).push_back(1);
+        std::get<2>(event_info).at(0) = is_gen_alt_file(input_filename) ? 1 : -1;
       }else if (option == "reweight"){
         // analytic uncorrelated term: one unisim per bin of the reweighting functions (get_rw_bin_variations)
         std::get<2>(event_info) = get_rw_bin_variations(eval, pfeval, kine, tagger, flag_reweight ? get_rw_info() : get_rw_info(true), flag_reweight);
@@ -2273,6 +2330,8 @@ std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_wei
   }else if (option == "reweight"){
     for (int j=0;j!=get_rw_nbins(get_rw_info());j++) sup_lengths.push_back(1); // one unisim per bin of the reweighting functions
   }else if (option == "reweight_cor"){
+    sup_lengths.push_back(1);
+  }else if (option == "gen_unisim"){
     sup_lengths.push_back(1);
   }else if (option == "UBGenieFluxSmallUni"){
     sup_lengths.push_back(600); // all_ubgenie
