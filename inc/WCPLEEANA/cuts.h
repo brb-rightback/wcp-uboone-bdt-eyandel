@@ -58,6 +58,7 @@ namespace LEEana{
 
   int get_particle_0pNp_bdt_bin(PFevalInfo& pfeval, TaggerInfo& tagger, SpaceInfo& space, PandoraInfo& pandora, LanternInfo& lantern, double KE_threshold, double KE_pl_threshold, double scat_bdt_threshold, double vtxact_bdt_threshold);
   int get_particle_0pNp_wc_bin(PFevalInfo& pfeval, SpaceInfo& space, PandoraInfo& pandora, LanternInfo& lantern, double KE_threshold, double KE_pl_threshold);
+  std::pair<int,int> get_particle_0pNp_4ch_bins(PFevalInfo& pfeval, SpaceInfo& space, PandoraInfo& pandora, LanternInfo& lantern, double KE_threshold, double KE_pl_threshold);
 
   std::tuple<std::vector<double>,std::vector<double>,std::vector<double>,std::vector<double>> get_range_proton_KE(PFevalInfo& pfeval, SpaceInfo& space, bool return_MeV);
   double get_range_proton_KE_particle(PFevalInfo& pfeval, SpaceInfo& space, int i);
@@ -102,6 +103,8 @@ namespace LEEana{
     int part_bin;
     bool part_wc_bin_set = false;  // cached get_particle_0pNp_wc_bin result for this event
     int part_wc_bin;
+    bool part_4ch_bins_set = false; // cached get_particle_0pNp_4ch_bins result for this event
+    std::pair<int,int> part_4ch_bins;
   };
   void fill_cut_event_info(CutEventInfo& info, bool flag_data, EvalInfo& eval, PFevalInfo& pfeval, TaggerInfo& tagger, KineInfo& kine, SpaceInfo& space, PandoraInfo& pandora, LanternInfo& lantern);
   bool get_cut_pass(TString ch_name, TString add_cut, bool flag_data, CutEventInfo& info, EvalInfo& eval, PFevalInfo& pfeval, TaggerInfo& tagger, KineInfo& kine, SpaceInfo& space, PandoraInfo& pandora, LanternInfo& lantern);
@@ -110,6 +113,10 @@ namespace LEEana{
   double get_rootino_ratio(TString weight_name);
   double get_rootino_weight(EvalInfo& eval, GleeInfo& glee, double rootino_pot_ratio);
   double get_weight(TString weight_name, EvalInfo& eval, PFevalInfo& pfeval, KineInfo& kine, TaggerInfo& tagger, GleeInfo& glee, std::tuple< bool, std::vector< std::tuple<bool, TString, TString, double, double, bool, bool, bool,  std::vector<double>, std::vector<double>  > > > rw_info, std::map<int, std::tuple< double, double, double, double > > time_info, bool flag_data=false);
+  // analytic uncorrelated reweighting systematic (cov_18): one unisim per bin of the reweighting functions
+  int get_rw_bin(std::tuple<bool, TString, TString, double, double, bool, bool, bool, std::vector<double>, std::vector<double> >& rw_info_i, double var);
+  int get_rw_nbins(std::tuple< bool, std::vector< std::tuple<bool, TString, TString, double, double, bool, bool, bool,  std::vector<double>, std::vector<double>  > > > rw_info);
+  std::vector<float> get_rw_bin_variations(EvalInfo& eval, PFevalInfo& pfeval, KineInfo& kine, TaggerInfo& tagger, std::tuple< bool, std::vector< std::tuple<bool, TString, TString, double, double, bool, bool, bool,  std::vector<double>, std::vector<double>  > > > rw_info, bool flag_cv_reweighted);
   int get_xs_signal_no(int cut_file, std::map<TString, int>& map_cut_xs_bin, EvalInfo& eval, PFevalInfo& pfeval, TaggerInfo& tagger, KineInfo& kine);
   // binning helpers of the cross-section measurements (truth: get_xs_signal_no, reco: the "*_bin" variables of get_kine_var)
   TString get_xs_bin_name(TString prefix, double value, const std::vector<double>& edges);
@@ -1014,6 +1021,26 @@ int LEEana::get_particle_0pNp_bdt_bin(PFevalInfo& pfeval, TaggerInfo& tagger, Sp
   return bdt_bin;
 }
 
+// 4-channel 0p/Np categories: get_particle_0pNp_bdt_bin without the spacepoint BDT steps (Scat0p, Act0p), for the PorLNp
+// taggers "all" (Pandora, LArPID on the WireCell tracks, Lantern; first) and "noPandora" (LArPID, Lantern; second):
+//   3 Np:     leading primary WireCell proton (range KE) >= KE_threshold
+//   2 PorLNp: not Np, but a tagger of the set has a proton > KE_pl_threshold
+//   0 G0p:    neither, and no proton of any energy: WireCell, Pandora, LArPID and Lantern all < 1 MeV (also for "noPandora")
+//   1 Trk0p:  everything else
+std::pair<int,int> LEEana::get_particle_0pNp_4ch_bins(PFevalInfo& pfeval, SpaceInfo& space, PandoraInfo& pandora, LanternInfo& lantern, double KE_threshold, double KE_pl_threshold){
+  std::tuple<std::vector<double>,std::vector<double>,std::vector<double>,std::vector<double>> result = get_range_proton_KE(pfeval,space,true);
+  double KE = std::get<0>(result).at(0);
+  double KE_p = get_pandora_proton_KE(pandora,0.2,true).at(0);
+  double KE_l = std::get<2>(result).at(0);
+  double KE_ll = get_lantern_KE(lantern, 2212, 10, true).at(0);
+  int bin_none = (KE<1 && KE_p<1 && KE_l<1 && KE_ll<1) ? 0 : 1;   // G0p or Trk0p
+  int bin_all = bin_none, bin_noP = bin_none;
+  if(KE_l>KE_pl_threshold || KE_ll>KE_pl_threshold) bin_all = bin_noP = 2;
+  else if(KE_p>KE_pl_threshold) bin_all = 2;
+  if(KE>=KE_threshold) bin_all = bin_noP = 3;
+  return std::make_pair(bin_all, bin_noP);
+}
+
 // 0p/Np categories without the spacepoint BDTs, the 0p side defined by WireCell alone:
 //   3 Np:     leading primary WireCell proton (range KE) >= KE_threshold (the Np of get_particle_0pNp_bdt_bin)
 //   2 PorLNp: not Np, but Pandora, LArPID on the WireCell tracks or Lantern has a proton > KE_pl_threshold (as there)
@@ -1314,6 +1341,75 @@ double LEEana::get_rootino_weight(EvalInfo& eval, GleeInfo& glee, double rootino
   if (glee.GTruth_ResNum!=9) return 1.0;
   if (eval.run < 18961) return 0.0;
   return rootino_pot_ratio;
+}
+
+// Index in the weights of the reweighting function rw_info_i of the bin get_weight uses for the truth value var,
+// -1 if get_weight applies no weight of this function (same binning as get_weight)
+int LEEana::get_rw_bin(std::tuple<bool, TString, TString, double, double, bool, bool, bool, std::vector<double>, std::vector<double> >& rw_info_i, double var){
+  double min_var = std::get<3>(rw_info_i);
+  double max_var = std::get<4>(rw_info_i);
+  bool underflow = std::get<5>(rw_info_i);
+  bool overflow = std::get<6>(rw_info_i);
+  bool equal_binning = std::get<7>(rw_info_i);
+  std::vector<double>& reweight = std::get<8>(rw_info_i);
+  int nw = reweight.size();
+
+  if (nw == 0) return -1;
+  if (var>max_var) return overflow ? nw-1 : -1;
+  if (var<min_var) return underflow ? 0 : -1;
+  if (!(var>min_var)) return -1;
+  int wbin = -1;
+  if(equal_binning){
+    double bin_len = (max_var-min_var)/nw;
+    if(underflow && overflow) bin_len = (max_var-min_var)/(nw-2);
+    else if (underflow || overflow) bin_len = (max_var-min_var)/(nw-1);
+    wbin = floor((var-min_var)/bin_len);
+  }else{
+    std::vector<double>& bins = std::get<9>(rw_info_i);
+    for(int b=0; b+1<(int)bins.size(); b++){
+      if(var<=bins[b+1] && var>bins[b]){
+        wbin = b;
+        break;
+      }
+    }
+    if (wbin < 0) return -1;
+  }
+  if(underflow) wbin++;
+  if (wbin < 0 || wbin >= nw) return -1;
+  return wbin;
+}
+
+// Number of uncorrelated reweighting universes: the bins of all the reweighting functions
+int LEEana::get_rw_nbins(std::tuple< bool, std::vector< std::tuple<bool, TString, TString, double, double, bool, bool, bool,  std::vector<double>, std::vector<double>  > > > rw_info){
+  int n = 0;
+  for(size_t rw=0; rw<std::get<1>(rw_info).size(); rw++) n += std::get<8>(std::get<1>(rw_info)[rw]).size();
+  return n;
+}
+
+// Relative change of the event weight in each uncorrelated reweighting universe (get_rw_nbins of them, the bins of the
+// functions in order). Universe b changes the weight of the events in bin b by sigma_b = |1-w_b| (relative to the
+// reweighted CV, |1-w_b|/w_b, if the CV is reweighted) and leaves the other events: summing these unisims gives the
+// covariance of independent Gaussian bin weights N(w_b, |1-w_b|), the limit of infinitely many random universes.
+std::vector<float> LEEana::get_rw_bin_variations(EvalInfo& eval, PFevalInfo& pfeval, KineInfo& kine, TaggerInfo& tagger, std::tuple< bool, std::vector< std::tuple<bool, TString, TString, double, double, bool, bool, bool,  std::vector<double>, std::vector<double>  > > > rw_info, bool flag_cv_reweighted){
+  std::vector<float> variations(get_rw_nbins(rw_info), 0);
+  if (!std::get<0>(rw_info)) return variations;
+  if (flag_cv_reweighted && !(eval.weight_cv>0)) return variations;
+
+  int offset = 0;
+  for(size_t rw=0; rw<std::get<1>(rw_info).size(); rw++){
+    std::tuple<bool, TString, TString, double, double, bool, bool, bool, std::vector<double>, std::vector<double> >& rw_info_i = std::get<1>(rw_info)[rw];
+    int nw = std::get<8>(rw_info_i).size();
+    if(std::get<0>(rw_info_i) && get_rw_cut_pass(std::get<1>(rw_info_i), eval, pfeval, tagger, kine)){
+      int wbin = get_rw_bin(rw_info_i, get_truth_var(kine, eval, pfeval, tagger, std::get<2>(rw_info_i)));
+      if (wbin >= 0){
+        double w = std::get<8>(rw_info_i).at(wbin);
+        if (!flag_cv_reweighted) variations.at(offset+wbin) = fabs(1-w);
+        else if (w>0) variations.at(offset+wbin) = fabs(1-w)/w;
+      }
+    }
+    offset += nw;
+  }
+  return variations;
 }
 
 double LEEana::get_weight(TString weight_name, EvalInfo& eval, PFevalInfo& pfeval, KineInfo& kine, TaggerInfo& tagger, GleeInfo& glee, std::tuple< bool, std::vector< std::tuple<bool, TString, TString, double, double, bool, bool, bool, std::vector<double>, std::vector<double>  > > > rw_info, std::map<int, std::tuple< double, double, double, double > > time_info, bool flag_data){
@@ -2710,6 +2806,7 @@ void LEEana::fill_cut_event_info(CutEventInfo& info, bool flag_data, EvalInfo& e
 
   info.part_bin_set = false;
   info.part_wc_bin_set = false;
+  info.part_4ch_bins_set = false;
 }
 
 bool LEEana::get_cut_pass(TString ch_name, TString add_cut, bool flag_data, EvalInfo& eval, PFevalInfo& pfeval, TaggerInfo& tagger, KineInfo& kine, SpaceInfo& space, PandoraInfo& pandora, LanternInfo& lantern){
@@ -2794,6 +2891,43 @@ bool LEEana::get_cut_pass(TString ch_name, TString add_cut, bool flag_data, CutE
     }
     else flag_suffix = false;
     if(flag_suffix) ch_name_string.erase(posSuffix);
+  }
+
+  // 4-channel categories (get_particle_0pNp_4ch_bins, no spacepoint BDTs): numuCC_part_bdt_4ch_<cat>[_<type>] (PorLNp from
+  // Pandora, LArPID or Lantern) and numuCC_part_bdt_4chnoP_<cat>[_<type>] (PorLNp from LArPID or Lantern), with
+  // <cat> = Np, PorLNp, Trk0p, G0p or 0p (Trk0p + G0p) and <type> = sig, bck, ext, dirt or none (as the channels below),
+  // then the containment suffix and copy index above, e.g. numuCC_part_bdt_4chnoP_PorLNp_sig_LFCHFC
+  if(ch_name_string.find("numuCC_part_bdt_4ch") == 0){
+    std::string rest = ch_name_string.substr(std::string("numuCC_part_bdt_4ch").size());
+    int flag_noP = 0;
+    if(rest.find("noP_") == 0){ flag_noP = 1; rest = rest.substr(3); }
+    std::string cat = "", type = "";
+    if(rest.size() > 1 && rest[0] == '_'){
+      size_t posType = rest.find('_', 1);
+      cat = rest.substr(1, posType == std::string::npos ? std::string::npos : posType-1);
+      if(posType != std::string::npos) type = rest.substr(posType+1);
+    }
+    int want = (cat == "Np") ? 3 : (cat == "PorLNp") ? 2 : (cat == "Trk0p") ? 1 : (cat == "G0p") ? 0 : (cat == "0p") ? -2 : -1;
+    if(want == -1 || !(type == "" || type == "sig" || type == "bck" || type == "ext" || type == "dirt")){
+      std::cout << "get_cut_pass: unknown 4-channel name " << ch_name << std::endl;
+      return false;
+    }
+    if(type == "sig" && map_cuts_flag["XsnumuCCinFV"]==false) return false;
+    if((type == "bck" || type == "dirt") && map_cuts_flag["XsnumuCCinFV"]==true) return false;
+
+    if(require_FC >= 0 && eval.match_isFC != require_FC) return false;
+    if(require_lepton >= 0 && info.flag_FC_lepton != (require_lepton == 1)) return false;
+    if(require_hadron >= 0 && info.flag_FC_hadron != (require_hadron == 1)) return false;
+    if(require_any_PC && info.flag_FC_lepton && info.flag_FC_hadron) return false;
+
+    if(tagger.numu_score<0.9 || pfeval.reco_muonMomentum[3]<0) return false;
+
+    if(!info.part_4ch_bins_set){
+      info.part_4ch_bins = get_particle_0pNp_4ch_bins(pfeval, space, pandora, lantern, 45, 45);
+      info.part_4ch_bins_set = true;
+    }
+    int bin = flag_noP ? info.part_4ch_bins.second : info.part_4ch_bins.first;
+    return (want == -2) ? (bin < 2) : (bin == want);
   }
 
   if(ch_name_string == "numuCC_part_bdt_Np_sig"     || ch_name_string == "numuCC_part_bdt_Np_bck"     || ch_name_string == "numuCC_part_bdt_Np_ext"     || ch_name_string == "numuCC_part_bdt_Np_dirt"     || ch_name_string == "numuCC_part_bdt_Np"

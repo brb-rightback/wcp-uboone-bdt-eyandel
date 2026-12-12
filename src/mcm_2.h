@@ -961,22 +961,9 @@ std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_wei
         }
 
       }else if (option == "reweight"){
-        std::get<2>(event_info).resize(1000);
-        std::get<3>(event_info).push_back(1000);
-        if(!(flag_reweight)) reweight = get_weight("add_weight", eval, pfeval, kine, tagger, glee, get_rw_info(true), get_time_info_allruns());
-        for (size_t j=0;j!=1000;j++){
-          if(flag_reweight){
-            if (eval.weight_cv>0 && reweight!=1){
-              gRandom->SetSeed(j*reweight*77777);
-              double rand = gRandom->Gaus(reweight,abs(1-reweight));
-              std::get<2>(event_info).at(j) = (rand-reweight)/reweight;
-            }else std::get<2>(event_info).at(j) = 0;
-          }else{
-            gRandom->SetSeed(j*reweight*77777);
-            double rand = gRandom->Gaus(1,abs(1-reweight));
-            std::get<2>(event_info).at(j) = rand-1;
-          }
-        }
+        // analytic uncorrelated term: one unisim per bin of the reweighting functions (get_rw_bin_variations)
+        std::get<2>(event_info) = get_rw_bin_variations(eval, pfeval, kine, tagger, flag_reweight ? get_rw_info() : get_rw_info(true), flag_reweight);
+        for (size_t j=0;j!=std::get<2>(event_info).size();j++) std::get<3>(event_info).push_back(1);
       }else if (option == "reweight_cor"){
         std::get<2>(event_info).resize(1);
         std::get<3>(event_info).push_back(1);
@@ -1207,7 +1194,7 @@ std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_wei
   }else if (option == "reinteractions_proton_Geant4"){
     sup_lengths.push_back(1000);
   }else if (option == "reweight"){
-    sup_lengths.push_back(1000);
+    for (int j=0;j!=get_rw_nbins(get_rw_info());j++) sup_lengths.push_back(1); // one unisim per bin of the reweighting functions
   }else if (option == "reweight_cor"){
     sup_lengths.push_back(1);
   }else if (option == "UBGenieFluxSmallUni"){
