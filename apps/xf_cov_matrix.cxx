@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 
 #include "WCPLEEANA/master_cov_matrix.h"
 #include "WCPLEEANA/bayes.h"
@@ -30,6 +31,8 @@ int main( int argc, char** argv )
   int run = 1; // run 1 ..
   int flag_spec_weights = 0;
   bool flag_osc = false;
+  TString rw_filename = "./configurations/rw_cv_input.txt"; // -w: reweighting functions (runs 18, 19)
+  TString rw_tag = "";                                       // -t: name of the reweighting systematic (output file name)
   argc = LEEana::join_option_values(argc, argv, 1); // also take "-x VALUE" for "-xVALUE"
   for (Int_t i=1;i!=argc;i++){
     switch(argv[i][1]){
@@ -42,13 +45,31 @@ int main( int argc, char** argv )
     case 'o':
       flag_osc = atoi(&argv[i][2]);
       break;
+    case 'w':
+      rw_filename = &argv[i][2];
+      break;
+    case 't':
+      rw_tag = &argv[i][2];
+      break;
     }
   }
 
+  // reweighting systematics (18, 19): the files of rw_sys_input.txt, without it those of xf_input.txt (#period 18 / 19, or 0:
+  // the files of all knobs). One systematic per reweighting configuration (-w); with -t <name> its own output file
+  // (XsFlux/cov_<run>_<name>.root), so several of them can be added in TLee ("Cov" rows of TLee_config.txt)
   TString xf_input_config_file = "./configurations/xf_input.txt";
-  if (run>17) xf_input_config_file = "./configurations/rw_sys_input.txt";
+  if (run>17 && std::ifstream("./configurations/rw_sys_input.txt").good()) xf_input_config_file = "./configurations/rw_sys_input.txt";
+  if (rw_tag == "" && rw_filename != "./configurations/rw_cv_input.txt" && run>17){
+    std::cout << "ERROR: -w " << rw_filename << " without -t <name>: give the reweighting systematic a name for its output file" << std::endl;
+    exit(EXIT_FAILURE);
+  }
+  if ((run>17 || run==0) && !std::ifstream(rw_filename.Data()).good()){
+    std::cout << "ERROR: no reweighting configuration " << rw_filename << std::endl;
+    exit(EXIT_FAILURE);
+  }
+  std::cout << "Reweighting configuration: " << rw_filename << (rw_tag != "" ? ", systematic " + rw_tag : TString("")) << std::endl;
 
-  CovMatrix cov("./configurations/cov_input.txt", xf_input_config_file, "./configurations/xf_file_ch.txt", "./configurations/rw_cv_input.txt");
+  CovMatrix cov("./configurations/cov_input.txt", xf_input_config_file, "./configurations/xf_file_ch.txt", rw_filename);
   // cov.add_disabled_ch_name("BG_nueCC_FC_overlay");
   // cov.add_disabled_ch_name("BG_nueCC_PC_overlay");
   // cov.add_disabled_ch_name("BG_nueCC_FC_dirt");
@@ -109,6 +130,7 @@ int main( int argc, char** argv )
       //  std::cout << input_filename << " " << filetype << " " << out_filename << std::endl; 
     }
   }
+  if (run>17 && rw_tag != "") outfile_name = Form("./hist_rootfiles/XsFlux/cov_%d_%s.root", run, rw_tag.Data());
   std::cout << outfile_name << std::endl;
   TMatrixD* cov_add_mat = cov.get_add_cov_matrix();
   // create a covariance matrix for bootstrapping ...

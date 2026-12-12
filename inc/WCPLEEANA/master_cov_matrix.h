@@ -113,7 +113,8 @@ namespace LEEana{
 
     // flux / cross section systematics (xf_cov_matrix, xs_cov_matrix -r<run>): a file of xf_input.txt is used for the
     // systematic number run if its #period is run, or 0 (a file with the weights of all knobs, merge_xf ... all; run 1-17)
-    bool use_xf_file(int period, int run){return period == run || (period == 0 && get_xf_knob_name(run) != "");};
+    // the reweighting systematics (18, 19) need no knob weights: also the files of all knobs (#period 0)
+    bool use_xf_file(int period, int run){return period == run || (period == 0 && (get_xf_knob_name(run) != "" || run == 18 || run == 19));};
     // knob of T_weight to use for the systematic number xf_run (see get_xf_knob_name); true for a file with the weights of
     // several knobs, whose events without weights for this knob are then skipped
     bool get_xf_option(TTree *T_weight, TString& option, TString input_filename);

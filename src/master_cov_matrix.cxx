@@ -88,8 +88,8 @@ LEEana::CovMatrix::CovMatrix(TString cov_filename, TString cv_filename, TString 
       //reads the gerneral reweighig parameters
       std::string line;
       std::getline(infile_rw, line);
-      while(line.empty()) {std::getline(infile_rw, line);}
-      if(line == "end") break;
+      while(line.empty() && infile_rw.good()) {std::getline(infile_rw, line);}
+      if(line == "end" || line.empty()) break; // "end", or the end of a file without it (an endless loop before)
       std::istringstream iss(line);
       iss >> flag_reweight_i >> cut_str >> var_str >> min_var >> max_var >> use_underflow >> use_overflow >> equal_bins;
       if(flag_reweight_i) flag_reweight=1;

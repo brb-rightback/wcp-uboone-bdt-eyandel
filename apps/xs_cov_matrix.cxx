@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 
 #include "WCPLEEANA/master_cov_matrix.h"
 #include "WCPLEEANA/bayes.h"
@@ -30,6 +31,8 @@ int main( int argc, char** argv )
   }
   int run = 17; // run 1 ... xs ...
   int flag_save_each_universe=0;
+  TString rw_filename = "./configurations/rw_cv_input.txt"; // -w: reweighting functions (runs 0, 18, 19)
+  TString rw_tag = "";                                       // -t: name of the reweighting systematic (output file names)
   argc = LEEana::join_option_values(argc, argv, 1); // also take "-x VALUE" for "-xVALUE"
   for (Int_t i=1;i!=argc;i++){
     switch(argv[i][1]){
@@ -40,6 +43,12 @@ int main( int argc, char** argv )
       flag_save_each_universe = atoi(&argv[i][2]); // which run period
       std::cout<<"Setting flag_save_each_universe to "<<flag_save_each_universe<<std::endl;
       break;
+    case 'w':
+      rw_filename = &argv[i][2];
+      break;
+    case 't':
+      rw_tag = &argv[i][2];
+      break;
     }
   }
   if (run !=17 && run!=0 && run!=18 && run!=19) {
@@ -47,10 +56,22 @@ int main( int argc, char** argv )
     run = 17;
   }
 
+  // reweighting systematics (18, 19): the files of rw_sys_input.txt, without it those of xf_input.txt (#period 18 / 19, or 0:
+  // the files of all knobs). One systematic per reweighting configuration (-w); with -t <name> its own output file
+  // (XsFlux/cov_rw_<name>.root, cov_rw_cor_<name>.root), so several of them can be added in TLee ("Cov" rows of TLee_config.txt)
   TString xf_input_config_file = "./configurations/xf_input.txt";
-  if (run>17) xf_input_config_file = "./configurations/rw_sys_input.txt";
+  if (run>17 && std::ifstream("./configurations/rw_sys_input.txt").good()) xf_input_config_file = "./configurations/rw_sys_input.txt";
+  if (rw_tag == "" && rw_filename != "./configurations/rw_cv_input.txt" && run>17){
+    std::cout << "ERROR: -w " << rw_filename << " without -t <name>: give the reweighting systematic a name for its output file" << std::endl;
+    exit(EXIT_FAILURE);
+  }
+  if ((run>17 || run==0) && !std::ifstream(rw_filename.Data()).good()){
+    std::cout << "ERROR: no reweighting configuration " << rw_filename << std::endl;
+    exit(EXIT_FAILURE);
+  }
+  std::cout << "Reweighting configuration: " << rw_filename << (rw_tag != "" ? ", systematic " + rw_tag : TString("")) << std::endl;
 
-  CovMatrix cov("./configurations/cov_input.txt", xf_input_config_file, "./configurations/xf_file_ch.txt", "./configurations/rw_cv_input.txt");
+  CovMatrix cov("./configurations/cov_input.txt", xf_input_config_file, "./configurations/xf_file_ch.txt", rw_filename);
   // cov.add_disabled_ch_name("BG_nueCC_FC_overlay");
   // cov.add_disabled_ch_name("BG_nueCC_PC_overlay");
   // cov.add_disabled_ch_name("BG_nueCC_FC_dirt");
@@ -152,8 +173,8 @@ int main( int argc, char** argv )
   
   // hack ...
   outfile_name = "./hist_rootfiles/XsFlux/cov_xs.root";
-  if(run==18) outfile_name = "./hist_rootfiles/XsFlux/cov_rw.root";
-  if(run==19) outfile_name = "./hist_rootfiles/XsFlux/cov_rw_cor.root";
+  if(run==18) outfile_name = "./hist_rootfiles/XsFlux/cov_rw" + (rw_tag != "" ? "_" + rw_tag : TString("")) + ".root";
+  if(run==19) outfile_name = "./hist_rootfiles/XsFlux/cov_rw_cor" + (rw_tag != "" ? "_" + rw_tag : TString("")) + ".root";
   std::cout << outfile_name << std::endl;
   TMatrixD* cov_add_mat = cov.get_add_cov_matrix();
   // create a covariance matrix for bootstrapping ...
