@@ -1,0 +1,3 @@
+/exp/uboone/data/users/bbogart/v08_00_00_98/checkout_extgen_neut_bnb_run4c_reco2_24000_full.root all
+/exp/uboone/data/users/bbogart/v08_00_00_98/./checkout_extgen_neut_bnb_run4c_reco2_24000_full.root all
+end end

@@ -1,0 +1,47 @@
+# fakedata Kp_costhetamup_2d, val (make_fakedata_configs.py)
+#
+# channels_observation flag_lookelsewhere
+  8 0
+#
+# run index support target xsflux det add mcstat mcstatcor  (no detector / dirt systematics: fake data)
+# leading proton KE x cos(muon, proton) Np
+  1 91200 none 0-195 1 0 0 1 1
+# leading proton KE x cos(muon, proton) PorLNp
+  1 91201 none 196-233 1 0 0 1 1
+# leading proton KE x cos(muon, proton) Trk0p
+  1 91202 none 234-237 1 0 0 1 1
+# leading proton KE x cos(muon, proton) G0p
+  1 91203 none 238-241 1 0 0 1 1
+# leading proton KE x cos(muon, proton) all channels
+  1 91204 none 0-241 1 0 0 1 1
+# leading proton KE x cos(muon, proton) Np LFCHFC only
+  1 91205 none 0-97 1 0 0 1 1
+# leading proton KE x cos(muon, proton) PorLNp LFCHFC only
+  1 91206 none 196-214 1 0 0 1 1
+# leading proton KE x cos(muon, proton) Trk0p LFCHFC only
+  1 91207 none 234-235 1 0 0 1 1
+# leading proton KE x cos(muon, proton) G0p LFCHFC only
+  1 91208 none 238-239 1 0 0 1 1
+# leading proton KE x cos(muon, proton) all channels LFCHFC only
+  1 91209 none 0-97,196-214,234-235,238-239 1 0 0 1 1
+# leading proton KE x cos(muon, proton) Np LPCorHPC only
+  1 91210 none 98-195 1 0 0 1 1
+# leading proton KE x cos(muon, proton) PorLNp LPCorHPC only
+  1 91211 none 215-233 1 0 0 1 1
+# leading proton KE x cos(muon, proton) Trk0p LPCorHPC only
+  1 91212 none 236-237 1 0 0 1 1
+# leading proton KE x cos(muon, proton) G0p LPCorHPC only
+  1 91213 none 240-241 1 0 0 1 1
+# leading proton KE x cos(muon, proton) all channels LPCorHPC only
+  1 91214 none 98-195,215-233,236-237,240-241 1 0 0 1 1
+#
+# flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
+XsFlux 17
+#
+# covariance G + P + M (TLee::extra_cov, part of the flux / XS systematics; Cov on file matrix replace_index label)
+Cov  1  cov_18_pke.root   frac_cov_xf_mat_18  0  Proton_KE_uncor
+Cov  1  cov_19_pke.root   frac_cov_xf_mat_19  0  Proton_KE_cor
+Cov  1  cov_18_muon.root  frac_cov_xf_mat_18  0  Muon_cos_Emu_uncor
+Cov  1  cov_19_muon.root  frac_cov_xf_mat_19  0  Muon_cos_Emu_cor
+Cov  1  cov_20.root       frac_cov_xf_mat_20  0  GiBUU_unisim
+End

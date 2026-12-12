@@ -1,0 +1,47 @@
+# fakedata costhetamup_1d, val (make_fakedata_configs.py)
+#
+# channels_observation flag_lookelsewhere
+  8 0
+#
+# run index support target xsflux det add mcstat mcstatcor  (no detector / dirt systematics: fake data)
+# cos(muon, leading proton) Np
+  1 91000 none 0-39 1 0 0 1 1
+# cos(muon, leading proton) PorLNp
+  1 91001 none 40-43 1 0 0 1 1
+# cos(muon, leading proton) Trk0p
+  1 91002 none 44-47 1 0 0 1 1
+# cos(muon, leading proton) G0p
+  1 91003 none 48-51 1 0 0 1 1
+# cos(muon, leading proton) all channels
+  1 91004 none 0-51 1 0 0 1 1
+# cos(muon, leading proton) Np LFCHFC only
+  1 91005 none 0-19 1 0 0 1 1
+# cos(muon, leading proton) PorLNp LFCHFC only
+  1 91006 none 40-41 1 0 0 1 1
+# cos(muon, leading proton) Trk0p LFCHFC only
+  1 91007 none 44-45 1 0 0 1 1
+# cos(muon, leading proton) G0p LFCHFC only
+  1 91008 none 48-49 1 0 0 1 1
+# cos(muon, leading proton) all channels LFCHFC only
+  1 91009 none 0-19,40-41,44-45,48-49 1 0 0 1 1
+# cos(muon, leading proton) Np LPCorHPC only
+  1 91010 none 20-39 1 0 0 1 1
+# cos(muon, leading proton) PorLNp LPCorHPC only
+  1 91011 none 42-43 1 0 0 1 1
+# cos(muon, leading proton) Trk0p LPCorHPC only
+  1 91012 none 46-47 1 0 0 1 1
+# cos(muon, leading proton) G0p LPCorHPC only
+  1 91013 none 50-51 1 0 0 1 1
+# cos(muon, leading proton) all channels LPCorHPC only
+  1 91014 none 20-39,42-43,46-47,50-51 1 0 0 1 1
+#
+# flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
+XsFlux 17
+#
+# covariance G + P + M (TLee::extra_cov, part of the flux / XS systematics; Cov on file matrix replace_index label)
+Cov  1  cov_18_pke.root   frac_cov_xf_mat_18  0  Proton_KE_uncor
+Cov  1  cov_19_pke.root   frac_cov_xf_mat_19  0  Proton_KE_cor
+Cov  1  cov_18_muon.root  frac_cov_xf_mat_18  0  Muon_cos_Emu_uncor
+Cov  1  cov_19_muon.root  frac_cov_xf_mat_19  0  Muon_cos_Emu_cor
+Cov  1  cov_20.root       frac_cov_xf_mat_20  0  GiBUU_unisim
+End
