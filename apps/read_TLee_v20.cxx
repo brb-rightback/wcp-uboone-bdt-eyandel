@@ -37,6 +37,7 @@ struct TLeeConfigGlobal {
   int channels_observation;     // number of observation channels (hdata_obsch_# in the spectra file)
   bool flag_lookelsewhere;      // chi2 decomposition (Plotting_singlecase) in the goodness-of-fit tests
   bool flag_file;               // TLee_config.txt was read (otherwise Configure_Lee.h values)
+  vector<TLee::ExtraCov> extra_cov;// additional covariance files ("Cov" rows, switched on)
 };
 
 // Bin list "1,3-6" -> 1,3,4,5,6 (global bin indices); "none" -> empty
@@ -63,6 +64,13 @@ vector<int> parse_bin_list(TString str, TString filename, int line)
 // TLee_config.txt, entries separated by spaces:
 //   first row (global options):  channels_observation  flag_lookelsewhere(0/1)
 //   then one test per row:       run(0/1)  index  support_bins  target_bins  xsflux(0/1)  det(0/1)  add(0/1)  mcstat(0/1)  mcstatcor(0/1)
+//   and any number of additional covariance files (TLee::extra_cov, part of the flux/Xs systematics, so of the tests with xsflux 1):
+//                                Cov  on(0/1)  file  matrix  replace_index  label
+//     file in flux_Xs_directory, matrix the fractional covariance in it; replace_index 0: added, shown as label in the
+//     systematics plots ("_" -> space); r (1-17): used instead of cov_r.root, e.g.
+//       Cov  1  cov_18.root  frac_cov_xf_mat_18  0   Reweight_uncor      (total rate, xf_cov_matrix -r18)
+//       Cov  1  cov_xs.root  frac_cov_xf_mat_17  17  XS                  (unfolding, xs_cov_matrix -r17 instead of cov_17.root)
+//       Cov  1  cov_rw.root  frac_cov_xf_mat_18  0   Reweight_uncor      (unfolding, xs_cov_matrix -r18)
 // Rows with run 0 are skipped; "#" starts a comment; reading stops at a row starting with "End".
 vector<TLeeConfigTest> read_TLee_config(TString filename, TLeeConfigGlobal& global)
 {
@@ -70,6 +78,7 @@ vector<TLeeConfigTest> read_TLee_config(TString filename, TLeeConfigGlobal& glob
   global.channels_observation = config_Lee::channels_observation;
   global.flag_lookelsewhere = config_Lee::flag_lookelsewhere;
   global.flag_file = false;
+  global.extra_cov.clear();
   ifstream infile(filename);
   if( !infile ) {
     cout<<" ---> No "<<filename<<": no goodness-of-fit tests from the configuration file, global options of Configure_Lee.h"<<endl;
@@ -106,6 +115,27 @@ vector<TLeeConfigTest> read_TLee_config(TString filename, TLeeConfigGlobal& glob
       continue;
     }
 
+    if( entries.at(0)=="Cov" ) {// additional covariance file
+      if( entries.size()!=6 ) {
+        cerr<<" ---> Error "<<filename<<" line "<<line<<": "<<entries.size()<<" entries, expected 6 (Cov on file matrix replace_index label)"<<endl;
+        exit(1);
+      }
+      TString val_on = entries.at(1), val_replace = entries.at(4);
+      if( !(val_on=="0" || val_on=="1") || !val_replace.IsDigit() || val_replace=="" ) {
+        cerr<<" ---> Error "<<filename<<" line "<<line<<": \"Cov "<<val_on<<" ... "<<val_replace<<"\", expected on 0 or 1 and replace_index >= 0"<<endl;
+        exit(1);
+      }
+      if( val_on=="0" ) continue;
+      TLee::ExtraCov extra;
+      extra.file = entries.at(2);
+      extra.matrix = entries.at(3);
+      extra.replace_index = val_replace.Atoi();
+      extra.label = entries.at(5);
+      extra.label.ReplaceAll("_", " ");
+      global.extra_cov.push_back( extra );
+      continue;
+    }
+
     if( entries.size()!=9 ) {
       cerr<<" ---> Error "<<filename<<" line "<<line<<": "<<entries.size()<<" entries, expected 9 (run index support target xsflux det add mcstat mcstatcor)"<<endl;
       exit(1);
@@ -138,7 +168,7 @@ vector<TLeeConfigTest> read_TLee_config(TString filename, TLeeConfigGlobal& glob
     exit(1);
   }
   cout<<" ---> "<<filename<<": channels_observation "<<global.channels_observation<<", flag_lookelsewhere "<<global.flag_lookelsewhere
-      <<", "<<tests.size()<<" goodness-of-fit tests to run"<<endl;
+      <<", "<<tests.size()<<" goodness-of-fit tests to run, "<<global.extra_cov.size()<<" additional covariance files"<<endl;
   return tests;
 }
 
@@ -254,6 +284,10 @@ int main(int argc, char** argv)
   Lee_test->flag_syst_flux_Xs    = flag_load_flux_Xs;
   Lee_test->flag_syst_reweight    = config_Lee::flag_syst_reweight;
   Lee_test->flag_syst_reweight_cor    = config_Lee::flag_syst_reweight_cor;
+  Lee_test->one_rw              = config_Lee::one_rw;// plotting options (were not set)
+  Lee_test->flag_split_geant    = config_Lee::flag_split_geant;
+  Lee_test->flag_split_pot_t    = config_Lee::flag_split_pot_t;
+  Lee_test->flag_use_xs_sys     = config_Lee::flag_use_xs_sys;
   //Erin
   Lee_test->flag_syst_time    = config_Lee::flag_syst_time;
   Lee_test->flag_syst_detector   = flag_load_detector;
@@ -265,6 +299,7 @@ int main(int argc, char** argv)
   Lee_test->channels_observation   = config_global.channels_observation;
   Lee_test->syst_cov_flux_Xs_begin = config_Lee::syst_cov_flux_Xs_begin;
   Lee_test->syst_cov_flux_Xs_end   = config_Lee::syst_cov_flux_Xs_end;
+  Lee_test->extra_cov              = config_global.extra_cov;
   Lee_test->syst_cov_mc_stat_begin = config_Lee::syst_cov_mc_stat_begin;
   Lee_test->syst_cov_mc_stat_end   = config_Lee::syst_cov_mc_stat_end;
 
@@ -1524,6 +1559,10 @@ int main(int argc, char** argv)
   cout<<" ---> flag_syst_mc_stat    "<<Lee_test->flag_syst_mc_stat<<endl;
   cout<<" ---> flag_syst_reweight       "<<Lee_test->flag_syst_reweight<<endl;
   cout<<" ---> flag_syst_reweight_cor   "<<Lee_test->flag_syst_reweight_cor<<endl;
+  for(size_t k=0; k<Lee_test->extra_cov.size(); k++) {
+    cout<<" ---> additional covariance  "<<Lee_test->extra_cov[k].file<<" "<<Lee_test->extra_cov[k].matrix
+        <<( Lee_test->extra_cov[k].replace_index>0 ? TString::Format(" (replaces cov_%d.root)", Lee_test->extra_cov[k].replace_index) : TString(" \"")+Lee_test->extra_cov[k].label+"\"" )<<endl;
+  }
   //Erin
   cout<<" ---> flag_syst_time       "<<Lee_test->flag_syst_time<<endl;
   //

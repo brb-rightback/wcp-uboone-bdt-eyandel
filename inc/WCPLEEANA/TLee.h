@@ -9,6 +9,7 @@
 using namespace std;
 
 #include<map>
+#include<set>
 #include<vector>
 #include<algorithm>
 
@@ -160,6 +161,20 @@ public:
   int channels_observation;
   int syst_cov_flux_Xs_begin;
   int syst_cov_flux_Xs_end;
+
+  // Additional covariance files ("Cov" rows of TLee_config.txt), any number: fractional matrices (as frac_cov_xf_mat_<N>)
+  // in flux_Xs_directory, part of the flux/Xs systematics (flag_syst_flux_Xs). With replace_index r (syst_cov_flux_Xs_begin
+  // ... syst_cov_flux_Xs_end) the matrix is used instead of cov_r.root (e.g. cov_xs.root for cov_17.root), in its place
+  // (flux, Xs, reinteraction breakdown); otherwise it is added and shown on its own in the systematics plots (label).
+  // Per-source matrices: matrix_sub_flux_geant4_Xs_*[r] for a replacement, [extra_cov_key0 + k] for extra_cov[k] otherwise.
+  struct ExtraCov {
+    TString file;
+    TString matrix;
+    int replace_index;
+    TString label;
+  };
+  vector<ExtraCov> extra_cov;
+  static const int extra_cov_key0 = 100;
   int syst_cov_mc_stat_begin;
   int syst_cov_mc_stat_end;
 

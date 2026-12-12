@@ -1370,6 +1370,32 @@ void TLee::Plotting_systematics()
   TH1D *h1_time_fraction = new TH1D("h1_time_fraction", "", rows, 0, rows);
   //
 
+  // additional covariance files shown on their own (extra_cov without replace_index), loaded with the flux/Xs systematics
+  const int colors_extra[] = {kYellow+2, kTeal+2, kAzure+7, kOrange+7, kSpring-6, kViolet+1, kPink-6, kCyan+3, kGray+2, kGreen+3};
+  const int num_colors_extra = sizeof(colors_extra)/sizeof(colors_extra[0]);
+  vector<int> vc_extra_key;
+  vector<TString> vc_extra_label;
+  vector<TH1D*> vc_extra_relerr;
+  vector<TH1D*> vc_extra_fraction;
+  for(size_t k=0; k<extra_cov.size(); k++) {
+	int key = extra_cov_key0 + (int)k;
+	if( extra_cov[k].replace_index!=0 || !flag_syst_flux_Xs ) continue;
+	if( matrix_sub_flux_geant4_Xs_newworld.find(key)==matrix_sub_flux_geant4_Xs_newworld.end() ) continue;
+	int n = vc_extra_key.size();
+	vc_extra_key.push_back( key );
+	vc_extra_label.push_back( extra_cov[k].label );
+	vc_extra_relerr.push_back( new TH1D(TString::Format("h1_extra%d_relerr", n), "", rows, 0, rows) );
+	vc_extra_fraction.push_back( new TH1D(TString::Format("h1_extra%d_fraction", n), "", rows, 0, rows) );
+	int color_extra = colors_extra[n % num_colors_extra];
+	vc_extra_relerr[n]->SetLineColor(color_extra);
+	vc_extra_fraction[n]->SetFillColor(color_extra); vc_extra_fraction[n]->SetLineColor(color_extra);
+	if( n>=num_colors_extra ) {// colors used again: dashed / hatched
+	  vc_extra_relerr[n]->SetLineStyle(7);
+	  vc_extra_fraction[n]->SetFillStyle(3354);
+	}
+  }
+  int num_extra = vc_extra_key.size();
+
   TH1D *h1_pred_totalsyst = new TH1D("h1_pred_totalsyst", "", rows, 0, rows);
   TH1D *h1_meas = new TH1D("h1_meas", "", rows, 0, rows);
 
@@ -1466,6 +1492,12 @@ void TLee::Plotting_systematics()
           //
         }
 
+        for(int n=0; n<num_extra; n++) {
+          double cov_extra = matrix_sub_flux_geant4_Xs_newworld[vc_extra_key[n]](ibin-1, ibin-1);
+          if( val_cv!=0 ) vc_extra_relerr[n]->SetBinContent( ibin, sqrt( cov_extra )/val_cv );
+          if( cov_total!=0 ) vc_extra_fraction[n]->SetBinContent( ibin, cov_extra*100./cov_total );
+        }
+
         h1_pred_totalsyst->SetBinContent( ibin, val_cv ); h1_pred_totalsyst->SetBinError( ibin, sqrt(cov_total) );
         h1_meas->SetBinContent( ibin, matrix_data_newworld(0, ibin-1) );
 
@@ -1515,6 +1547,7 @@ void TLee::Plotting_systematics()
   if(flag_syst_flux_Xs) h1_Xs_relerr->Draw("same hist"); h1_Xs_relerr->SetLineColor(color_Xs);
   if(flag_syst_reweight) h1_reweight_relerr->Draw("same hist"); h1_reweight_relerr->SetLineColor(color_reweight);
   if(flag_syst_reweight_cor && !one_rw) h1_reweight_cor_relerr->Draw("same hist"); h1_reweight_cor_relerr->SetLineColor(color_reweight_cor);
+  for(int n=0; n<num_extra; n++) vc_extra_relerr[n]->Draw("same hist");
   if(flag_syst_detector) h1_detector_relerr->Draw("same hist"); h1_detector_relerr->SetLineColor(color_detector);
   if(flag_split_geant) h1_geant_relerr->Draw("same hist"); h1_geant_relerr->SetLineColor(color_geant);
   if(flag_split_pot_t) h1_pot_relerr->Draw("same hist"); h1_pot_relerr->SetLineColor(color_pot);
@@ -1552,7 +1585,7 @@ void TLee::Plotting_systematics()
 	line_root_xx[idx]->Draw(); line_root_xx[idx]->SetLineStyle(7); line_root_xx[idx]->SetY2(2.5);
   }
 
-  TLegend *lg_relerr_total = new TLegend(0.81, 0.5, 0.98, 0.89);
+  TLegend *lg_relerr_total = new TLegend(0.81, max(0.12, 0.5-0.04*num_extra), 0.98, 0.89);
   if(flag_syst_mc_stat || flag_syst_mc_stat_cor) lg_relerr_total->AddEntry(h1_mc_stat_relerr, "MC stat", "l");
   if(flag_syst_additional) lg_relerr_total->AddEntry(h1_additional_relerr, "Dirt", "l");
   if(flag_syst_flux_Xs) lg_relerr_total->AddEntry(h1_flux_relerr, "Flux", "l");
@@ -1563,6 +1596,7 @@ void TLee::Plotting_systematics()
   if(flag_syst_flux_Xs) lg_relerr_total->AddEntry(h1_Xs_relerr, "XS", "l");
   if(flag_syst_reweight) lg_relerr_total->AddEntry(h1_reweight_relerr, "Reweight", "l");
   if(flag_syst_reweight_cor && !one_rw) lg_relerr_total->AddEntry(h1_reweight_cor_relerr, "Reweight cor", "l");
+  for(int n=0; n<num_extra; n++) lg_relerr_total->AddEntry(vc_extra_relerr[n], vc_extra_label[n], "l");
   //Erin
   if(flag_syst_time) lg_relerr_total->AddEntry(h1_time_relerr, "Time/Scaling", "l");
   //
@@ -1616,6 +1650,7 @@ void TLee::Plotting_systematics()
     h1_stack_fraction->Add(h1_reweight_cor_fraction);
     h1_reweight_cor_fraction->SetFillColor(color_reweight_cor); h1_reweight_cor_fraction->SetLineColor(color_reweight_cor);//h1_reweight_cor_fraction->SetLineColor(kBlack);
   }
+  for(int n=0; n<num_extra; n++) h1_stack_fraction->Add(vc_extra_fraction[n]);
   //Erin
   if(flag_syst_time) {
 	h1_stack_fraction->Add(h1_time_fraction);
@@ -1640,7 +1675,7 @@ void TLee::Plotting_systematics()
 	line_root_xx[idx]->Draw(); line_root_xx[idx]->SetLineStyle(7); line_root_xx[idx]->SetY2(110);
   }
 
-  TLegend *lg_fraction_total = new TLegend(0.81, 0.55, 0.98, 0.89);
+  TLegend *lg_fraction_total = new TLegend(0.81, max(0.12, 0.55-0.04*num_extra), 0.98, 0.89);
   if(flag_syst_mc_stat || flag_syst_mc_stat_cor)lg_fraction_total->AddEntry(h1_mc_stat_fraction, "MC stat", "f");
   if(flag_syst_additional) lg_fraction_total->AddEntry(h1_additional_fraction, "Dirt", "f");
   if(flag_syst_flux_Xs) lg_fraction_total->AddEntry(h1_flux_fraction, "Flux", "f");
@@ -1651,6 +1686,7 @@ void TLee::Plotting_systematics()
   if(flag_split_pot_t) lg_fraction_total->AddEntry(h1_t_fraction, "Target", "f");
   if(flag_syst_reweight) lg_fraction_total->AddEntry(h1_reweight_fraction, "Reweight", "f");
   if(flag_syst_reweight_cor && !one_rw) lg_fraction_total->AddEntry(h1_reweight_cor_fraction, "Reweight cor", "f");
+  for(int n=0; n<num_extra; n++) lg_fraction_total->AddEntry(vc_extra_fraction[n], vc_extra_label[n], "f");
   //Erin
   if(flag_syst_time) lg_fraction_total->AddEntry(h1_time_fraction, "Time/Scaling", "f");
   //
@@ -2134,6 +2170,19 @@ void TLee::Set_Spectra_MatrixCov()
   TMatrixD matrix_geant_frac(bins_oldworld, bins_oldworld);//for plotting only
   matrix_geant_frac.Zero();
 
+  // cov_<r>.root replaced by an additional covariance file (extra_cov, read after the loop)
+  set<int> set_flux_Xs_replaced;
+  for(size_t k=0; k<extra_cov.size(); k++) {
+	int r = extra_cov[k].replace_index;
+	if( r==0 ) continue;
+	if( r<syst_cov_flux_Xs_begin || r>syst_cov_flux_Xs_end || r>=18 || set_flux_Xs_replaced.count(r) ) {
+	  cerr<<endl<<" ERROR: covariance file "<<extra_cov[k].file<<" replaces cov_"<<r<<".root, which is not one of the flux/Xs files "
+	      <<syst_cov_flux_Xs_begin<<" ... "<<min(syst_cov_flux_Xs_end, 17)<<" or is replaced twice"<<endl<<endl;
+	  exit(1);
+	}
+	set_flux_Xs_replaced.insert(r);
+  }
+
   for(int idx=syst_cov_flux_Xs_begin; idx<=syst_cov_flux_Xs_end; idx++) {
 
 /*
@@ -2197,6 +2246,7 @@ void TLee::Set_Spectra_MatrixCov()
 	  matrix_reweight_cor_frac = 0;
 	  continue;
 	}
+	if( set_flux_Xs_replaced.count(idx) ) continue;// read from its replacement below
 
 	roostr = TString::Format(flux_Xs_directory+"cov_%d.root", idx);
 	map_file_flux_Xs_frac[idx] = new TFile(roostr, "read");
@@ -2236,6 +2286,41 @@ void TLee::Set_Spectra_MatrixCov()
 	map_file_flux_Xs_frac[idx]->Close();
 	delete map_file_flux_Xs_frac[idx];
 	map_file_flux_Xs_frac[idx] = 0;
+  }
+
+  // additional covariance files (extra_cov): part of the flux/Xs systematics
+  for(size_t k=0; k<extra_cov.size(); k++) {
+	if( !flag_syst_flux_Xs ) break;
+	int r = extra_cov[k].replace_index;
+	roostr = flux_Xs_directory + extra_cov[k].file;
+	TFile *file_extra = new TFile(roostr, "read");
+	TMatrixD *matrix_extra = file_extra->IsZombie() ? 0 : (TMatrixD*)file_extra->Get(extra_cov[k].matrix);
+	if( !matrix_extra ) {
+	  cerr<<endl<<" ERROR: no "<<extra_cov[k].matrix<<" in "<<roostr<<" (additional covariance \""<<extra_cov[k].label<<"\")"<<endl<<endl;
+	  exit(1);
+	}
+	if( matrix_extra->GetNrows()!=bins_oldworld || matrix_extra->GetNcols()!=bins_oldworld ) {
+	  cerr<<endl<<" ERROR: "<<extra_cov[k].matrix<<" in "<<roostr<<" is "<<matrix_extra->GetNrows()<<" x "<<matrix_extra->GetNcols()
+	      <<", the prediction has "<<bins_oldworld<<" bins"<<endl<<endl;
+	  exit(1);
+	}
+	int key = (r>0) ? r : extra_cov_key0 + (int)k;
+	if( r>0 ) cout<<TString::Format(" %2d %s (%s, replaces cov_%d.root)", r, roostr.Data(), extra_cov[k].matrix.Data(), r)<<endl;
+	else cout<<TString::Format(" %2s %s (%s, \"%s\")", "+", roostr.Data(), extra_cov[k].matrix.Data(), extra_cov[k].label.Data())<<endl;
+
+	matrix_sub_flux_geant4_Xs_oldworld[key].Clear();
+	matrix_sub_flux_geant4_Xs_oldworld[key].ResizeTo(bins_oldworld, bins_oldworld);
+	matrix_sub_flux_geant4_Xs_oldworld[key] += (*matrix_extra);
+
+	matrix_flux_Xs_frac += (*matrix_extra);
+	// a replacement in the place of the file it replaces (as in the loop above)
+	if( r>=14 && r<=16 ) matrix_geant_frac += (*matrix_extra);
+	if( r>=1 && r<=16 ) matrix_flux_frac += (*matrix_extra);
+	else if( r==17 ) matrix_Xs_frac += (*matrix_extra);
+
+	delete matrix_extra;
+	file_extra->Close();
+	delete file_extra;
   }
   cout<<endl;
 
