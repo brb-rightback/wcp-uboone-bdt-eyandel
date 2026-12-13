@@ -35,6 +35,24 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.segment_divisions = 505;
 	style.segments = { {0, 0, 0, 1, "Np", "all"}, {1, 1, 0, 1, "PorL", "all"}, {2, 2, 0, 1, "Trk0p", "all"}, {3, 3, 0, 1, "G0p", "all"} };
 	return true;
+  case 90005:   // fakedata single_0pNp val
+	style.title_axis_user = "Reco channel";
+	style.description = "single bins: true 0p / Np, one reco bin per channel 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p", "all"}, {1, 1, 0, 1, "G0p", "all"} };
+	return true;
+  case 90006:   // fakedata single_0pNp val
+	style.title_axis_user = "Reco channel";
+	style.description = "single bins: true 0p / Np, one reco bin per channel Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p", "all"} };
+	return true;
+  case 90007:   // fakedata single_0pNp val
+	style.title_axis_user = "Reco channel";
+	style.description = "single bins: true 0p / Np, one reco bin per channel G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "G0p", "all"} };
+	return true;
   case 95000:   // fakedata single_0pNp unfold
 	style.title_axis_user = "Reco channel";
 	style.description = "single bins: true 0p / Np, one reco bin per channel all channels";
@@ -160,6 +178,24 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.description = "muon energy (Emu) LPC constrained by LFC, G0p";
 	style.segment_divisions = 505;
 	style.segments = { {0, 13, 0, 1950, "G0p LPC"} };
+	return true;
+  case 90120:   // fakedata KEmuon_1d val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "Trk0p LFC"}, {14, 27, 0, 1950, "Trk0p LPC"}, {28, 60, 0, 1600, "G0p LFC"}, {61, 74, 0, 1950, "G0p LPC"} };
+	return true;
+  case 90121:   // fakedata KEmuon_1d val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "Trk0p LFC"}, {14, 27, 0, 1950, "Trk0p LPC"} };
+	return true;
+  case 90122:   // fakedata KEmuon_1d val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 32, 0, 1600, "G0p LFC"}, {33, 46, 0, 1950, "G0p LPC"} };
 	return true;
   case 95100:   // fakedata KEmuon_1d unfold
 	style.title_axis_user = "Reco muon KE (MeV)";
@@ -287,6 +323,24 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.segment_divisions = 505;
 	style.segments = { {0, 19, -1, 0.9, "G0p LPC"} };
 	return true;
+  case 90220:   // fakedata costhetamu_1d val
+	style.title_axis_user = "Reco cos#theta_{#mu}";
+	style.description = "muon cos(theta) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 9, -1, 0.8, "Trk0p LFC"}, {10, 29, -1, 0.9, "Trk0p LPC"}, {30, 49, -1, 0.9, "G0p LFC"}, {50, 69, -1, 0.9, "G0p LPC"} };
+	return true;
+  case 90221:   // fakedata costhetamu_1d val
+	style.title_axis_user = "Reco cos#theta_{#mu}";
+	style.description = "muon cos(theta) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 9, -1, 0.8, "Trk0p LFC"}, {10, 29, -1, 0.9, "Trk0p LPC"} };
+	return true;
+  case 90222:   // fakedata costhetamu_1d val
+	style.title_axis_user = "Reco cos#theta_{#mu}";
+	style.description = "muon cos(theta) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 19, -1, 0.9, "G0p LFC"}, {20, 39, -1, 0.9, "G0p LPC"} };
+	return true;
   case 95200:   // fakedata costhetamu_1d unfold
 	style.title_axis_user = "Reco cos#theta_{#mu}";
 	style.description = "muon cos(theta) all channels";
@@ -412,6 +466,24 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.description = "muon pT LPC constrained by LFC, G0p";
 	style.segment_divisions = 505;
 	style.segments = { {0, 12, 0, 1200, "G0p LPC"} };
+	return true;
+  case 90320:   // fakedata ptmu_1d val
+	style.title_axis_user = "Reco p_{T}^{#mu} (MeV)";
+	style.description = "muon pT 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 6, 0, 600, "Trk0p LFC"}, {7, 15, 0, 1200, "Trk0p LPC"}, {16, 33, 0, 850, "G0p LFC"}, {34, 46, 0, 1200, "G0p LPC"} };
+	return true;
+  case 90321:   // fakedata ptmu_1d val
+	style.title_axis_user = "Reco p_{T}^{#mu} (MeV)";
+	style.description = "muon pT Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 6, 0, 600, "Trk0p LFC"}, {7, 15, 0, 1200, "Trk0p LPC"} };
+	return true;
+  case 90322:   // fakedata ptmu_1d val
+	style.title_axis_user = "Reco p_{T}^{#mu} (MeV)";
+	style.description = "muon pT G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 17, 0, 850, "G0p LFC"}, {18, 30, 0, 1200, "G0p LPC"} };
 	return true;
   case 95300:   // fakedata ptmu_1d unfold
 	style.title_axis_user = "Reco p_{T}^{#mu} (MeV)";
@@ -539,6 +611,24 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.segment_divisions = 505;
 	style.segments = { {0, 16, -500, 1900, "G0p LPC"} };
 	return true;
+  case 90420:   // fakedata plmu_1d val
+	style.title_axis_user = "Reco p_{L}^{#mu} (MeV)";
+	style.description = "muon pL 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 18, -500, 1300, "Trk0p LFC"}, {19, 35, -500, 1900, "Trk0p LPC"}, {36, 56, -500, 1500, "G0p LFC"}, {57, 73, -500, 1900, "G0p LPC"} };
+	return true;
+  case 90421:   // fakedata plmu_1d val
+	style.title_axis_user = "Reco p_{L}^{#mu} (MeV)";
+	style.description = "muon pL Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 18, -500, 1300, "Trk0p LFC"}, {19, 35, -500, 1900, "Trk0p LPC"} };
+	return true;
+  case 90422:   // fakedata plmu_1d val
+	style.title_axis_user = "Reco p_{L}^{#mu} (MeV)";
+	style.description = "muon pL G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 20, -500, 1500, "G0p LFC"}, {21, 37, -500, 1900, "G0p LPC"} };
+	return true;
   case 95400:   // fakedata plmu_1d unfold
 	style.title_axis_user = "Reco p_{L}^{#mu} (MeV)";
 	style.description = "muon pL all channels";
@@ -664,6 +754,24 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.description = "muon cos(theta) x Emu LPCorHPC constrained by LFCHFC, G0p";
 	style.segment_divisions = 505;
 	style.segments = { {0, 13, 0, 1950, "G0p LPCorHPC"} };
+	return true;
+  case 90520:   // fakedata costhetamu_Emu_2d val
+	style.title_axis_user = "Reco variable of each channel";
+	style.description = "muon cos(theta) x Emu 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "Trk0p LFCHFC"}, {14, 27, 0, 1950, "Trk0p LPCorHPC"}, {28, 59, 0, 31, "G0p LFCHFC"}, {59, 72, 0, 1950, "G0p LPCorHPC"} };
+	return true;
+  case 90521:   // fakedata costhetamu_Emu_2d val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon cos(theta) x Emu Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "Trk0p LFCHFC"}, {14, 27, 0, 1950, "Trk0p LPCorHPC"} };
+	return true;
+  case 90522:   // fakedata costhetamu_Emu_2d val
+	style.title_axis_user = "Reco variable of each channel";
+	style.description = "muon cos(theta) x Emu G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "G0p LFCHFC"}, {31, 44, 0, 1950, "G0p LPCorHPC"} };
 	return true;
   case 95500:   // fakedata costhetamu_Emu_2d unfold
 	style.title_axis_user = "Reco variable of each channel";
@@ -791,6 +899,24 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.segment_divisions = 505;
 	style.segments = { {0, 12, 0, 1200, "G0p LPCorHPC"} };
 	return true;
+  case 90620:   // fakedata plmu_ptmu_2d val
+	style.title_axis_user = "Reco variable of each channel";
+	style.description = "muon pL x pT 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 6, 0, 600, "Trk0p LFCHFC"}, {7, 15, 0, 1200, "Trk0p LPCorHPC"}, {16, 47, 0, 31, "G0p LFCHFC"}, {47, 59, 0, 1200, "G0p LPCorHPC"} };
+	return true;
+  case 90621:   // fakedata plmu_ptmu_2d val
+	style.title_axis_user = "Reco p_{T}^{#mu} (MeV)";
+	style.description = "muon pL x pT Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 6, 0, 600, "Trk0p LFCHFC"}, {7, 15, 0, 1200, "Trk0p LPCorHPC"} };
+	return true;
+  case 90622:   // fakedata plmu_ptmu_2d val
+	style.title_axis_user = "Reco variable of each channel";
+	style.description = "muon pL x pT G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "G0p LFCHFC"}, {31, 43, 0, 1200, "G0p LPCorHPC"} };
+	return true;
   case 95600:   // fakedata plmu_ptmu_2d unfold
 	style.title_axis_user = "Reco variable of each channel";
 	style.description = "muon pL x pT all channels";
@@ -916,6 +1042,24 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.description = "leading proton KE HPC constrained by HFC, G0p";
 	style.segment_divisions = 505;
 	style.segments = { {0, 0, 0, 1, "G0p HPC", "all"} };
+	return true;
+  case 90720:   // fakedata Kp_1d val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p HFC", "all"}, {1, 1, 0, 1, "Trk0p HPC", "all"}, {2, 2, 0, 1, "G0p HFC", "all"}, {3, 3, 0, 1, "G0p HPC", "all"} };
+	return true;
+  case 90721:   // fakedata Kp_1d val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p HFC", "all"}, {1, 1, 0, 1, "Trk0p HPC", "all"} };
+	return true;
+  case 90722:   // fakedata Kp_1d val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "G0p HFC", "all"}, {1, 1, 0, 1, "G0p HPC", "all"} };
 	return true;
   case 95700:   // fakedata Kp_1d unfold
 	style.title_axis_user = "Reco variable of each channel";
@@ -1043,6 +1187,24 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.segment_divisions = 505;
 	style.segments = { {0, 0, 0, 1, "G0p HPC", "all"} };
 	return true;
+  case 90820:   // fakedata Ksum_1d val
+	style.title_axis_user = "Reco channel";
+	style.description = "summed proton KE 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p HFC", "all"}, {1, 1, 0, 1, "Trk0p HPC", "all"}, {2, 2, 0, 1, "G0p HFC", "all"}, {3, 3, 0, 1, "G0p HPC", "all"} };
+	return true;
+  case 90821:   // fakedata Ksum_1d val
+	style.title_axis_user = "Reco channel";
+	style.description = "summed proton KE Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p HFC", "all"}, {1, 1, 0, 1, "Trk0p HPC", "all"} };
+	return true;
+  case 90822:   // fakedata Ksum_1d val
+	style.title_axis_user = "Reco channel";
+	style.description = "summed proton KE G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "G0p HFC", "all"}, {1, 1, 0, 1, "G0p HPC", "all"} };
+	return true;
   case 95800:   // fakedata Ksum_1d unfold
 	style.title_axis_user = "Reco variable of each channel";
 	style.description = "summed proton KE all channels";
@@ -1168,6 +1330,24 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.description = "leading proton cos(theta_p) LPCorHPC constrained by LFCHFC, G0p";
 	style.segment_divisions = 505;
 	style.segments = { {0, 0, 0, 1, "G0p LPCorHPC", "all"} };
+	return true;
+  case 90920:   // fakedata costhetap_1d val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "Trk0p LPCorHPC", "all"}, {2, 2, 0, 1, "G0p LFCHFC", "all"}, {3, 3, 0, 1, "G0p LPCorHPC", "all"} };
+	return true;
+  case 90921:   // fakedata costhetap_1d val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "Trk0p LPCorHPC", "all"} };
+	return true;
+  case 90922:   // fakedata costhetap_1d val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "G0p LFCHFC", "all"}, {1, 1, 0, 1, "G0p LPCorHPC", "all"} };
 	return true;
   case 95900:   // fakedata costhetap_1d unfold
 	style.title_axis_user = "Reco cos#theta_{p}";
@@ -1295,6 +1475,24 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.segment_divisions = 505;
 	style.segments = { {0, 0, 0, 1, "G0p LPCorHPC", "all"} };
 	return true;
+  case 91020:   // fakedata costhetamup_1d val
+	style.title_axis_user = "Reco channel";
+	style.description = "cos(muon, leading proton) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "Trk0p LPCorHPC", "all"}, {2, 2, 0, 1, "G0p LFCHFC", "all"}, {3, 3, 0, 1, "G0p LPCorHPC", "all"} };
+	return true;
+  case 91021:   // fakedata costhetamup_1d val
+	style.title_axis_user = "Reco channel";
+	style.description = "cos(muon, leading proton) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "Trk0p LPCorHPC", "all"} };
+	return true;
+  case 91022:   // fakedata costhetamup_1d val
+	style.title_axis_user = "Reco channel";
+	style.description = "cos(muon, leading proton) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "G0p LFCHFC", "all"}, {1, 1, 0, 1, "G0p LPCorHPC", "all"} };
+	return true;
   case 96000:   // fakedata costhetamup_1d unfold
 	style.title_axis_user = "Reco cos#theta_{#mu p}";
 	style.description = "cos(muon, leading proton) all channels";
@@ -1420,6 +1618,24 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.description = "leading proton KE x cos(theta_p) LPCorHPC constrained by LFCHFC, G0p";
 	style.segment_divisions = 505;
 	style.segments = { {0, 0, 0, 1, "G0p LPCorHPC", "all"} };
+	return true;
+  case 91120:   // fakedata costhetap_Kp_2d val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE x cos(theta_p) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "Trk0p LPCorHPC", "all"}, {2, 2, 0, 1, "G0p LFCHFC", "all"}, {3, 3, 0, 1, "G0p LPCorHPC", "all"} };
+	return true;
+  case 91121:   // fakedata costhetap_Kp_2d val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE x cos(theta_p) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "Trk0p LPCorHPC", "all"} };
+	return true;
+  case 91122:   // fakedata costhetap_Kp_2d val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE x cos(theta_p) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "G0p LFCHFC", "all"}, {1, 1, 0, 1, "G0p LPCorHPC", "all"} };
 	return true;
   case 96100:   // fakedata costhetap_Kp_2d unfold
 	style.title_axis_user = "Reco variable of each channel";
@@ -1547,6 +1763,24 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.segment_divisions = 505;
 	style.segments = { {0, 0, 0, 1, "G0p LPCorHPC", "all"} };
 	return true;
+  case 91220:   // fakedata Kp_costhetamup_2d val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE x cos(muon, proton) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "Trk0p LPCorHPC", "all"}, {2, 2, 0, 1, "G0p LFCHFC", "all"}, {3, 3, 0, 1, "G0p LPCorHPC", "all"} };
+	return true;
+  case 91221:   // fakedata Kp_costhetamup_2d val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE x cos(muon, proton) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "Trk0p LPCorHPC", "all"} };
+	return true;
+  case 91222:   // fakedata Kp_costhetamup_2d val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE x cos(muon, proton) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "G0p LFCHFC", "all"}, {1, 1, 0, 1, "G0p LPCorHPC", "all"} };
+	return true;
   case 96200:   // fakedata Kp_costhetamup_2d unfold
 	style.title_axis_user = "Reco variable of each channel";
 	style.description = "leading proton KE x cos(muon, proton) all channels";
@@ -1672,6 +1906,24 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.description = "proton multiplicity x summed proton KE HPC constrained by HFC, G0p";
 	style.segment_divisions = 505;
 	style.segments = { {0, 0, 0, 1, "G0p HPC", "all"} };
+	return true;
+  case 91320:   // fakedata Np_mult_Ksum_2d val
+	style.title_axis_user = "Reco channel";
+	style.description = "proton multiplicity x summed proton KE 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p HFC", "all"}, {1, 1, 0, 1, "Trk0p HPC", "all"}, {2, 2, 0, 1, "G0p HFC", "all"}, {3, 3, 0, 1, "G0p HPC", "all"} };
+	return true;
+  case 91321:   // fakedata Np_mult_Ksum_2d val
+	style.title_axis_user = "Reco channel";
+	style.description = "proton multiplicity x summed proton KE Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "Trk0p HFC", "all"}, {1, 1, 0, 1, "Trk0p HPC", "all"} };
+	return true;
+  case 91322:   // fakedata Np_mult_Ksum_2d val
+	style.title_axis_user = "Reco channel";
+	style.description = "proton multiplicity x summed proton KE G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "G0p HFC", "all"}, {1, 1, 0, 1, "G0p HPC", "all"} };
 	return true;
   case 96300:   // fakedata Np_mult_Ksum_2d unfold
 	style.title_axis_user = "Reco variable of each channel";
@@ -1799,6 +2051,24 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.segment_divisions = 505;
 	style.segments = { {0, 0, 0, 1, "G0p HPC", "all"} };
 	return true;
+  case 91420:   // fakedata rwderive_Kp val
+	style.title_axis_user = "Reco leading proton KE (MeV)";
+	style.description = "reco of the proton-KE function derivation 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 2, 0, 1, "Trk0p HFC", "<25,25-35,35-45,ovf"}, {3, 5, 0, 1, "Trk0p HPC", "<25,25-35,35-45,ovf"}, {6, 6, 0, 1, "G0p HFC", "all"}, {7, 7, 0, 1, "G0p HPC", "all"} };
+	return true;
+  case 91421:   // fakedata rwderive_Kp val
+	style.title_axis_user = "Reco leading proton KE (MeV)";
+	style.description = "reco of the proton-KE function derivation Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 2, 0, 1, "Trk0p HFC", "<25,25-35,35-45,ovf"}, {3, 5, 0, 1, "Trk0p HPC", "<25,25-35,35-45,ovf"} };
+	return true;
+  case 91422:   // fakedata rwderive_Kp val
+	style.title_axis_user = "Reco channel";
+	style.description = "reco of the proton-KE function derivation G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "G0p HFC", "all"}, {1, 1, 0, 1, "G0p HPC", "all"} };
+	return true;
   case 91500:   // fakedata emu_cos_Kp val
 	style.title_axis_user = "Reco muon KE (MeV)";
 	style.description = "muon energy (Emu) all channels";
@@ -1888,6 +2158,60 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.description = "leading proton KE HPC constrained by HFC";
 	style.segment_divisions = 505;
 	style.segments = { {0, 18, 45, 495, "K_{p} Np HPC"}, {19, 37, 45, 495, "K_{p} PorL HPC"}, {38, 38, 0, 1, "K_{p} Trk0p HPC", "all"}, {39, 39, 0, 1, "K_{p} G0p HPC", "all"} };
+	return true;
+  case 91515:   // fakedata emu_cos_Kp val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "E_{#mu} Trk0p LFC"}, {14, 27, 0, 1950, "E_{#mu} Trk0p LPC"}, {28, 60, 0, 1600, "E_{#mu} G0p LFC"}, {61, 74, 0, 1950, "E_{#mu} G0p LPC"} };
+	return true;
+  case 91516:   // fakedata emu_cos_Kp val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "E_{#mu} Trk0p LFC"}, {14, 27, 0, 1950, "E_{#mu} Trk0p LPC"} };
+	return true;
+  case 91517:   // fakedata emu_cos_Kp val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 32, 0, 1600, "E_{#mu} G0p LFC"}, {33, 46, 0, 1950, "E_{#mu} G0p LPC"} };
+	return true;
+  case 91518:   // fakedata emu_cos_Kp val
+	style.title_axis_user = "Reco cos#theta_{#mu}";
+	style.description = "muon cos(theta) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 9, -1, 0.8, "cos#theta_{#mu} Trk0p LFC"}, {10, 29, -1, 0.9, "cos#theta_{#mu} Trk0p LPC"}, {30, 49, -1, 0.9, "cos#theta_{#mu} G0p LFC"}, {50, 69, -1, 0.9, "cos#theta_{#mu} G0p LPC"} };
+	return true;
+  case 91519:   // fakedata emu_cos_Kp val
+	style.title_axis_user = "Reco cos#theta_{#mu}";
+	style.description = "muon cos(theta) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 9, -1, 0.8, "cos#theta_{#mu} Trk0p LFC"}, {10, 29, -1, 0.9, "cos#theta_{#mu} Trk0p LPC"} };
+	return true;
+  case 91520:   // fakedata emu_cos_Kp val
+	style.title_axis_user = "Reco cos#theta_{#mu}";
+	style.description = "muon cos(theta) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 19, -1, 0.9, "cos#theta_{#mu} G0p LFC"}, {20, 39, -1, 0.9, "cos#theta_{#mu} G0p LPC"} };
+	return true;
+  case 91521:   // fakedata emu_cos_Kp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "K_{p} Trk0p HFC", "all"}, {1, 1, 0, 1, "K_{p} Trk0p HPC", "all"}, {2, 2, 0, 1, "K_{p} G0p HFC", "all"}, {3, 3, 0, 1, "K_{p} G0p HPC", "all"} };
+	return true;
+  case 91522:   // fakedata emu_cos_Kp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "K_{p} Trk0p HFC", "all"}, {1, 1, 0, 1, "K_{p} Trk0p HPC", "all"} };
+	return true;
+  case 91523:   // fakedata emu_cos_Kp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "K_{p} G0p HFC", "all"}, {1, 1, 0, 1, "K_{p} G0p HPC", "all"} };
 	return true;
   case 91600:   // fakedata emu_cos_Ksum val
 	style.title_axis_user = "Reco muon KE (MeV)";
@@ -1979,6 +2303,60 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.segment_divisions = 505;
 	style.segments = { {0, 36, 45, 945, "#SigmaK_{p} Np HPC"}, {37, 73, 45, 945, "#SigmaK_{p} PorL HPC"}, {74, 74, 0, 1, "#SigmaK_{p} Trk0p HPC", "all"}, {75, 75, 0, 1, "#SigmaK_{p} G0p HPC", "all"} };
 	return true;
+  case 91615:   // fakedata emu_cos_Ksum val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "E_{#mu} Trk0p LFC"}, {14, 27, 0, 1950, "E_{#mu} Trk0p LPC"}, {28, 60, 0, 1600, "E_{#mu} G0p LFC"}, {61, 74, 0, 1950, "E_{#mu} G0p LPC"} };
+	return true;
+  case 91616:   // fakedata emu_cos_Ksum val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "E_{#mu} Trk0p LFC"}, {14, 27, 0, 1950, "E_{#mu} Trk0p LPC"} };
+	return true;
+  case 91617:   // fakedata emu_cos_Ksum val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 32, 0, 1600, "E_{#mu} G0p LFC"}, {33, 46, 0, 1950, "E_{#mu} G0p LPC"} };
+	return true;
+  case 91618:   // fakedata emu_cos_Ksum val
+	style.title_axis_user = "Reco cos#theta_{#mu}";
+	style.description = "muon cos(theta) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 9, -1, 0.8, "cos#theta_{#mu} Trk0p LFC"}, {10, 29, -1, 0.9, "cos#theta_{#mu} Trk0p LPC"}, {30, 49, -1, 0.9, "cos#theta_{#mu} G0p LFC"}, {50, 69, -1, 0.9, "cos#theta_{#mu} G0p LPC"} };
+	return true;
+  case 91619:   // fakedata emu_cos_Ksum val
+	style.title_axis_user = "Reco cos#theta_{#mu}";
+	style.description = "muon cos(theta) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 9, -1, 0.8, "cos#theta_{#mu} Trk0p LFC"}, {10, 29, -1, 0.9, "cos#theta_{#mu} Trk0p LPC"} };
+	return true;
+  case 91620:   // fakedata emu_cos_Ksum val
+	style.title_axis_user = "Reco cos#theta_{#mu}";
+	style.description = "muon cos(theta) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 19, -1, 0.9, "cos#theta_{#mu} G0p LFC"}, {20, 39, -1, 0.9, "cos#theta_{#mu} G0p LPC"} };
+	return true;
+  case 91621:   // fakedata emu_cos_Ksum val
+	style.title_axis_user = "Reco channel";
+	style.description = "summed proton KE 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "#SigmaK_{p} Trk0p HFC", "all"}, {1, 1, 0, 1, "#SigmaK_{p} Trk0p HPC", "all"}, {2, 2, 0, 1, "#SigmaK_{p} G0p HFC", "all"}, {3, 3, 0, 1, "#SigmaK_{p} G0p HPC", "all"} };
+	return true;
+  case 91622:   // fakedata emu_cos_Ksum val
+	style.title_axis_user = "Reco channel";
+	style.description = "summed proton KE Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "#SigmaK_{p} Trk0p HFC", "all"}, {1, 1, 0, 1, "#SigmaK_{p} Trk0p HPC", "all"} };
+	return true;
+  case 91623:   // fakedata emu_cos_Ksum val
+	style.title_axis_user = "Reco channel";
+	style.description = "summed proton KE G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "#SigmaK_{p} G0p HFC", "all"}, {1, 1, 0, 1, "#SigmaK_{p} G0p HPC", "all"} };
+	return true;
   case 91700:   // fakedata pl_pt_Kp val
 	style.title_axis_user = "Reco p_{L}^{#mu} (MeV)";
 	style.description = "muon pL all channels";
@@ -2069,6 +2447,60 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.segment_divisions = 505;
 	style.segments = { {0, 18, 45, 495, "K_{p} Np HPC"}, {19, 37, 45, 495, "K_{p} PorL HPC"}, {38, 38, 0, 1, "K_{p} Trk0p HPC", "all"}, {39, 39, 0, 1, "K_{p} G0p HPC", "all"} };
 	return true;
+  case 91715:   // fakedata pl_pt_Kp val
+	style.title_axis_user = "Reco p_{L}^{#mu} (MeV)";
+	style.description = "muon pL 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 18, -500, 1300, "p_{L} Trk0p LFC"}, {19, 35, -500, 1900, "p_{L} Trk0p LPC"}, {36, 56, -500, 1500, "p_{L} G0p LFC"}, {57, 73, -500, 1900, "p_{L} G0p LPC"} };
+	return true;
+  case 91716:   // fakedata pl_pt_Kp val
+	style.title_axis_user = "Reco p_{L}^{#mu} (MeV)";
+	style.description = "muon pL Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 18, -500, 1300, "p_{L} Trk0p LFC"}, {19, 35, -500, 1900, "p_{L} Trk0p LPC"} };
+	return true;
+  case 91717:   // fakedata pl_pt_Kp val
+	style.title_axis_user = "Reco p_{L}^{#mu} (MeV)";
+	style.description = "muon pL G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 20, -500, 1500, "p_{L} G0p LFC"}, {21, 37, -500, 1900, "p_{L} G0p LPC"} };
+	return true;
+  case 91718:   // fakedata pl_pt_Kp val
+	style.title_axis_user = "Reco p_{T}^{#mu} (MeV)";
+	style.description = "muon pT 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 6, 0, 600, "p_{T} Trk0p LFC"}, {7, 15, 0, 1200, "p_{T} Trk0p LPC"}, {16, 33, 0, 850, "p_{T} G0p LFC"}, {34, 46, 0, 1200, "p_{T} G0p LPC"} };
+	return true;
+  case 91719:   // fakedata pl_pt_Kp val
+	style.title_axis_user = "Reco p_{T}^{#mu} (MeV)";
+	style.description = "muon pT Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 6, 0, 600, "p_{T} Trk0p LFC"}, {7, 15, 0, 1200, "p_{T} Trk0p LPC"} };
+	return true;
+  case 91720:   // fakedata pl_pt_Kp val
+	style.title_axis_user = "Reco p_{T}^{#mu} (MeV)";
+	style.description = "muon pT G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 17, 0, 850, "p_{T} G0p LFC"}, {18, 30, 0, 1200, "p_{T} G0p LPC"} };
+	return true;
+  case 91721:   // fakedata pl_pt_Kp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "K_{p} Trk0p HFC", "all"}, {1, 1, 0, 1, "K_{p} Trk0p HPC", "all"}, {2, 2, 0, 1, "K_{p} G0p HFC", "all"}, {3, 3, 0, 1, "K_{p} G0p HPC", "all"} };
+	return true;
+  case 91722:   // fakedata pl_pt_Kp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "K_{p} Trk0p HFC", "all"}, {1, 1, 0, 1, "K_{p} Trk0p HPC", "all"} };
+	return true;
+  case 91723:   // fakedata pl_pt_Kp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "K_{p} G0p HFC", "all"}, {1, 1, 0, 1, "K_{p} G0p HPC", "all"} };
+	return true;
   case 91800:   // fakedata pl_pt_Ksum val
 	style.title_axis_user = "Reco p_{L}^{#mu} (MeV)";
 	style.description = "muon pL all channels";
@@ -2158,6 +2590,60 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.description = "summed proton KE HPC constrained by HFC";
 	style.segment_divisions = 505;
 	style.segments = { {0, 36, 45, 945, "#SigmaK_{p} Np HPC"}, {37, 73, 45, 945, "#SigmaK_{p} PorL HPC"}, {74, 74, 0, 1, "#SigmaK_{p} Trk0p HPC", "all"}, {75, 75, 0, 1, "#SigmaK_{p} G0p HPC", "all"} };
+	return true;
+  case 91815:   // fakedata pl_pt_Ksum val
+	style.title_axis_user = "Reco p_{L}^{#mu} (MeV)";
+	style.description = "muon pL 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 18, -500, 1300, "p_{L} Trk0p LFC"}, {19, 35, -500, 1900, "p_{L} Trk0p LPC"}, {36, 56, -500, 1500, "p_{L} G0p LFC"}, {57, 73, -500, 1900, "p_{L} G0p LPC"} };
+	return true;
+  case 91816:   // fakedata pl_pt_Ksum val
+	style.title_axis_user = "Reco p_{L}^{#mu} (MeV)";
+	style.description = "muon pL Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 18, -500, 1300, "p_{L} Trk0p LFC"}, {19, 35, -500, 1900, "p_{L} Trk0p LPC"} };
+	return true;
+  case 91817:   // fakedata pl_pt_Ksum val
+	style.title_axis_user = "Reco p_{L}^{#mu} (MeV)";
+	style.description = "muon pL G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 20, -500, 1500, "p_{L} G0p LFC"}, {21, 37, -500, 1900, "p_{L} G0p LPC"} };
+	return true;
+  case 91818:   // fakedata pl_pt_Ksum val
+	style.title_axis_user = "Reco p_{T}^{#mu} (MeV)";
+	style.description = "muon pT 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 6, 0, 600, "p_{T} Trk0p LFC"}, {7, 15, 0, 1200, "p_{T} Trk0p LPC"}, {16, 33, 0, 850, "p_{T} G0p LFC"}, {34, 46, 0, 1200, "p_{T} G0p LPC"} };
+	return true;
+  case 91819:   // fakedata pl_pt_Ksum val
+	style.title_axis_user = "Reco p_{T}^{#mu} (MeV)";
+	style.description = "muon pT Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 6, 0, 600, "p_{T} Trk0p LFC"}, {7, 15, 0, 1200, "p_{T} Trk0p LPC"} };
+	return true;
+  case 91820:   // fakedata pl_pt_Ksum val
+	style.title_axis_user = "Reco p_{T}^{#mu} (MeV)";
+	style.description = "muon pT G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 17, 0, 850, "p_{T} G0p LFC"}, {18, 30, 0, 1200, "p_{T} G0p LPC"} };
+	return true;
+  case 91821:   // fakedata pl_pt_Ksum val
+	style.title_axis_user = "Reco channel";
+	style.description = "summed proton KE 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "#SigmaK_{p} Trk0p HFC", "all"}, {1, 1, 0, 1, "#SigmaK_{p} Trk0p HPC", "all"}, {2, 2, 0, 1, "#SigmaK_{p} G0p HFC", "all"}, {3, 3, 0, 1, "#SigmaK_{p} G0p HPC", "all"} };
+	return true;
+  case 91822:   // fakedata pl_pt_Ksum val
+	style.title_axis_user = "Reco channel";
+	style.description = "summed proton KE Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "#SigmaK_{p} Trk0p HFC", "all"}, {1, 1, 0, 1, "#SigmaK_{p} Trk0p HPC", "all"} };
+	return true;
+  case 91823:   // fakedata pl_pt_Ksum val
+	style.title_axis_user = "Reco channel";
+	style.description = "summed proton KE G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "#SigmaK_{p} G0p HFC", "all"}, {1, 1, 0, 1, "#SigmaK_{p} G0p HPC", "all"} };
 	return true;
   default:
 	return false;
