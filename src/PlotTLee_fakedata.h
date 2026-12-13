@@ -2645,6 +2645,426 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.segment_divisions = 505;
 	style.segments = { {0, 0, 0, 1, "#SigmaK_{p} G0p HFC", "all"}, {1, 1, 0, 1, "#SigmaK_{p} G0p HPC", "all"} };
 	return true;
+  case 91900:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco variable of each channel";
+	style.description = "leading proton KE all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 18, 45, 495, "K_{p} Np HFC"}, {19, 37, 45, 495, "K_{p} Np HPC"}, {38, 56, 45, 495, "K_{p} PorL HFC"}, {57, 75, 45, 495, "K_{p} PorL HPC"}, {76, 76, 0, 1, "K_{p} Trk0p HFC", "all"}, {77, 77, 0, 1, "K_{p} Trk0p HPC", "all"}, {78, 78, 0, 1, "K_{p} G0p HFC", "all"}, {79, 79, 0, 1, "K_{p} G0p HPC", "all"} };
+	return true;
+  case 91901:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco cos#theta_{p}";
+	style.description = "leading proton cos(theta_p) all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 39, -1, 0.95, "cos#theta_{p} Np LFCHFC"}, {40, 79, -1, 0.95, "cos#theta_{p} Np LPCorHPC"}, {80, 80, 0, 1, "cos#theta_{p} PorL LFCHFC", "all"}, {81, 81, 0, 1, "cos#theta_{p} PorL LPCorHPC", "all"}, {82, 82, 0, 1, "cos#theta_{p} Trk0p LFCHFC", "all"}, {83, 83, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"}, {84, 84, 0, 1, "cos#theta_{p} G0p LFCHFC", "all"}, {85, 85, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 91902:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco cos#theta_{p}";
+	style.description = "leading proton cos(theta_p) constrained by leading proton KE, all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 39, 0, 39, "cos#theta_{p} Np LFCHFC"}, {39, 78, -1, 0.95, "cos#theta_{p} Np LPCorHPC"}, {79, 79, 0, 1, "cos#theta_{p} PorL LPCorHPC", "all"}, {80, 80, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"}, {81, 81, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 91903:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco cos#theta_{p}";
+	style.description = "leading proton cos(theta_p) constrained by leading proton KE, Np";
+	style.segment_divisions = 505;
+	style.segments = { {0, 39, 0, 39, "cos#theta_{p} Np LFCHFC"}, {39, 78, -1, 0.95, "cos#theta_{p} Np LPCorHPC"} };
+	return true;
+  case 91904:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) constrained by leading proton KE, PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{p} PorL LPCorHPC", "all"} };
+	return true;
+  case 91905:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) constrained by leading proton KE, Trk0p";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"} };
+	return true;
+  case 91906:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) constrained by leading proton KE, G0p";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 91907:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) constrained by leading proton KE, LFCHFC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 39, 0, 39, "cos#theta_{p} Np LFCHFC"} };
+	return true;
+  case 91908:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco cos#theta_{p}";
+	style.description = "leading proton cos(theta_p) constrained by leading proton KE, LPCorHPC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 39, -1, 0.95, "cos#theta_{p} Np LPCorHPC"}, {40, 40, 0, 1, "cos#theta_{p} PorL LPCorHPC", "all"}, {41, 41, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"}, {42, 42, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 91909:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco variable of each channel";
+	style.description = "leading proton KE HPC constrained by HFC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 18, 45, 495, "K_{p} Np HPC"}, {19, 37, 45, 495, "K_{p} PorL HPC"}, {38, 38, 0, 1, "K_{p} Trk0p HPC", "all"}, {39, 39, 0, 1, "K_{p} G0p HPC", "all"} };
+	return true;
+  case 91910:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco cos#theta_{p}";
+	style.description = "leading proton cos(theta_p) LPCorHPC constrained by LFCHFC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 39, -1, 0.95, "cos#theta_{p} Np LPCorHPC"}, {40, 40, 0, 1, "cos#theta_{p} PorL LPCorHPC", "all"}, {41, 41, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"}, {42, 42, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 91911:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "K_{p} Trk0p HFC", "all"}, {1, 1, 0, 1, "K_{p} Trk0p HPC", "all"}, {2, 2, 0, 1, "K_{p} G0p HFC", "all"}, {3, 3, 0, 1, "K_{p} G0p HPC", "all"} };
+	return true;
+  case 91912:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "K_{p} Trk0p HFC", "all"}, {1, 1, 0, 1, "K_{p} Trk0p HPC", "all"} };
+	return true;
+  case 91913:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "K_{p} G0p HFC", "all"}, {1, 1, 0, 1, "K_{p} G0p HPC", "all"} };
+	return true;
+  case 91914:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{p} Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"}, {2, 2, 0, 1, "cos#theta_{p} G0p LFCHFC", "all"}, {3, 3, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 91915:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{p} Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"} };
+	return true;
+  case 91916:   // fakedata kp_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{p} G0p LFCHFC", "all"}, {1, 1, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92000:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 33, 0, 1650, "E_{#mu} Np LFC"}, {34, 47, 0, 1950, "E_{#mu} Np LPC"}, {48, 80, 0, 1600, "E_{#mu} PorL LFC"}, {81, 94, 0, 1950, "E_{#mu} PorL LPC"}, {95, 108, 0, 1300, "E_{#mu} Trk0p LFC"}, {109, 122, 0, 1950, "E_{#mu} Trk0p LPC"}, {123, 155, 0, 1600, "E_{#mu} G0p LFC"}, {156, 169, 0, 1950, "E_{#mu} G0p LPC"} };
+	return true;
+  case 92001:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco cos#theta_{#mu} bin (forward split)";
+	style.description = "muon cos(theta) all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 40, 0, 40, "cos#theta_{#mu} Np LFC"}, {40, 80, 0, 40, "cos#theta_{#mu} Np LPC"}, {80, 95, 0, 15, "cos#theta_{#mu} PorL LFC"}, {95, 135, 0, 40, "cos#theta_{#mu} PorL LPC"}, {135, 147, 0, 12, "cos#theta_{#mu} Trk0p LFC"}, {147, 168, 0, 21, "cos#theta_{#mu} Trk0p LPC"}, {168, 189, 0, 21, "cos#theta_{#mu} G0p LFC"}, {189, 210, 0, 21, "cos#theta_{#mu} G0p LPC"} };
+	return true;
+  case 92002:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco cos#theta_{p}";
+	style.description = "leading proton cos(theta_p) all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 39, -1, 0.95, "cos#theta_{p} Np LFCHFC"}, {40, 79, -1, 0.95, "cos#theta_{p} Np LPCorHPC"}, {80, 80, 0, 1, "cos#theta_{p} PorL LFCHFC", "all"}, {81, 81, 0, 1, "cos#theta_{p} PorL LPCorHPC", "all"}, {82, 82, 0, 1, "cos#theta_{p} Trk0p LFCHFC", "all"}, {83, 83, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"}, {84, 84, 0, 1, "cos#theta_{p} G0p LFCHFC", "all"}, {85, 85, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92003:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) + muon cos(theta) all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 33, 0, 1650, "E_{#mu} Np LFC"}, {34, 47, 0, 1950, "E_{#mu} Np LPC"}, {48, 80, 0, 1600, "E_{#mu} PorL LFC"}, {81, 94, 0, 1950, "E_{#mu} PorL LPC"}, {95, 108, 0, 1300, "E_{#mu} Trk0p LFC"}, {109, 122, 0, 1950, "E_{#mu} Trk0p LPC"}, {123, 155, 0, 1600, "E_{#mu} G0p LFC"}, {156, 169, 0, 1950, "E_{#mu} G0p LPC"}, {170, 209, 0, 39, "cos#theta_{#mu} Np LFC"}, {209, 248, 0, 39, "cos#theta_{#mu} Np LPC"}, {248, 262, 0, 14, "cos#theta_{#mu} PorL LFC"}, {262, 301, 0, 39, "cos#theta_{#mu} PorL LPC"}, {301, 312, 0, 11, "cos#theta_{#mu} Trk0p LFC"}, {312, 332, 0, 20, "cos#theta_{#mu} Trk0p LPC"}, {332, 352, 0, 20, "cos#theta_{#mu} G0p LFC"}, {352, 372, 0, 20, "cos#theta_{#mu} G0p LPC"} };
+	return true;
+  case 92004:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco cos#theta_{p}";
+	style.description = "leading proton cos(theta_p) constrained by muon energy (Emu) + muon cos(theta), all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 39, 0, 39, "cos#theta_{p} Np LFCHFC"}, {39, 78, -1, 0.95, "cos#theta_{p} Np LPCorHPC"}, {79, 79, 0, 1, "cos#theta_{p} PorL LPCorHPC", "all"}, {80, 80, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"}, {81, 81, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92005:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco cos#theta_{p}";
+	style.description = "leading proton cos(theta_p) constrained by muon energy (Emu) + muon cos(theta), Np";
+	style.segment_divisions = 505;
+	style.segments = { {0, 39, 0, 39, "cos#theta_{p} Np LFCHFC"}, {39, 78, -1, 0.95, "cos#theta_{p} Np LPCorHPC"} };
+	return true;
+  case 92006:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) constrained by muon energy (Emu) + muon cos(theta), PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{p} PorL LPCorHPC", "all"} };
+	return true;
+  case 92007:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) constrained by muon energy (Emu) + muon cos(theta), Trk0p";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"} };
+	return true;
+  case 92008:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) constrained by muon energy (Emu) + muon cos(theta), G0p";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92009:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) constrained by muon energy (Emu) + muon cos(theta), LFCHFC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 39, 0, 39, "cos#theta_{p} Np LFCHFC"} };
+	return true;
+  case 92010:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco cos#theta_{p}";
+	style.description = "leading proton cos(theta_p) constrained by muon energy (Emu) + muon cos(theta), LPCorHPC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 39, -1, 0.95, "cos#theta_{p} Np LPCorHPC"}, {40, 40, 0, 1, "cos#theta_{p} PorL LPCorHPC", "all"}, {41, 41, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"}, {42, 42, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92011:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) LPC constrained by LFC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1950, "E_{#mu} Np LPC"}, {14, 27, 0, 1950, "E_{#mu} PorL LPC"}, {28, 41, 0, 1950, "E_{#mu} Trk0p LPC"}, {42, 55, 0, 1950, "E_{#mu} G0p LPC"} };
+	return true;
+  case 92012:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco cos#theta_{#mu} bin (forward split)";
+	style.description = "muon cos(theta) LPC constrained by LFC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 40, 0, 40, "cos#theta_{#mu} Np LPC"}, {40, 80, 0, 40, "cos#theta_{#mu} PorL LPC"}, {80, 101, 0, 21, "cos#theta_{#mu} Trk0p LPC"}, {101, 122, 0, 21, "cos#theta_{#mu} G0p LPC"} };
+	return true;
+  case 92013:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco cos#theta_{p}";
+	style.description = "leading proton cos(theta_p) LPCorHPC constrained by LFCHFC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 39, -1, 0.95, "cos#theta_{p} Np LPCorHPC"}, {40, 40, 0, 1, "cos#theta_{p} PorL LPCorHPC", "all"}, {41, 41, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"}, {42, 42, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92014:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "E_{#mu} Trk0p LFC"}, {14, 27, 0, 1950, "E_{#mu} Trk0p LPC"}, {28, 60, 0, 1600, "E_{#mu} G0p LFC"}, {61, 74, 0, 1950, "E_{#mu} G0p LPC"} };
+	return true;
+  case 92015:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "E_{#mu} Trk0p LFC"}, {14, 27, 0, 1950, "E_{#mu} Trk0p LPC"} };
+	return true;
+  case 92016:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 32, 0, 1600, "E_{#mu} G0p LFC"}, {33, 46, 0, 1950, "E_{#mu} G0p LPC"} };
+	return true;
+  case 92017:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco cos#theta_{#mu} bin (forward split)";
+	style.description = "muon cos(theta) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 12, 0, 12, "cos#theta_{#mu} Trk0p LFC"}, {12, 33, 0, 21, "cos#theta_{#mu} Trk0p LPC"}, {33, 54, 0, 21, "cos#theta_{#mu} G0p LFC"}, {54, 75, 0, 21, "cos#theta_{#mu} G0p LPC"} };
+	return true;
+  case 92018:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco cos#theta_{#mu} bin (forward split)";
+	style.description = "muon cos(theta) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 12, 0, 12, "cos#theta_{#mu} Trk0p LFC"}, {12, 33, 0, 21, "cos#theta_{#mu} Trk0p LPC"} };
+	return true;
+  case 92019:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco cos#theta_{#mu} bin (forward split)";
+	style.description = "muon cos(theta) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 21, 0, 21, "cos#theta_{#mu} G0p LFC"}, {21, 42, 0, 21, "cos#theta_{#mu} G0p LPC"} };
+	return true;
+  case 92020:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{p} Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"}, {2, 2, 0, 1, "cos#theta_{p} G0p LFCHFC", "all"}, {3, 3, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92021:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{p} Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"} };
+	return true;
+  case 92022:   // fakedata emu_cos_cosp val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{p} G0p LFCHFC", "all"}, {1, 1, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92100:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 33, 0, 1650, "E_{#mu} Np LFC"}, {34, 47, 0, 1950, "E_{#mu} Np LPC"}, {48, 80, 0, 1600, "E_{#mu} PorL LFC"}, {81, 94, 0, 1950, "E_{#mu} PorL LPC"}, {95, 108, 0, 1300, "E_{#mu} Trk0p LFC"}, {109, 122, 0, 1950, "E_{#mu} Trk0p LPC"}, {123, 155, 0, 1600, "E_{#mu} G0p LFC"}, {156, 169, 0, 1950, "E_{#mu} G0p LPC"} };
+	return true;
+  case 92101:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco cos#theta_{#mu} bin (forward split)";
+	style.description = "muon cos(theta) all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 40, 0, 40, "cos#theta_{#mu} Np LFC"}, {40, 80, 0, 40, "cos#theta_{#mu} Np LPC"}, {80, 95, 0, 15, "cos#theta_{#mu} PorL LFC"}, {95, 135, 0, 40, "cos#theta_{#mu} PorL LPC"}, {135, 147, 0, 12, "cos#theta_{#mu} Trk0p LFC"}, {147, 168, 0, 21, "cos#theta_{#mu} Trk0p LPC"}, {168, 189, 0, 21, "cos#theta_{#mu} G0p LFC"}, {189, 210, 0, 21, "cos#theta_{#mu} G0p LPC"} };
+	return true;
+  case 92102:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco variable of each channel";
+	style.description = "leading proton KE all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 18, 45, 495, "K_{p} Np HFC"}, {19, 37, 45, 495, "K_{p} Np HPC"}, {38, 56, 45, 495, "K_{p} PorL HFC"}, {57, 75, 45, 495, "K_{p} PorL HPC"}, {76, 76, 0, 1, "K_{p} Trk0p HFC", "all"}, {77, 77, 0, 1, "K_{p} Trk0p HPC", "all"}, {78, 78, 0, 1, "K_{p} G0p HFC", "all"}, {79, 79, 0, 1, "K_{p} G0p HPC", "all"} };
+	return true;
+  case 92103:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco cos#theta_{p}";
+	style.description = "leading proton cos(theta_p) all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 39, -1, 0.95, "cos#theta_{p} Np LFCHFC"}, {40, 79, -1, 0.95, "cos#theta_{p} Np LPCorHPC"}, {80, 80, 0, 1, "cos#theta_{p} PorL LFCHFC", "all"}, {81, 81, 0, 1, "cos#theta_{p} PorL LPCorHPC", "all"}, {82, 82, 0, 1, "cos#theta_{p} Trk0p LFCHFC", "all"}, {83, 83, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"}, {84, 84, 0, 1, "cos#theta_{p} G0p LFCHFC", "all"}, {85, 85, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92104:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco cos#theta_{#mu p}";
+	style.description = "cos(muon, leading proton) all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 19, -1, 0.9, "cos#theta_{#mu p} Np LFCHFC"}, {20, 39, -1, 0.9, "cos#theta_{#mu p} Np LPCorHPC"}, {40, 40, 0, 1, "cos#theta_{#mu p} PorL LFCHFC", "all"}, {41, 41, 0, 1, "cos#theta_{#mu p} PorL LPCorHPC", "all"}, {42, 42, 0, 1, "cos#theta_{#mu p} Trk0p LFCHFC", "all"}, {43, 43, 0, 1, "cos#theta_{#mu p} Trk0p LPCorHPC", "all"}, {44, 44, 0, 1, "cos#theta_{#mu p} G0p LFCHFC", "all"}, {45, 45, 0, 1, "cos#theta_{#mu p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92105:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco variable of each channel";
+	style.description = "muon energy (Emu) + muon cos(theta) + leading proton KE + leading proton cos(theta_p) all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 33, 0, 1650, "E_{#mu} Np LFC"}, {34, 47, 0, 1950, "E_{#mu} Np LPC"}, {48, 80, 0, 1600, "E_{#mu} PorL LFC"}, {81, 94, 0, 1950, "E_{#mu} PorL LPC"}, {95, 108, 0, 1300, "E_{#mu} Trk0p LFC"}, {109, 122, 0, 1950, "E_{#mu} Trk0p LPC"}, {123, 155, 0, 1600, "E_{#mu} G0p LFC"}, {156, 169, 0, 1950, "E_{#mu} G0p LPC"}, {170, 209, 0, 39, "cos#theta_{#mu} Np LFC"}, {209, 248, 0, 39, "cos#theta_{#mu} Np LPC"}, {248, 262, 0, 14, "cos#theta_{#mu} PorL LFC"}, {262, 301, 0, 39, "cos#theta_{#mu} PorL LPC"}, {301, 312, 0, 11, "cos#theta_{#mu} Trk0p LFC"}, {312, 332, 0, 20, "cos#theta_{#mu} Trk0p LPC"}, {332, 352, 0, 20, "cos#theta_{#mu} G0p LFC"}, {352, 372, 0, 20, "cos#theta_{#mu} G0p LPC"}, {372, 390, 0, 18, "K_{p} Np HFC"}, {390, 408, 45, 495, "K_{p} Np HPC"}, {409, 427, 0, 18, "K_{p} PorL HFC"}, {427, 445, 45, 495, "K_{p} PorL HPC"}, {446, 446, 0, 1, "K_{p} Trk0p HPC", "all"}, {447, 447, 0, 1, "K_{p} G0p HPC", "all"}, {448, 487, 0, 39, "cos#theta_{p} Np LFCHFC"}, {487, 526, -1, 0.95, "cos#theta_{p} Np LPCorHPC"}, {527, 527, 0, 1, "cos#theta_{p} PorL LPCorHPC", "all"}, {528, 528, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"}, {529, 529, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92106:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco channel";
+	style.description = "cos(muon, leading proton) constrained by muon energy (Emu) + muon cos(theta) + leading proton KE + leading proton cos(theta_p), all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 19, 0, 19, "cos#theta_{#mu p} Np LFCHFC"}, {19, 38, 0, 19, "cos#theta_{#mu p} Np LPCorHPC"} };
+	return true;
+  case 92107:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco channel";
+	style.description = "cos(muon, leading proton) constrained by muon energy (Emu) + muon cos(theta) + leading proton KE + leading proton cos(theta_p), Np";
+	style.segment_divisions = 505;
+	style.segments = { {0, 19, 0, 19, "cos#theta_{#mu p} Np LFCHFC"}, {19, 38, 0, 19, "cos#theta_{#mu p} Np LPCorHPC"} };
+	return true;
+  case 92108:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco channel";
+	style.description = "cos(muon, leading proton) constrained by muon energy (Emu) + muon cos(theta) + leading proton KE + leading proton cos(theta_p), LFCHFC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 19, 0, 19, "cos#theta_{#mu p} Np LFCHFC"} };
+	return true;
+  case 92109:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco channel";
+	style.description = "cos(muon, leading proton) constrained by muon energy (Emu) + muon cos(theta) + leading proton KE + leading proton cos(theta_p), LPCorHPC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 19, 0, 19, "cos#theta_{#mu p} Np LPCorHPC"} };
+	return true;
+  case 92110:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) LPC constrained by LFC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1950, "E_{#mu} Np LPC"}, {14, 27, 0, 1950, "E_{#mu} PorL LPC"}, {28, 41, 0, 1950, "E_{#mu} Trk0p LPC"}, {42, 55, 0, 1950, "E_{#mu} G0p LPC"} };
+	return true;
+  case 92111:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco cos#theta_{#mu} bin (forward split)";
+	style.description = "muon cos(theta) LPC constrained by LFC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 40, 0, 40, "cos#theta_{#mu} Np LPC"}, {40, 80, 0, 40, "cos#theta_{#mu} PorL LPC"}, {80, 101, 0, 21, "cos#theta_{#mu} Trk0p LPC"}, {101, 122, 0, 21, "cos#theta_{#mu} G0p LPC"} };
+	return true;
+  case 92112:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco variable of each channel";
+	style.description = "leading proton KE HPC constrained by HFC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 18, 45, 495, "K_{p} Np HPC"}, {19, 37, 45, 495, "K_{p} PorL HPC"}, {38, 38, 0, 1, "K_{p} Trk0p HPC", "all"}, {39, 39, 0, 1, "K_{p} G0p HPC", "all"} };
+	return true;
+  case 92113:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco cos#theta_{p}";
+	style.description = "leading proton cos(theta_p) LPCorHPC constrained by LFCHFC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 39, -1, 0.95, "cos#theta_{p} Np LPCorHPC"}, {40, 40, 0, 1, "cos#theta_{p} PorL LPCorHPC", "all"}, {41, 41, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"}, {42, 42, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92114:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco cos#theta_{#mu p}";
+	style.description = "cos(muon, leading proton) LPCorHPC constrained by LFCHFC";
+	style.segment_divisions = 505;
+	style.segments = { {0, 19, -1, 0.9, "cos#theta_{#mu p} Np LPCorHPC"}, {20, 20, 0, 1, "cos#theta_{#mu p} PorL LPCorHPC", "all"}, {21, 21, 0, 1, "cos#theta_{#mu p} Trk0p LPCorHPC", "all"}, {22, 22, 0, 1, "cos#theta_{#mu p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92115:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "E_{#mu} Trk0p LFC"}, {14, 27, 0, 1950, "E_{#mu} Trk0p LPC"}, {28, 60, 0, 1600, "E_{#mu} G0p LFC"}, {61, 74, 0, 1950, "E_{#mu} G0p LPC"} };
+	return true;
+  case 92116:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "E_{#mu} Trk0p LFC"}, {14, 27, 0, 1950, "E_{#mu} Trk0p LPC"} };
+	return true;
+  case 92117:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco muon KE (MeV)";
+	style.description = "muon energy (Emu) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 32, 0, 1600, "E_{#mu} G0p LFC"}, {33, 46, 0, 1950, "E_{#mu} G0p LPC"} };
+	return true;
+  case 92118:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco cos#theta_{#mu} bin (forward split)";
+	style.description = "muon cos(theta) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 12, 0, 12, "cos#theta_{#mu} Trk0p LFC"}, {12, 33, 0, 21, "cos#theta_{#mu} Trk0p LPC"}, {33, 54, 0, 21, "cos#theta_{#mu} G0p LFC"}, {54, 75, 0, 21, "cos#theta_{#mu} G0p LPC"} };
+	return true;
+  case 92119:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco cos#theta_{#mu} bin (forward split)";
+	style.description = "muon cos(theta) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 12, 0, 12, "cos#theta_{#mu} Trk0p LFC"}, {12, 33, 0, 21, "cos#theta_{#mu} Trk0p LPC"} };
+	return true;
+  case 92120:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco cos#theta_{#mu} bin (forward split)";
+	style.description = "muon cos(theta) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 21, 0, 21, "cos#theta_{#mu} G0p LFC"}, {21, 42, 0, 21, "cos#theta_{#mu} G0p LPC"} };
+	return true;
+  case 92121:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "K_{p} Trk0p HFC", "all"}, {1, 1, 0, 1, "K_{p} Trk0p HPC", "all"}, {2, 2, 0, 1, "K_{p} G0p HFC", "all"}, {3, 3, 0, 1, "K_{p} G0p HPC", "all"} };
+	return true;
+  case 92122:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "K_{p} Trk0p HFC", "all"}, {1, 1, 0, 1, "K_{p} Trk0p HPC", "all"} };
+	return true;
+  case 92123:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton KE G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "K_{p} G0p HFC", "all"}, {1, 1, 0, 1, "K_{p} G0p HPC", "all"} };
+	return true;
+  case 92124:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{p} Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"}, {2, 2, 0, 1, "cos#theta_{p} G0p LFCHFC", "all"}, {3, 3, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92125:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{p} Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "cos#theta_{p} Trk0p LPCorHPC", "all"} };
+	return true;
+  case 92126:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco channel";
+	style.description = "leading proton cos(theta_p) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{p} G0p LFCHFC", "all"}, {1, 1, 0, 1, "cos#theta_{p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92127:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco channel";
+	style.description = "cos(muon, leading proton) 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{#mu p} Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "cos#theta_{#mu p} Trk0p LPCorHPC", "all"}, {2, 2, 0, 1, "cos#theta_{#mu p} G0p LFCHFC", "all"}, {3, 3, 0, 1, "cos#theta_{#mu p} G0p LPCorHPC", "all"} };
+	return true;
+  case 92128:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco channel";
+	style.description = "cos(muon, leading proton) Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{#mu p} Trk0p LFCHFC", "all"}, {1, 1, 0, 1, "cos#theta_{#mu p} Trk0p LPCorHPC", "all"} };
+	return true;
+  case 92129:   // fakedata emu_cos_kp_cosp_cosmup val
+	style.title_axis_user = "Reco channel";
+	style.description = "cos(muon, leading proton) G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 0, 0, 1, "cos#theta_{#mu p} G0p LFCHFC", "all"}, {1, 1, 0, 1, "cos#theta_{#mu p} G0p LPCorHPC", "all"} };
+	return true;
   default:
 	return false;
   }
