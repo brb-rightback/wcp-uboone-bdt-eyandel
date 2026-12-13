@@ -23,6 +23,7 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <cstdio>
 
 namespace LEEana{
   // this is for the real data, for fake data this should be 1 ...
@@ -2340,6 +2341,34 @@ double LEEana::get_kine_var(KineInfo& kine, EvalInfo& eval, PFevalInfo& pfeval, 
 	return TMath::Cos(muonMomentum.Theta());
       else
 	return -2;
+  }else if (var_name.BeginsWith("muon_costheta_fwd_")){
+      // muon_costheta_fwd_<nb>_<hi>: reco muon cos(theta) in non-uniform bins, bin index + 0.5 (cov_input.txt: <N> bins from 0 to
+      // <N>): the uniform bins of a channel (nb from -1 to hi) plus the edges 0.8, 0.9, 0.95 and 1, so the forward truth bins
+      // (0.8-0.9, 0.9-0.95, > 0.95) are resolved in every channel (as ff_unfold_emu.py --fwd split); cos(theta) = 1 in the last
+      // bin, no muon (-2) in the underflow
+      int nb = 0;
+      double hi = 0;
+      if (sscanf(var_name.Data(), "muon_costheta_fwd_%d_%lf", &nb, &hi) != 2 || nb <= 0 || hi <= -1){
+	std::cout << "get_kine_var: cannot read the binning of " << var_name << std::endl;
+	return -1;
+      }
+      std::vector<double> edges;
+      for (int k=0; k<=nb; k++) edges.push_back(-1 + k*(hi+1)/nb);
+      double extra[4] = {0.8, 0.9, 0.95, 1.0};
+      for (int k=0; k<4; k++) edges.push_back(extra[k]);
+      std::sort(edges.begin(), edges.end());
+      std::vector<double> uedges;
+      for (size_t k=0; k<edges.size(); k++){
+	if (uedges.empty() || edges[k] - uedges.back() > 1e-6) uedges.push_back(edges[k]);
+      }
+      TLorentzVector muonMomentum(pfeval.reco_muonMomentum[0], pfeval.reco_muonMomentum[1], pfeval.reco_muonMomentum[2], pfeval.reco_muonMomentum[3]);
+      if (pfeval.reco_muonMomentum[3] <= 0) return -1;
+      double cos_theta = TMath::Cos(muonMomentum.Theta());
+      if (cos_theta < uedges.front()) return -1;
+      int nbin = uedges.size() - 1;
+      int bin = std::upper_bound(uedges.begin(), uedges.end(), cos_theta + 1e-9) - uedges.begin() - 1;  // lower edge inclusive
+      if (bin > nbin - 1) bin = nbin - 1;
+      return bin + 0.5;
   }else if (var_name == "muon_theta"){
       TLorentzVector muonMomentum(pfeval.reco_muonMomentum[0], pfeval.reco_muonMomentum[1], pfeval.reco_muonMomentum[2], pfeval.reco_muonMomentum[3]);
       if (pfeval.reco_muonMomentum[3]>0)

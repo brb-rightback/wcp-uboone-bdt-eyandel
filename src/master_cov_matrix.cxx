@@ -738,7 +738,7 @@ bool LEEana::CovMatrix::is_xs_chname(TString name){
   }
 }
 
-void LEEana::CovMatrix::gen_xs_cov_matrix(int run, std::map<int, std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& map_covch_hists, std::map<TString, std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& map_histoname_hists, TVectorD* vec_mean,  TMatrixD* cov_xs_mat, TVectorD* vec_signal, TMatrixD* mat_R, int flag_save_each_universe){
+void LEEana::CovMatrix::gen_xs_cov_matrix(int run, std::map<int, std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& map_covch_hists, std::map<TString, std::tuple<TH1F*, TH1F*, TH1F*, TH2F*, int> >& map_histoname_hists, TVectorD* vec_mean,  TMatrixD* cov_xs_mat, TVectorD* vec_signal, TMatrixD* mat_R, int flag_save_each_universe, TString universe_tag){
   xf_run = run; // knob of the files with the weights of all knobs (get_xf_option)
   // prepare the maps ... name --> no,  covch, lee
   std::map<TString, std::tuple<int, int, int, TString>> map_histoname_infos ;
@@ -821,11 +821,13 @@ void LEEana::CovMatrix::gen_xs_cov_matrix(int run, std::map<int, std::tuple<TH1F
 
   // For saving each univers to build blockwise cov later
   TVectorD *x_vec = new TVectorD( rows );// Saves each uni
+  // with a tag (-t: several reweighting systematics in one directory) <prefix>_<tag>_<k>.root, else <prefix><k>.root
+  std::string tag_str = (universe_tag != "") ? "_" + std::string(universe_tag.Data()) + "_" : "";
   std::string filename;
-  if(run==17) {filename = "XsVars"+std::to_string(flag_save_each_universe)+".root";}
-  else if(run==18) {filename = "rwVars"+std::to_string(flag_save_each_universe)+".root";}
-  else if(run==19) {filename = "rwcorVars"+std::to_string(flag_save_each_universe)+".root";}
-  else if(run>=20) {filename = "gen"+std::to_string(run)+"Vars"+std::to_string(flag_save_each_universe)+".root";}
+  if(run==17) {filename = "XsVars"+tag_str+std::to_string(flag_save_each_universe)+".root";}
+  else if(run==18) {filename = "rwVars"+tag_str+std::to_string(flag_save_each_universe)+".root";}
+  else if(run==19) {filename = "rwcorVars"+tag_str+std::to_string(flag_save_each_universe)+".root";}
+  else if(run>=20) {filename = "gen"+std::to_string(run)+"Vars"+tag_str+std::to_string(flag_save_each_universe)+".root";}
   TFile* ofile;
   Int_t universes;
   Int_t sup_universes;
@@ -1159,12 +1161,14 @@ void LEEana::CovMatrix::gen_xs_cov_matrix(int run, std::map<int, std::tuple<TH1F
 
   {
     // add additional uncertainties ...
+    // POT and target nucleons: only with the GENIE XS knobs (run 17), once; the other xs runs (reweighting, generator unisims)
+    // are combined with it in the unfolding, so adding them there too would count them several times
     // POT ...
     TVectorD* x_pot = new TVectorD(rows); // For saving each universe
     x_pot->Zero();
     auto it = map_xs_bin_errs.begin();
-    double pot_err = (it->second).first;
-    double target_err = (it->second).second;
+    double pot_err = (run==17) ? (it->second).first : 0;
+    double target_err = (run==17) ? (it->second).second : 0;
     for (int i=0; i!= (*cov_xs_mat).GetNrows(); i++){
       (*x_pot)(i) = (*vec_mean)(i)* pot_err;
       for (int j=0;j!=(*cov_xs_mat).GetNcols(); j++){
