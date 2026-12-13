@@ -1,0 +1,47 @@
+# fakedata emu_cos_Kp (muon KE + cos(theta) + leading proton KE), val (make_fakedata_configs.py)
+#
+# channels_observation flag_lookelsewhere
+  24 0
+#
+# run index support target xsflux det add mcstat mcstatcor  (no detector / dirt systematics: fake data)
+# muon energy (Emu) all channels
+  1 91500 none 0-169 1 0 0 1 1
+# muon cos(theta) all channels
+  1 91501 none 170-373 1 0 0 1 1
+# leading proton KE all channels
+  1 91502 none 374-450,452,454,456 1 0 0 1 1
+# muon energy (Emu) + muon cos(theta) all channels (support of the constraint, the dependent bins removed)
+  1 91503 none 0-188,190-228,230-255,257-282,284-307,309-322,324-342,344-362,364-373 1 0 0 1 1
+# muon cos(theta) constrained by muon energy (Emu)
+  1 91504 0-169 170-188,190-228,230-255,257-282,284-307,309-322,324-342,344-362,364-373 1 0 0 1 1
+# leading proton KE constrained by muon energy (Emu) + muon cos(theta), all channels
+  1 91505 0-188,190-228,230-255,257-282,284-307,309-322,324-342,344-362,364-373 375-411,413-449,452,456 1 0 0 1 1
+# leading proton KE constrained by muon energy (Emu) + muon cos(theta), Np
+  1 91506 0-188,190-228,230-255,257-282,284-307,309-322,324-342,344-362,364-373 375-411 1 0 0 1 1
+# leading proton KE constrained by muon energy (Emu) + muon cos(theta), PorLNp
+  1 91507 0-188,190-228,230-255,257-282,284-307,309-322,324-342,344-362,364-373 413-449 1 0 0 1 1
+# leading proton KE constrained by muon energy (Emu) + muon cos(theta), Trk0p
+  1 91508 0-188,190-228,230-255,257-282,284-307,309-322,324-342,344-362,364-373 452 1 0 0 1 1
+# leading proton KE constrained by muon energy (Emu) + muon cos(theta), G0p
+  1 91509 0-188,190-228,230-255,257-282,284-307,309-322,324-342,344-362,364-373 456 1 0 0 1 1
+# leading proton KE constrained by muon energy (Emu) + muon cos(theta), HFC
+  1 91510 0-188,190-228,230-255,257-282,284-307,309-322,324-342,344-362,364-373 375-392,413-430 1 0 0 1 1
+# leading proton KE constrained by muon energy (Emu) + muon cos(theta), HPC
+  1 91511 0-188,190-228,230-255,257-282,284-307,309-322,324-342,344-362,364-373 393-411,431-449,452,456 1 0 0 1 1
+# muon energy (Emu) LPC constrained by LFC
+  1 91512 0-33,48-80,95-108,123-155 34-47,81-94,109-122,156-169 1 0 0 1 1
+# muon cos(theta) LPC constrained by LFC
+  1 91513 170-209,250-263,304-313,334-353 210-249,264-303,314-333,354-373 1 0 0 1 1
+# leading proton KE HPC constrained by HFC
+  1 91514 374-392,412-430,450,454 393-411,431-449,452,456 1 0 0 1 1
+#
+# flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
+XsFlux 17
+#
+# covariance G + P + M (TLee::extra_cov, part of the flux / XS systematics; Cov on file matrix replace_index label)
+Cov  1  cov_18_pke.root   frac_cov_xf_mat_18  0  Proton_KE_uncor
+Cov  1  cov_19_pke.root   frac_cov_xf_mat_19  0  Proton_KE_cor
+Cov  1  cov_18_muon.root  frac_cov_xf_mat_18  0  Muon_cos_Emu_uncor
+Cov  1  cov_19_muon.root  frac_cov_xf_mat_19  0  Muon_cos_Emu_cor
+Cov  1  cov_20.root       frac_cov_xf_mat_20  0  GiBUU_unisim
+End

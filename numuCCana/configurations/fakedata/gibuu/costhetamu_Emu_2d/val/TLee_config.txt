@@ -5,35 +5,45 @@
 #
 # run index support target xsflux det add mcstat mcstatcor  (no detector / dirt systematics: fake data)
 # muon cos(theta) x Emu Np
-  1 90500 none 0-177 1 0 0 1 1
+  1 90500 none 0-30,32-176 1 0 0 1 1
 # muon cos(theta) x Emu PorLNp
-  1 90501 none 178-241 1 0 0 1 1
+  1 90501 none 178-208,210-240 1 0 0 1 1
 # muon cos(theta) x Emu Trk0p
   1 90502 none 242-269 1 0 0 1 1
 # muon cos(theta) x Emu G0p
-  1 90503 none 270-315 1 0 0 1 1
+  1 90503 none 270-300,302-315 1 0 0 1 1
 # muon cos(theta) x Emu all channels
-  1 90504 none 0-315 1 0 0 1 1
+  1 90504 none 0-30,32-176,178-208,210-240,242-300,302-315 1 0 0 1 1
 # muon cos(theta) x Emu Np LFCHFC only
-  1 90505 none 0-31 1 0 0 1 1
+  1 90505 none 0-30 1 0 0 1 1
 # muon cos(theta) x Emu PorLNp LFCHFC only
-  1 90506 none 178-209 1 0 0 1 1
+  1 90506 none 178-208 1 0 0 1 1
 # muon cos(theta) x Emu Trk0p LFCHFC only
   1 90507 none 242-255 1 0 0 1 1
 # muon cos(theta) x Emu G0p LFCHFC only
-  1 90508 none 270-301 1 0 0 1 1
+  1 90508 none 270-300 1 0 0 1 1
 # muon cos(theta) x Emu all channels LFCHFC only
-  1 90509 none 0-31,178-209,242-255,270-301 1 0 0 1 1
+  1 90509 none 0-30,178-208,242-255,270-300 1 0 0 1 1
 # muon cos(theta) x Emu Np LPCorHPC only
-  1 90510 none 32-177 1 0 0 1 1
+  1 90510 none 32-176 1 0 0 1 1
 # muon cos(theta) x Emu PorLNp LPCorHPC only
-  1 90511 none 210-241 1 0 0 1 1
+  1 90511 none 210-240 1 0 0 1 1
 # muon cos(theta) x Emu Trk0p LPCorHPC only
   1 90512 none 256-269 1 0 0 1 1
 # muon cos(theta) x Emu G0p LPCorHPC only
   1 90513 none 302-315 1 0 0 1 1
 # muon cos(theta) x Emu all channels LPCorHPC only
-  1 90514 none 32-177,210-241,256-269,302-315 1 0 0 1 1
+  1 90514 none 32-176,210-240,256-269,302-315 1 0 0 1 1
+# muon cos(theta) x Emu LPCorHPC constrained by LFCHFC, all channels
+  1 90515 0-30,178-208,242-255,270-300 32-176,210-240,256-269,302-315 1 0 0 1 1
+# muon cos(theta) x Emu LPCorHPC constrained by LFCHFC, Np
+  1 90516 0-30,178-208,242-255,270-300 32-176 1 0 0 1 1
+# muon cos(theta) x Emu LPCorHPC constrained by LFCHFC, PorLNp
+  1 90517 0-30,178-208,242-255,270-300 210-240 1 0 0 1 1
+# muon cos(theta) x Emu LPCorHPC constrained by LFCHFC, Trk0p
+  1 90518 0-30,178-208,242-255,270-300 256-269 1 0 0 1 1
+# muon cos(theta) x Emu LPCorHPC constrained by LFCHFC, G0p
+  1 90519 0-30,178-208,242-255,270-300 302-315 1 0 0 1 1
 #
 # flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
 XsFlux 17

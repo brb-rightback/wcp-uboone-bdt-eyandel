@@ -1,0 +1,47 @@
+# fakedata pl_pt_Kp (muon pL + pT + leading proton KE), val (make_fakedata_configs.py)
+#
+# channels_observation flag_lookelsewhere
+  24 0
+#
+# run index support target xsflux det add mcstat mcstatcor  (no detector / dirt systematics: fake data)
+# muon pL all channels
+  1 91700 none 0-160 1 0 0 1 1
+# muon pT all channels
+  1 91701 none 161-259 1 0 0 1 1
+# leading proton KE all channels
+  1 91702 none 260-336,338,340,342 1 0 0 1 1
+# muon pL + muon pT all channels (support of the constraint, the dependent bins removed)
+  1 91703 none 0-168,170-184,186-196,198-207,209-215,217-223,225-236,238-252,254-259 1 0 0 1 1
+# muon pT constrained by muon pL
+  1 91704 0-160 161-168,170-184,186-196,198-207,209-215,217-223,225-236,238-252,254-259 1 0 0 1 1
+# leading proton KE constrained by muon pL + muon pT, all channels
+  1 91705 0-168,170-184,186-196,198-207,209-215,217-223,225-236,238-252,254-259 261-297,299-335,338,342 1 0 0 1 1
+# leading proton KE constrained by muon pL + muon pT, Np
+  1 91706 0-168,170-184,186-196,198-207,209-215,217-223,225-236,238-252,254-259 261-297 1 0 0 1 1
+# leading proton KE constrained by muon pL + muon pT, PorLNp
+  1 91707 0-168,170-184,186-196,198-207,209-215,217-223,225-236,238-252,254-259 299-335 1 0 0 1 1
+# leading proton KE constrained by muon pL + muon pT, Trk0p
+  1 91708 0-168,170-184,186-196,198-207,209-215,217-223,225-236,238-252,254-259 338 1 0 0 1 1
+# leading proton KE constrained by muon pL + muon pT, G0p
+  1 91709 0-168,170-184,186-196,198-207,209-215,217-223,225-236,238-252,254-259 342 1 0 0 1 1
+# leading proton KE constrained by muon pL + muon pT, HFC
+  1 91710 0-168,170-184,186-196,198-207,209-215,217-223,225-236,238-252,254-259 261-278,299-316 1 0 0 1 1
+# leading proton KE constrained by muon pL + muon pT, HPC
+  1 91711 0-168,170-184,186-196,198-207,209-215,217-223,225-236,238-252,254-259 279-297,317-335,338,342 1 0 0 1 1
+# muon pL LPC constrained by LFC
+  1 91712 0-22,49-69,87-105,123-143 23-48,70-86,106-122,144-160 1 0 0 1 1
+# muon pT LPC constrained by LFC
+  1 91713 161-178,192-203,213-219,229-246 179-191,204-212,220-228,247-259 1 0 0 1 1
+# leading proton KE HPC constrained by HFC
+  1 91714 260-278,298-316,336,340 279-297,317-335,338,342 1 0 0 1 1
+#
+# flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
+XsFlux 17
+#
+# covariance G + P + M (TLee::extra_cov, part of the flux / XS systematics; Cov on file matrix replace_index label)
+Cov  1  cov_18_pke.root   frac_cov_xf_mat_18  0  Proton_KE_uncor
+Cov  1  cov_19_pke.root   frac_cov_xf_mat_19  0  Proton_KE_cor
+Cov  1  cov_18_muon.root  frac_cov_xf_mat_18  0  Muon_cos_Emu_uncor
+Cov  1  cov_19_muon.root  frac_cov_xf_mat_19  0  Muon_cos_Emu_cor
+Cov  1  cov_20.root       frac_cov_xf_mat_20  0  GiBUU_unisim
+End

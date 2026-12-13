@@ -7,33 +7,43 @@
 # cos(muon, leading proton) Np
   1 91000 none 0-39 1 0 0 1 1
 # cos(muon, leading proton) PorLNp
-  1 91001 none 40-43 1 0 0 1 1
+  1 91001 none 40,42 1 0 0 1 1
 # cos(muon, leading proton) Trk0p
-  1 91002 none 44-47 1 0 0 1 1
+  1 91002 none 44,46 1 0 0 1 1
 # cos(muon, leading proton) G0p
-  1 91003 none 48-51 1 0 0 1 1
+  1 91003 none 48,50 1 0 0 1 1
 # cos(muon, leading proton) all channels
-  1 91004 none 0-51 1 0 0 1 1
+  1 91004 none 0-40,42,44,46,48,50 1 0 0 1 1
 # cos(muon, leading proton) Np LFCHFC only
   1 91005 none 0-19 1 0 0 1 1
 # cos(muon, leading proton) PorLNp LFCHFC only
-  1 91006 none 40-41 1 0 0 1 1
+  1 91006 none 40 1 0 0 1 1
 # cos(muon, leading proton) Trk0p LFCHFC only
-  1 91007 none 44-45 1 0 0 1 1
+  1 91007 none 44 1 0 0 1 1
 # cos(muon, leading proton) G0p LFCHFC only
-  1 91008 none 48-49 1 0 0 1 1
+  1 91008 none 48 1 0 0 1 1
 # cos(muon, leading proton) all channels LFCHFC only
-  1 91009 none 0-19,40-41,44-45,48-49 1 0 0 1 1
+  1 91009 none 0-19,40,44,48 1 0 0 1 1
 # cos(muon, leading proton) Np LPCorHPC only
   1 91010 none 20-39 1 0 0 1 1
 # cos(muon, leading proton) PorLNp LPCorHPC only
-  1 91011 none 42-43 1 0 0 1 1
+  1 91011 none 42 1 0 0 1 1
 # cos(muon, leading proton) Trk0p LPCorHPC only
-  1 91012 none 46-47 1 0 0 1 1
+  1 91012 none 46 1 0 0 1 1
 # cos(muon, leading proton) G0p LPCorHPC only
-  1 91013 none 50-51 1 0 0 1 1
+  1 91013 none 50 1 0 0 1 1
 # cos(muon, leading proton) all channels LPCorHPC only
-  1 91014 none 20-39,42-43,46-47,50-51 1 0 0 1 1
+  1 91014 none 20-39,42,46,50 1 0 0 1 1
+# cos(muon, leading proton) LPCorHPC constrained by LFCHFC, all channels
+  1 91015 0-19,40,44,48 20-39,42,46,50 1 0 0 1 1
+# cos(muon, leading proton) LPCorHPC constrained by LFCHFC, Np
+  1 91016 0-19,40,44,48 20-39 1 0 0 1 1
+# cos(muon, leading proton) LPCorHPC constrained by LFCHFC, PorLNp
+  1 91017 0-19,40,44,48 42 1 0 0 1 1
+# cos(muon, leading proton) LPCorHPC constrained by LFCHFC, Trk0p
+  1 91018 0-19,40,44,48 46 1 0 0 1 1
+# cos(muon, leading proton) LPCorHPC constrained by LFCHFC, G0p
+  1 91019 0-19,40,44,48 50 1 0 0 1 1
 #
 # flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
 XsFlux 17

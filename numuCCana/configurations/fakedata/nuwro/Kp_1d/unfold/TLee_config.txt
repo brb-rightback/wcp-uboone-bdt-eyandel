@@ -5,7 +5,7 @@
 #
 # run index support target xsflux det add mcstat mcstatcor  (no detector / dirt systematics: fake data)
 # leading proton KE all channels (loads the response-only covariances for file_collapsed_covariance_matrix.root)
-  1 95700 none 0-83 1 0 0 1 1
+  1 95700 none 0-76,78,80,82 1 0 0 1 1
 #
 # flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
 XsFlux 17

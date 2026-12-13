@@ -5,15 +5,15 @@
 #
 # run index support target xsflux det add mcstat mcstatcor  (no detector / dirt systematics: fake data)
 # single bins: true 0p / Np, one reco bin per channel Np
-  1 90000 none 0-1 1 0 0 1 1
+  1 90000 none 0 1 0 0 1 1
 # single bins: true 0p / Np, one reco bin per channel PorLNp
-  1 90001 none 2-3 1 0 0 1 1
+  1 90001 none 2 1 0 0 1 1
 # single bins: true 0p / Np, one reco bin per channel Trk0p
-  1 90002 none 4-5 1 0 0 1 1
+  1 90002 none 4 1 0 0 1 1
 # single bins: true 0p / Np, one reco bin per channel G0p
-  1 90003 none 6-7 1 0 0 1 1
+  1 90003 none 6 1 0 0 1 1
 # single bins: true 0p / Np, one reco bin per channel all channels
-  1 90004 none 0-7 1 0 0 1 1
+  1 90004 none 0,2,4,6 1 0 0 1 1
 #
 # flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
 XsFlux 17

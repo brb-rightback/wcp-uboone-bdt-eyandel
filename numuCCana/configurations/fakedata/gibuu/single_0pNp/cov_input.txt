@@ -1,18 +1,18 @@
-numuCC_part_bdt_4chnoP_Np                        KE_muon_new3_5              1        0   100000    1   0   0    0   0     0   5  unity        0
-numuCC_part_bdt_4chnoP_Np_sig                    KE_muon_new3_5              1        0   100000    1   1   1    0   0     1   2  cv_spline    0
-numuCC_part_bdt_4chnoP_Np_bck                    KE_muon_new3_5              1        0   100000    1   1   1    0   0     2   2  cv_spline    0
+numuCC_part_bdt_4chnoP_Np                          KE_muon_new3_5              1        0   100000    1   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_Np_sig                      KE_muon_new3_5              1        0   100000    1   1   1    0   0     1   2  cv_spline    0
+numuCC_part_bdt_4chnoP_Np_bck                      KE_muon_new3_5              1        0   100000    1   1   1    0   0     2   2  cv_spline    0
 
-numuCC_part_bdt_4chnoP_PorLNp                    KE_muon_new3_5              1        0   100000    2   0   0    0   0     0   5  unity        0
-numuCC_part_bdt_4chnoP_PorLNp_sig                KE_muon_new3_5              1        0   100000    2   1   1    0   0     3   2  cv_spline    0
-numuCC_part_bdt_4chnoP_PorLNp_bck                KE_muon_new3_5              1        0   100000    2   1   1    0   0     4   2  cv_spline    0
+numuCC_part_bdt_4chnoP_PorLNp                      KE_muon_new3_5              1        0   100000    2   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_PorLNp_sig                  KE_muon_new3_5              1        0   100000    2   1   1    0   0     3   2  cv_spline    0
+numuCC_part_bdt_4chnoP_PorLNp_bck                  KE_muon_new3_5              1        0   100000    2   1   1    0   0     4   2  cv_spline    0
 
-numuCC_part_bdt_4chnoP_Trk0p                     KE_muon_new3_5              1        0   100000    3   0   0    0   0     0   5  unity        0
-numuCC_part_bdt_4chnoP_Trk0p_sig                 KE_muon_new3_5              1        0   100000    3   1   1    0   0     5   2  cv_spline    0
-numuCC_part_bdt_4chnoP_Trk0p_bck                 KE_muon_new3_5              1        0   100000    3   1   1    0   0     6   2  cv_spline    0
+numuCC_part_bdt_4chnoP_Trk0p                       KE_muon_new3_5              1        0   100000    3   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_Trk0p_sig                   KE_muon_new3_5              1        0   100000    3   1   1    0   0     5   2  cv_spline    0
+numuCC_part_bdt_4chnoP_Trk0p_bck                   KE_muon_new3_5              1        0   100000    3   1   1    0   0     6   2  cv_spline    0
 
-numuCC_part_bdt_4chnoP_G0p                       KE_muon_new3_5              1        0   100000    4   0   0    0   0     0   5  unity        0
-numuCC_part_bdt_4chnoP_G0p_sig                   KE_muon_new3_5              1        0   100000    4   1   1    0   0     7   2  cv_spline    0
-numuCC_part_bdt_4chnoP_G0p_bck                   KE_muon_new3_5              1        0   100000    4   1   1    0   0     8   2  cv_spline    0
+numuCC_part_bdt_4chnoP_G0p                         KE_muon_new3_5              1        0   100000    4   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_G0p_sig                     KE_muon_new3_5              1        0   100000    4   1   1    0   0     7   2  cv_spline    0
+numuCC_part_bdt_4chnoP_G0p_bck                     KE_muon_new3_5              1        0   100000    4   1   1    0   0     8   2  cv_spline    0
 
 End                                     End             -1      -1      -1      -1      -1              -1      -1              -1              -1              -1      end             -1
 Name:                                   #Var:           #bin    #start  #end    #obs    #xs_flux        #det    #add_sys        #same_mc        #cov_sec        #file   #weight         #le

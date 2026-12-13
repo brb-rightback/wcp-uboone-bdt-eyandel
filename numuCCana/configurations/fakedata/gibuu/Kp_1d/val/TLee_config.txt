@@ -9,31 +9,41 @@
 # leading proton KE PorLNp
   1 90701 none 38-75 1 0 0 1 1
 # leading proton KE Trk0p
-  1 90702 none 76-79 1 0 0 1 1
+  1 90702 none 76,78 1 0 0 1 1
 # leading proton KE G0p
-  1 90703 none 80-83 1 0 0 1 1
+  1 90703 none 80,82 1 0 0 1 1
 # leading proton KE all channels
-  1 90704 none 0-83 1 0 0 1 1
+  1 90704 none 0-76,78,80,82 1 0 0 1 1
 # leading proton KE Np HFC only
   1 90705 none 0-18 1 0 0 1 1
 # leading proton KE PorLNp HFC only
   1 90706 none 38-56 1 0 0 1 1
 # leading proton KE Trk0p HFC only
-  1 90707 none 76-77 1 0 0 1 1
+  1 90707 none 76 1 0 0 1 1
 # leading proton KE G0p HFC only
-  1 90708 none 80-81 1 0 0 1 1
+  1 90708 none 80 1 0 0 1 1
 # leading proton KE all channels HFC only
-  1 90709 none 0-18,38-56,76-77,80-81 1 0 0 1 1
+  1 90709 none 0-18,38-56,76,80 1 0 0 1 1
 # leading proton KE Np HPC only
   1 90710 none 19-37 1 0 0 1 1
 # leading proton KE PorLNp HPC only
   1 90711 none 57-75 1 0 0 1 1
 # leading proton KE Trk0p HPC only
-  1 90712 none 78-79 1 0 0 1 1
+  1 90712 none 78 1 0 0 1 1
 # leading proton KE G0p HPC only
-  1 90713 none 82-83 1 0 0 1 1
+  1 90713 none 82 1 0 0 1 1
 # leading proton KE all channels HPC only
-  1 90714 none 19-37,57-75,78-79,82-83 1 0 0 1 1
+  1 90714 none 19-37,57-75,78,82 1 0 0 1 1
+# leading proton KE HPC constrained by HFC, all channels
+  1 90715 0-18,38-56,76,80 19-37,57-75,78,82 1 0 0 1 1
+# leading proton KE HPC constrained by HFC, Np
+  1 90716 0-18,38-56,76,80 19-37 1 0 0 1 1
+# leading proton KE HPC constrained by HFC, PorLNp
+  1 90717 0-18,38-56,76,80 57-75 1 0 0 1 1
+# leading proton KE HPC constrained by HFC, Trk0p
+  1 90718 0-18,38-56,76,80 78 1 0 0 1 1
+# leading proton KE HPC constrained by HFC, G0p
+  1 90719 0-18,38-56,76,80 82 1 0 0 1 1
 #
 # flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
 XsFlux 17
