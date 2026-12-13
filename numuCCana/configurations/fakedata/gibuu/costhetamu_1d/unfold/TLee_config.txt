@@ -5,7 +5,7 @@
 #
 # run index support target xsflux det add mcstat mcstatcor  (no detector / dirt systematics: fake data)
 # muon cos(theta) all channels (loads the response-only covariances for file_collapsed_covariance_matrix.root)
-  1 95200 none 0-203 1 0 0 1 1
+  1 95200 none 0-39,41-80,82-96,98-137,139-150,152-172,174-194,196-216 1 0 0 1 1
 #
 # flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
 XsFlux 17

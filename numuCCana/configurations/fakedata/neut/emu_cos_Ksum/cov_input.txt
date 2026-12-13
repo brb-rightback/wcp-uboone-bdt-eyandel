@@ -30,37 +30,37 @@ numuCC_part_bdt_4chnoP_G0p_LPC                     KE_muon_new3_5             13
 numuCC_part_bdt_4chnoP_G0p_sig_LPC                 KE_muon_new3_5             13        0     1950    8   1   1    0   0    15   2  cv_spline    0
 numuCC_part_bdt_4chnoP_G0p_bck_LPC                 KE_muon_new3_5             13        0     1950    8   1   1    0   0    16   2  cv_spline    0
 
-numuCC_part_bdt_4chnoP_Np_LFC_2                    muon_costheta              39       -1     0.95    9   0   0    0   0     0   5  unity        0
-numuCC_part_bdt_4chnoP_Np_sig_LFC_2                muon_costheta              39       -1     0.95    9   1   1    0   0    17   2  cv_spline    0
-numuCC_part_bdt_4chnoP_Np_bck_LFC_2                muon_costheta              39       -1     0.95    9   1   1    0   0    18   2  cv_spline    0
+numuCC_part_bdt_4chnoP_Np_LFC_2                    muon_costheta_fwd_39_0.95   40        0       40    9   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_Np_sig_LFC_2                muon_costheta_fwd_39_0.95   40        0       40    9   1   1    0   0    17   2  cv_spline    0
+numuCC_part_bdt_4chnoP_Np_bck_LFC_2                muon_costheta_fwd_39_0.95   40        0       40    9   1   1    0   0    18   2  cv_spline    0
 
-numuCC_part_bdt_4chnoP_Np_LPC_2                    muon_costheta              39       -1     0.95   10   0   0    0   0     0   5  unity        0
-numuCC_part_bdt_4chnoP_Np_sig_LPC_2                muon_costheta              39       -1     0.95   10   1   1    0   0    19   2  cv_spline    0
-numuCC_part_bdt_4chnoP_Np_bck_LPC_2                muon_costheta              39       -1     0.95   10   1   1    0   0    20   2  cv_spline    0
+numuCC_part_bdt_4chnoP_Np_LPC_2                    muon_costheta_fwd_39_0.95   40        0       40   10   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_Np_sig_LPC_2                muon_costheta_fwd_39_0.95   40        0       40   10   1   1    0   0    19   2  cv_spline    0
+numuCC_part_bdt_4chnoP_Np_bck_LPC_2                muon_costheta_fwd_39_0.95   40        0       40   10   1   1    0   0    20   2  cv_spline    0
 
-numuCC_part_bdt_4chnoP_PorLNp_LFC_2                muon_costheta              13       -1     0.95   11   0   0    0   0     0   5  unity        0
-numuCC_part_bdt_4chnoP_PorLNp_sig_LFC_2            muon_costheta              13       -1     0.95   11   1   1    0   0    21   2  cv_spline    0
-numuCC_part_bdt_4chnoP_PorLNp_bck_LFC_2            muon_costheta              13       -1     0.95   11   1   1    0   0    22   2  cv_spline    0
+numuCC_part_bdt_4chnoP_PorLNp_LFC_2                muon_costheta_fwd_13_0.95   15        0       15   11   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_PorLNp_sig_LFC_2            muon_costheta_fwd_13_0.95   15        0       15   11   1   1    0   0    21   2  cv_spline    0
+numuCC_part_bdt_4chnoP_PorLNp_bck_LFC_2            muon_costheta_fwd_13_0.95   15        0       15   11   1   1    0   0    22   2  cv_spline    0
 
-numuCC_part_bdt_4chnoP_PorLNp_LPC_2                muon_costheta              39       -1     0.95   12   0   0    0   0     0   5  unity        0
-numuCC_part_bdt_4chnoP_PorLNp_sig_LPC_2            muon_costheta              39       -1     0.95   12   1   1    0   0    23   2  cv_spline    0
-numuCC_part_bdt_4chnoP_PorLNp_bck_LPC_2            muon_costheta              39       -1     0.95   12   1   1    0   0    24   2  cv_spline    0
+numuCC_part_bdt_4chnoP_PorLNp_LPC_2                muon_costheta_fwd_39_0.95   40        0       40   12   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_PorLNp_sig_LPC_2            muon_costheta_fwd_39_0.95   40        0       40   12   1   1    0   0    23   2  cv_spline    0
+numuCC_part_bdt_4chnoP_PorLNp_bck_LPC_2            muon_costheta_fwd_39_0.95   40        0       40   12   1   1    0   0    24   2  cv_spline    0
 
-numuCC_part_bdt_4chnoP_Trk0p_LFC_2                 muon_costheta               9       -1      0.8   13   0   0    0   0     0   5  unity        0
-numuCC_part_bdt_4chnoP_Trk0p_sig_LFC_2             muon_costheta               9       -1      0.8   13   1   1    0   0    25   2  cv_spline    0
-numuCC_part_bdt_4chnoP_Trk0p_bck_LFC_2             muon_costheta               9       -1      0.8   13   1   1    0   0    26   2  cv_spline    0
+numuCC_part_bdt_4chnoP_Trk0p_LFC_2                 muon_costheta_fwd_9_0.8    12        0       12   13   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_Trk0p_sig_LFC_2             muon_costheta_fwd_9_0.8    12        0       12   13   1   1    0   0    25   2  cv_spline    0
+numuCC_part_bdt_4chnoP_Trk0p_bck_LFC_2             muon_costheta_fwd_9_0.8    12        0       12   13   1   1    0   0    26   2  cv_spline    0
 
-numuCC_part_bdt_4chnoP_Trk0p_LPC_2                 muon_costheta              19       -1      0.9   14   0   0    0   0     0   5  unity        0
-numuCC_part_bdt_4chnoP_Trk0p_sig_LPC_2             muon_costheta              19       -1      0.9   14   1   1    0   0    27   2  cv_spline    0
-numuCC_part_bdt_4chnoP_Trk0p_bck_LPC_2             muon_costheta              19       -1      0.9   14   1   1    0   0    28   2  cv_spline    0
+numuCC_part_bdt_4chnoP_Trk0p_LPC_2                 muon_costheta_fwd_19_0.9   21        0       21   14   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_Trk0p_sig_LPC_2             muon_costheta_fwd_19_0.9   21        0       21   14   1   1    0   0    27   2  cv_spline    0
+numuCC_part_bdt_4chnoP_Trk0p_bck_LPC_2             muon_costheta_fwd_19_0.9   21        0       21   14   1   1    0   0    28   2  cv_spline    0
 
-numuCC_part_bdt_4chnoP_G0p_LFC_2                   muon_costheta              19       -1      0.9   15   0   0    0   0     0   5  unity        0
-numuCC_part_bdt_4chnoP_G0p_sig_LFC_2               muon_costheta              19       -1      0.9   15   1   1    0   0    29   2  cv_spline    0
-numuCC_part_bdt_4chnoP_G0p_bck_LFC_2               muon_costheta              19       -1      0.9   15   1   1    0   0    30   2  cv_spline    0
+numuCC_part_bdt_4chnoP_G0p_LFC_2                   muon_costheta_fwd_19_0.9   21        0       21   15   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_G0p_sig_LFC_2               muon_costheta_fwd_19_0.9   21        0       21   15   1   1    0   0    29   2  cv_spline    0
+numuCC_part_bdt_4chnoP_G0p_bck_LFC_2               muon_costheta_fwd_19_0.9   21        0       21   15   1   1    0   0    30   2  cv_spline    0
 
-numuCC_part_bdt_4chnoP_G0p_LPC_2                   muon_costheta              19       -1      0.9   16   0   0    0   0     0   5  unity        0
-numuCC_part_bdt_4chnoP_G0p_sig_LPC_2               muon_costheta              19       -1      0.9   16   1   1    0   0    31   2  cv_spline    0
-numuCC_part_bdt_4chnoP_G0p_bck_LPC_2               muon_costheta              19       -1      0.9   16   1   1    0   0    32   2  cv_spline    0
+numuCC_part_bdt_4chnoP_G0p_LPC_2                   muon_costheta_fwd_19_0.9   21        0       21   16   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_G0p_sig_LPC_2               muon_costheta_fwd_19_0.9   21        0       21   16   1   1    0   0    31   2  cv_spline    0
+numuCC_part_bdt_4chnoP_G0p_bck_LPC_2               muon_costheta_fwd_19_0.9   21        0       21   16   1   1    0   0    32   2  cv_spline    0
 
 numuCC_part_bdt_4chnoP_Np_HFC_3                    reco_Ksum                  36       45      945   17   0   0    0   0     0   5  unity        0
 numuCC_part_bdt_4chnoP_Np_sig_HFC_3                reco_Ksum                  36       45      945   17   1   1    0   0    33   2  cv_spline    0

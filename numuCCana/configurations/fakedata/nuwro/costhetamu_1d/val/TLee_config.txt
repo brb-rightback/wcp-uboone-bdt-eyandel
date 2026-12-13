@@ -5,51 +5,51 @@
 #
 # run index support target xsflux det add mcstat mcstatcor  (no detector / dirt systematics: fake data)
 # muon cos(theta) Np
-  1 90200 none 0-79 1 0 0 1 1
+  1 90200 none 0-39,41-80 1 0 0 1 1
 # muon cos(theta) PorLNp
-  1 90201 none 80-133 1 0 0 1 1
+  1 90201 none 82-96,98-137 1 0 0 1 1
 # muon cos(theta) Trk0p
-  1 90202 none 134-163 1 0 0 1 1
+  1 90202 none 139-150,152-172 1 0 0 1 1
 # muon cos(theta) G0p
-  1 90203 none 164-203 1 0 0 1 1
+  1 90203 none 174-194,196-216 1 0 0 1 1
 # muon cos(theta) all channels
-  1 90204 none 0-203 1 0 0 1 1
+  1 90204 none 0-39,41-80,82-96,98-137,139-150,152-172,174-194,196-216 1 0 0 1 1
 # muon cos(theta) Np LFC only
   1 90205 none 0-39 1 0 0 1 1
 # muon cos(theta) PorLNp LFC only
-  1 90206 none 80-93 1 0 0 1 1
+  1 90206 none 82-96 1 0 0 1 1
 # muon cos(theta) Trk0p LFC only
-  1 90207 none 134-143 1 0 0 1 1
+  1 90207 none 139-150 1 0 0 1 1
 # muon cos(theta) G0p LFC only
-  1 90208 none 164-183 1 0 0 1 1
+  1 90208 none 174-194 1 0 0 1 1
 # muon cos(theta) all channels LFC only
-  1 90209 none 0-39,80-93,134-143,164-183 1 0 0 1 1
+  1 90209 none 0-39,82-96,139-150,174-194 1 0 0 1 1
 # muon cos(theta) Np LPC only
-  1 90210 none 40-79 1 0 0 1 1
+  1 90210 none 41-80 1 0 0 1 1
 # muon cos(theta) PorLNp LPC only
-  1 90211 none 94-133 1 0 0 1 1
+  1 90211 none 98-137 1 0 0 1 1
 # muon cos(theta) Trk0p LPC only
-  1 90212 none 144-163 1 0 0 1 1
+  1 90212 none 152-172 1 0 0 1 1
 # muon cos(theta) G0p LPC only
-  1 90213 none 184-203 1 0 0 1 1
+  1 90213 none 196-216 1 0 0 1 1
 # muon cos(theta) all channels LPC only
-  1 90214 none 40-79,94-133,144-163,184-203 1 0 0 1 1
+  1 90214 none 41-80,98-137,152-172,196-216 1 0 0 1 1
 # muon cos(theta) LPC constrained by LFC, all channels
-  1 90215 0-39,80-93,134-143,164-183 40-79,94-133,144-163,184-203 1 0 0 1 1
+  1 90215 0-39,82-96,139-150,174-194 41-80,98-137,152-172,196-216 1 0 0 1 1
 # muon cos(theta) LPC constrained by LFC, Np
-  1 90216 0-39,80-93,134-143,164-183 40-79 1 0 0 1 1
+  1 90216 0-39,82-96,139-150,174-194 41-80 1 0 0 1 1
 # muon cos(theta) LPC constrained by LFC, PorLNp
-  1 90217 0-39,80-93,134-143,164-183 94-133 1 0 0 1 1
+  1 90217 0-39,82-96,139-150,174-194 98-137 1 0 0 1 1
 # muon cos(theta) LPC constrained by LFC, Trk0p
-  1 90218 0-39,80-93,134-143,164-183 144-163 1 0 0 1 1
+  1 90218 0-39,82-96,139-150,174-194 152-172 1 0 0 1 1
 # muon cos(theta) LPC constrained by LFC, G0p
-  1 90219 0-39,80-93,134-143,164-183 184-203 1 0 0 1 1
+  1 90219 0-39,82-96,139-150,174-194 196-216 1 0 0 1 1
 # muon cos(theta) 0p channels (Trk0p + G0p) constrained by Np + PorLNp
-  1 90220 0-133 134-203 1 0 0 1 1
+  1 90220 0-39,41-80,82-96,98-137 139-150,152-172,174-194,196-216 1 0 0 1 1
 # muon cos(theta) Trk0p constrained by Np + PorLNp
-  1 90221 0-133 134-163 1 0 0 1 1
+  1 90221 0-39,41-80,82-96,98-137 139-150,152-172 1 0 0 1 1
 # muon cos(theta) G0p constrained by Np + PorLNp
-  1 90222 0-133 164-203 1 0 0 1 1
+  1 90222 0-39,41-80,82-96,98-137 174-194,196-216 1 0 0 1 1
 #
 # flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
 XsFlux 17

@@ -5,51 +5,51 @@
 #
 # run index support target xsflux det add mcstat mcstatcor  (no detector / dirt systematics: fake data)
 # muon pL Np
-  1 90400 none 0-48 1 0 0 1 1
+  1 90400 none 0-65 1 0 0 1 1
 # muon pL PorLNp
-  1 90401 none 49-86 1 0 0 1 1
+  1 90401 none 66-127 1 0 0 1 1
 # muon pL Trk0p
-  1 90402 none 87-122 1 0 0 1 1
+  1 90402 none 128-187 1 0 0 1 1
 # muon pL G0p
-  1 90403 none 123-160 1 0 0 1 1
+  1 90403 none 188-249 1 0 0 1 1
 # muon pL all channels
-  1 90404 none 0-160 1 0 0 1 1
+  1 90404 none 0-249 1 0 0 1 1
 # muon pL Np LFC only
-  1 90405 none 0-22 1 0 0 1 1
+  1 90405 none 0-30 1 0 0 1 1
 # muon pL PorLNp LFC only
-  1 90406 none 49-69 1 0 0 1 1
+  1 90406 none 66-93 1 0 0 1 1
 # muon pL Trk0p LFC only
-  1 90407 none 87-105 1 0 0 1 1
+  1 90407 none 128-153 1 0 0 1 1
 # muon pL G0p LFC only
-  1 90408 none 123-143 1 0 0 1 1
+  1 90408 none 188-215 1 0 0 1 1
 # muon pL all channels LFC only
-  1 90409 none 0-22,49-69,87-105,123-143 1 0 0 1 1
+  1 90409 none 0-30,66-93,128-153,188-215 1 0 0 1 1
 # muon pL Np LPC only
-  1 90410 none 23-48 1 0 0 1 1
+  1 90410 none 31-65 1 0 0 1 1
 # muon pL PorLNp LPC only
-  1 90411 none 70-86 1 0 0 1 1
+  1 90411 none 94-127 1 0 0 1 1
 # muon pL Trk0p LPC only
-  1 90412 none 106-122 1 0 0 1 1
+  1 90412 none 154-187 1 0 0 1 1
 # muon pL G0p LPC only
-  1 90413 none 144-160 1 0 0 1 1
+  1 90413 none 216-249 1 0 0 1 1
 # muon pL all channels LPC only
-  1 90414 none 23-48,70-86,106-122,144-160 1 0 0 1 1
+  1 90414 none 31-65,94-127,154-187,216-249 1 0 0 1 1
 # muon pL LPC constrained by LFC, all channels
-  1 90415 0-22,49-69,87-105,123-143 23-48,70-86,106-122,144-160 1 0 0 1 1
+  1 90415 0-30,66-93,128-153,188-215 31-65,94-127,154-187,216-249 1 0 0 1 1
 # muon pL LPC constrained by LFC, Np
-  1 90416 0-22,49-69,87-105,123-143 23-48 1 0 0 1 1
+  1 90416 0-30,66-93,128-153,188-215 31-65 1 0 0 1 1
 # muon pL LPC constrained by LFC, PorLNp
-  1 90417 0-22,49-69,87-105,123-143 70-86 1 0 0 1 1
+  1 90417 0-30,66-93,128-153,188-215 94-127 1 0 0 1 1
 # muon pL LPC constrained by LFC, Trk0p
-  1 90418 0-22,49-69,87-105,123-143 106-122 1 0 0 1 1
+  1 90418 0-30,66-93,128-153,188-215 154-187 1 0 0 1 1
 # muon pL LPC constrained by LFC, G0p
-  1 90419 0-22,49-69,87-105,123-143 144-160 1 0 0 1 1
+  1 90419 0-30,66-93,128-153,188-215 216-249 1 0 0 1 1
 # muon pL 0p channels (Trk0p + G0p) constrained by Np + PorLNp
-  1 90420 0-86 87-160 1 0 0 1 1
+  1 90420 0-127 128-249 1 0 0 1 1
 # muon pL Trk0p constrained by Np + PorLNp
-  1 90421 0-86 87-122 1 0 0 1 1
+  1 90421 0-127 128-187 1 0 0 1 1
 # muon pL G0p constrained by Np + PorLNp
-  1 90422 0-86 123-160 1 0 0 1 1
+  1 90422 0-127 188-249 1 0 0 1 1
 #
 # flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
 XsFlux 17

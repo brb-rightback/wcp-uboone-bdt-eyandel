@@ -1,0 +1,10 @@
+# nuwro, blockwise unfolding of the four single-differential muon measurements and the single-bin 0p / Np one (make_fakedata_configs.py; run_blockwise.py --base fakedata --blockwise nuwro/blockwise_muon)
+# meas <measurement configuration> truth <truth configuration>: the blocks, in this order
+meas nuwro/KEmuon_1d/unfold truth nuwro/KEmuon_1d/truth
+meas nuwro/costhetamu_1d/unfold truth nuwro/costhetamu_1d/truth
+meas nuwro/plmu_1d/unfold truth nuwro/plmu_1d/truth
+meas nuwro/ptmu_1d/unfold truth nuwro/ptmu_1d/truth
+meas nuwro/single_0pNp/unfold truth nuwro/single_0pNp/truth
+# unfold <name> <C_type> <norm> <Wiener filter: 1 regularized, 0 not>
+unfold reg 2 0.5 1
+unfold noreg 2 0.5 0
