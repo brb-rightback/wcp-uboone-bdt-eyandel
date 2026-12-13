@@ -44,6 +44,12 @@
   1 90218 0-39,80-93,134-143,164-183 144-163 1 0 0 1 1
 # muon cos(theta) LPC constrained by LFC, G0p
   1 90219 0-39,80-93,134-143,164-183 184-203 1 0 0 1 1
+# muon cos(theta) 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 90220 0-133 134-203 1 0 0 1 1
+# muon cos(theta) Trk0p constrained by Np + PorLNp
+  1 90221 0-133 134-163 1 0 0 1 1
+# muon cos(theta) G0p constrained by Np + PorLNp
+  1 90222 0-133 164-203 1 0 0 1 1
 #
 # flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
 XsFlux 17

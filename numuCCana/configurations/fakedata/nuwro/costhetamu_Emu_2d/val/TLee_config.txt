@@ -44,6 +44,12 @@
   1 90518 0-30,178-208,242-255,270-300 256-269 1 0 0 1 1
 # muon cos(theta) x Emu LPCorHPC constrained by LFCHFC, G0p
   1 90519 0-30,178-208,242-255,270-300 302-315 1 0 0 1 1
+# muon cos(theta) x Emu 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 90520 0-30,32-176,178-208,210-240 242-300,302-315 1 0 0 1 1
+# muon cos(theta) x Emu Trk0p constrained by Np + PorLNp
+  1 90521 0-30,32-176,178-208,210-240 242-269 1 0 0 1 1
+# muon cos(theta) x Emu G0p constrained by Np + PorLNp
+  1 90522 0-30,32-176,178-208,210-240 270-300,302-315 1 0 0 1 1
 #
 # flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
 XsFlux 17

@@ -44,6 +44,12 @@
   1 90618 0-30,146-176,292-298,308-338 299-307 1 0 0 1 1
 # muon pL x pT LPCorHPC constrained by LFCHFC, G0p
   1 90619 0-30,146-176,292-298,308-338 340-352 1 0 0 1 1
+# muon pL x pT 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 90620 0-30,32-144,146-176,178-290 292-338,340-352 1 0 0 1 1
+# muon pL x pT Trk0p constrained by Np + PorLNp
+  1 90621 0-30,32-144,146-176,178-290 292-307 1 0 0 1 1
+# muon pL x pT G0p constrained by Np + PorLNp
+  1 90622 0-30,32-144,146-176,178-290 308-338,340-352 1 0 0 1 1
 #
 # flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
 XsFlux 17

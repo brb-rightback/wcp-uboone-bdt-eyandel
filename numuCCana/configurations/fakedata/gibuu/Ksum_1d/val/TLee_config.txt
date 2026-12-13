@@ -44,6 +44,12 @@
   1 90818 0-36,74-110,148,152 150 1 0 0 1 1
 # summed proton KE HPC constrained by HFC, G0p
   1 90819 0-36,74-110,148,152 154 1 0 0 1 1
+# summed proton KE 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 90820 0-147 148,150,152,154 1 0 0 1 1
+# summed proton KE Trk0p constrained by Np + PorLNp
+  1 90821 0-147 148,150 1 0 0 1 1
+# summed proton KE G0p constrained by Np + PorLNp
+  1 90822 0-147 152,154 1 0 0 1 1
 #
 # flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
 XsFlux 17

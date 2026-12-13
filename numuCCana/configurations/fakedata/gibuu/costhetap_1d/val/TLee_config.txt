@@ -44,6 +44,12 @@
   1 90918 0-39,80,84,88 86 1 0 0 1 1
 # leading proton cos(theta_p) LPCorHPC constrained by LFCHFC, G0p
   1 90919 0-39,80,84,88 90 1 0 0 1 1
+# leading proton cos(theta_p) 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 90920 0-80,82 84,86,88,90 1 0 0 1 1
+# leading proton cos(theta_p) Trk0p constrained by Np + PorLNp
+  1 90921 0-80,82 84,86 1 0 0 1 1
+# leading proton cos(theta_p) G0p constrained by Np + PorLNp
+  1 90922 0-80,82 88,90 1 0 0 1 1
 #
 # flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
 XsFlux 17

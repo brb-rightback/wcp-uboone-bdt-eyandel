@@ -34,6 +34,24 @@
   1 91713 161-178,192-203,213-219,229-246 179-191,204-212,220-228,247-259 1 0 0 1 1
 # leading proton KE HPC constrained by HFC
   1 91714 260-278,298-316,336,340 279-297,317-335,338,342 1 0 0 1 1
+# muon pL 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 91715 0-86 87-160 1 0 0 1 1
+# muon pL Trk0p constrained by Np + PorLNp
+  1 91716 0-86 87-122 1 0 0 1 1
+# muon pL G0p constrained by Np + PorLNp
+  1 91717 0-86 123-160 1 0 0 1 1
+# muon pT 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 91718 161-212 213-259 1 0 0 1 1
+# muon pT Trk0p constrained by Np + PorLNp
+  1 91719 161-212 213-228 1 0 0 1 1
+# muon pT G0p constrained by Np + PorLNp
+  1 91720 161-212 229-259 1 0 0 1 1
+# leading proton KE 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 91721 260-335 336,338,340,342 1 0 0 1 1
+# leading proton KE Trk0p constrained by Np + PorLNp
+  1 91722 260-335 336,338 1 0 0 1 1
+# leading proton KE G0p constrained by Np + PorLNp
+  1 91723 260-335 340,342 1 0 0 1 1
 #
 # flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
 XsFlux 17

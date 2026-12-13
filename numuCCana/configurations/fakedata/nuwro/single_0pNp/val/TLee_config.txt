@@ -14,6 +14,12 @@
   1 90003 none 6 1 0 0 1 1
 # single bins: true 0p / Np, one reco bin per channel all channels
   1 90004 none 0,2,4,6 1 0 0 1 1
+# single bins: true 0p / Np, one reco bin per channel 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 90005 0,2 4,6 1 0 0 1 1
+# single bins: true 0p / Np, one reco bin per channel Trk0p constrained by Np + PorLNp
+  1 90006 0,2 4 1 0 0 1 1
+# single bins: true 0p / Np, one reco bin per channel G0p constrained by Np + PorLNp
+  1 90007 0,2 6 1 0 0 1 1
 #
 # flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
 XsFlux 17
