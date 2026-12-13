@@ -3,6 +3,7 @@
 
 #include "PlotTLee_val.h"
 #include "PlotTLee_sp.h"
+#include "PlotTLee_fakedata.h"
 
 // x axis segments of the style in the current pad: an axis with the variable values below the bins of each segment
 // (labels if flag_axis_labels), separators between the segments, the segment labels and the test description at the top
@@ -135,7 +136,8 @@ TLeeGoFPlotStyle TLee::Get_GoF_plot_style(int index)
 
   default:
 	if( !get_val_plot_style(index, style) )// model-validation tests (src/PlotTLee_val.h)
-	  get_sp_plot_style(index, style);// muon spacepoint comparisons (src/PlotTLee_sp.h)
+	  if( !get_fakedata_plot_style(index, style) )// fake-data tests (src/PlotTLee_fakedata.h)
+	    get_sp_plot_style(index, style);// muon spacepoint comparisons (src/PlotTLee_sp.h)
 	break;
   }
 

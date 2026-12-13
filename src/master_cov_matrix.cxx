@@ -1808,7 +1808,9 @@ std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_wei
 
 
   WeightInfo weight;
-  TTree *T_weight = (TTree*)file->Get("wcpselection/T_weight");
+  // the reweighting systematics (18, 19) and the generator unisims (>= 20) use no knob weights: the weight tree (thousands of
+  // universe weights per event in the files of all knobs) is not read
+  TTree *T_weight = (rw_type == 1 || rw_type == 2 || rw_type == 4) ? (TTree*)0 : (TTree*)file->Get("wcpselection/T_weight");
   weight.file_type = new std::string();
   weight.expskin_FluxUnisim= new std::vector<float>;
   weight.horncurrent_FluxUnisim= new std::vector<float>;
