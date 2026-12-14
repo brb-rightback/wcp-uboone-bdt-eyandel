@@ -1626,7 +1626,7 @@ double LEEana::get_weight(TString weight_name, EvalInfo& eval, PFevalInfo& pfeva
 double LEEana::get_truth_var(KineInfo& kine, EvalInfo& eval, PFevalInfo& pfeval, TaggerInfo& tagger , TString var_name){
   if(var_name == "truth_energyInside"){
     return eval.truth_energyInside;
-  }else if(var_name == "true_leading_p_KE" || var_name == "true_costheta_Emu_bin"){
+  }else if(var_name == "true_leading_p_KE" || var_name == "true_costheta_Emu_bin" || var_name == "true_Eavail_bin"){
     // leading primary proton KE [MeV], 0 without primary protons (as Kp of get_xs_signal_no)
     double Kp = 0;
     for (int i=0; i<pfeval.truth_Ntrack; i++){
@@ -1635,6 +1635,14 @@ double LEEana::get_truth_var(KineInfo& kine, EvalInfo& eval, PFevalInfo& pfeval,
       if (KE>Kp) Kp = KE;
     }
     if (var_name == "true_leading_p_KE") return Kp;
+    if (var_name == "true_Eavail_bin"){
+      // true Eavail (get_true_Eavail, no thresholds, no masses) in the Eavail_edges of get_xs_signal_no (value <= edge -> that
+      // bin), 0p (Kp < 45 MeV) bins 0-7 then Np bins 8-15; + 0.5 for a reweighting function with unit bins from 0 (min 0, max 16)
+      static const std::vector<double> Eavail_edges = {75, 150, 250, 375, 550, 800, 1100};
+      double Eavail = get_true_Eavail(eval, pfeval, false, false);
+      int bin = std::lower_bound(Eavail_edges.begin(), Eavail_edges.end(), Eavail) - Eavail_edges.begin();
+      return (Kp<45 ? 0 : (int)Eavail_edges.size()+1) + bin + 0.5;
+    }
     // muon cos(theta) slice x Emu bin of get_xs_signal_no cut_file 12, 0p (Kp < 45 MeV) bins 0-31 then Np bins 32-63;
     // + 0.5 for a reweighting function with unit bins from 0 (min 0, max 64, equal binning, no under- / overflow)
     TLorentzVector muonMomentum(pfeval.truth_muonMomentum[0], pfeval.truth_muonMomentum[1], pfeval.truth_muonMomentum[2], pfeval.truth_muonMomentum[3]);
