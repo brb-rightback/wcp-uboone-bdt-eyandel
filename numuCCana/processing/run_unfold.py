@@ -97,9 +97,9 @@ def build_tasks(config, a):
         add(name='merge', kind='merge', cmd=['bash', '-c', './bin/merge_hist -r0 -l0 -e2 && ./bin/merge_hist -r0 -l0 -e1 1>&2'],
             out='merge.root', deps=list(convs), log_to='mcstat/0.log')
         if 'val' in config:
-            add(name='stat_data', kind='stat', cmd=['./bin/stat_cov_matrix', '-r0', '-h1'], out='hist_rootfiles/run_data_stat.root',
+            add(name='stat_data', kind='stat', cmd=['./bin/stat_cov_matrix', '-r0', '-h1', '-s%d' % V.DET_SEED], out='hist_rootfiles/run_data_stat.root',
                 final='mcstat/run_data_stat.root', deps=[])
-            add(name='stat_pred', kind='stat', cmd=['./bin/stat_pred_cov_matrix', '-r0', '-h1'], out='hist_rootfiles/run_pred_stat.root',
+            add(name='stat_pred', kind='stat', cmd=['./bin/stat_pred_cov_matrix', '-r0', '-h1', '-s%d' % V.DET_SEED], out='hist_rootfiles/run_pred_stat.root',
                 final='mcstat/run_pred_stat.root', deps=[])
         sel, repl = tlee_flux_files(files.get('TLee_config.txt', ''))
         if 'xf_input.txt' in files:

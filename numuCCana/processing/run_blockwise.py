@@ -27,6 +27,10 @@
 #     convert                 convert_wiener_blockwise -> blockwise/wiener<k>.root, wiener.root
 #     unfold:<variant>:<k>    wiener_example blockwise/wiener<k>.root blockwise/output<k>_<variant>.root <C_type> <norm> [<filter>]
 #     stitch:<variant>        print_xs_blockwise -> blockwise/results_<variant>.root and .txt (the result, chi2 of the closure)
+#     plot:<variant>          plot_xs_blockwise -> blockwise/plots_<variant>/: the cross sections (combined, per 0p / Np) with
+#                             every generator's prediction smeared with Ac (GENIE, the unfolding model, and the true cross sections
+#                             of the truth configurations of every generator folder that has the measurement, e.g. GiBUU, NuWro,
+#                             NEUT) and their chi2/ndf, Ac, covariance, correlation, uncertainty breakdown; plots.pdf, chi2_summary.txt
 #   With --standard the systematics of each measurement are its standard xs_cov_matrix matrices (no covariance between the
 #   measurements; outputs in standard/ instead of blockwise/): the same unfolded result and uncertainties of each measurement as
 #   blockwise, a check of the blockwise chain.
@@ -53,7 +57,10 @@ from run_production import State, log
 ANA = V.ANA
 CONF = V.CONF
 SEED = 7                                                  # every bootstrap: reproducible
-STAGES = ['meas', 'config', 'combine', 'convert', 'unfold', 'stitch']
+STAGES = ['meas', 'config', 'combine', 'convert', 'unfold', 'stitch', 'plot']
+GEN_LABEL = {'gibuu': 'GiBUU', 'nuwro': 'NuWro', 'neut': 'NEUT'}   # legend names of the generator folders
+# the generator of a fake-data folder: its name up to the first "_" (nuwro_E: the NuWro sample with other systematics)
+gen_label = lambda g: GEN_LABEL.get(g.split('_')[0], g)
 V.GRID_RES.setdefault('combine', ('4GB', '2h'))
 
 
@@ -97,7 +104,8 @@ def blockwise_cov_input(meas_files):
     out, obs0, cov0 = [], 0, 0
     for k, files in enumerate(meas_files):
         rows = cov_rows(files['cov_input.txt'])
-        out.append('# measurement %d' % (k + 1))
+        # no comment lines: CovMatrix reads cov_input.txt as 14 fields per channel up to the "End" row and does not skip
+        # comments (a "#" line leaves the stream failed and the reading loop never ends)
         mo = mc = 0
         for t in rows:
             t = list(t)
@@ -168,6 +176,7 @@ def build(a):
         tasks = [t for t in tasks if re.match(r'^(conv:\d+|merge_xs|xs:17|rwxs:.+|genxs:\d+)$', t['name'])]
         for t in tasks:
             t['stage'] = 'meas'
+            t['deps'] = ['%s:%s' % (mc, d) for d in t['deps']]    # run_unfold.py: names within the configuration
         configs[mc] = (files, tasks, {})
         mfiles.append(files)
         mtypes.append(universe_types(tasks))
@@ -175,7 +184,27 @@ def build(a):
             files, tasks = RU.build_tasks(tc, a)
             for t in tasks:
                 t['stage'] = 'meas'
+                t['deps'] = ['%s:%s' % (tc, d) for d in t['deps']]
             configs[tc] = (files, tasks, {})
+    # the truth configurations of the same measurements in the other generator folders (their predictions in the plots)
+    others = {}                                          # measurement index -> [(generator folder, truth configuration)]
+    for k, (mc, tc) in enumerate(meas):
+        if not tc:
+            continue
+        g0, rest = tc.split('/', 1)
+        seen = {gen_label(g0)}                             # one prediction per generator (the first folder of each)
+        for g in sorted(os.listdir(os.path.join(CONF, a.base))):
+            if gen_label(g) in seen or not os.path.isdir(os.path.join(CONF, a.base, g, rest)):
+                continue
+            seen.add(gen_label(g))
+            oc = '%s/%s' % (g, rest)
+            others.setdefault(k, []).append((g, oc))
+            if oc not in configs:
+                files, tasks = RU.build_tasks(oc, a)
+                for t in tasks:
+                    t['stage'] = 'meas'
+                    t['deps'] = ['%s:%s' % (oc, d) for d in t['deps']]
+                configs[oc] = (files, tasks, {})
     # the same universe types in every measurement
     comps = [x[0] for x in mtypes[0]]
     for (mc, _), ty in zip(meas, mtypes):
@@ -274,11 +303,29 @@ def build(a):
         gen['%s/print_input_%s.txt' % (sub, v)] = '\n'.join(P) + '\n'
         add(name='stitch:%s' % v, kind='stitch', stage='stitch', cmd=['./bin/print_xs_blockwise', '-i%s/print_input_%s.txt' % (sub, v), '-o%s/results_%s.root' % (sub, v)],
             out='%s/results_%s.root' % (sub, v), log_to='%s/results_%s.txt' % (sub, v), deps=ups + tdeps, inputs=['%s/print_input_%s.txt' % (sub, v)])
+        # plots: the result with the predictions of every generator (the fake-data generator's own truth and the others')
+        g0 = bw.split('/')[0]
+        Q = ['# written by run_blockwise.py', 'results %s/results_%s.root' % (sub, v),
+             'fakedata %s' % gen_label(g0) if a.base == 'fakedata' else '# data',
+             'title %s%s: C_type %s, norm %s%s' % ('standard covariances, ' if a.standard else '', v, ctype, norm, '' if filt != '0' else ', no Wiener filter'),
+             'out %s/plots_%s' % (sub, v)]
+        pdeps = [key(bw, 'stitch:%s' % v)]
+        for k, (mc, tc) in enumerate(meas):
+            Q.append('meas %d %s' % (k + 1, mc.split('/')[-2] if mc.count('/') >= 1 else mc))
+            if tc:
+                Q.append('pred %s %d %s/merge_xs.root' % (gen_label(g0), k + 1, wd(tc)))
+            for g, oc in others.get(k, []):
+                Q.append('pred %s %d %s/merge_xs.root' % (gen_label(g), k + 1, wd(oc)))
+                pdeps.append(key(oc, 'merge_xs'))
+        gen['%s/plot_input_%s.txt' % (sub, v)] = '\n'.join(Q) + '\n'
+        add(name='plot:%s' % v, kind='plot', stage='plot', cmd=['./bin/plot_xs_blockwise', '-i%s/plot_input_%s.txt' % (sub, v)],
+            out='%s/plots_%s/plots.pdf' % (sub, v), deps=pdeps, inputs=['%s/plot_input_%s.txt' % (sub, v)])
     if a.standard:                                       # the task names of the standard chain
         for t in btasks:
-            if t['stage'] in ('convert', 'unfold', 'stitch'):
+            if t['stage'] in ('convert', 'unfold', 'stitch', 'plot'):
                 t['name'] = 'std_' + t['name']
-                t['deps'] = [d.replace('%s:convert' % bw, '%s:std_convert' % bw).replace('%s:unfold:' % bw, '%s:std_unfold:' % bw) for d in t['deps']]
+                t['deps'] = [d.replace('%s:convert' % bw, '%s:std_convert' % bw).replace('%s:unfold:' % bw, '%s:std_unfold:' % bw)
+                             .replace('%s:stitch:' % bw, '%s:std_stitch:' % bw) for d in t['deps']]
     configs[bw] = (bfiles, btasks, gen)
 
     # signatures: the run_unfold.py ones for the measurements; the blockwise configuration: the command, its configuration

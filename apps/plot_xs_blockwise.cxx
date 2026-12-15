@@ -103,32 +103,63 @@ TString bin_var(TString name){
   return pos == kNPOS ? rest : TString(rest(0, pos));
 }
 
-// a short axis label of a bin: "(200, 250]", "<=200", ">1600" for a 1D bin (edges may be decimal or negative: the name is split at
-// the dots, a number is its token plus the next one if that is all digits), the group for a bin without a variable, the full
-// name for a bin of several variables
-TString bin_label(TString name){
+// the variables of a bin name and the range of each: (variable, "(200, 250]" / "<=200" / ">1600"), in the order of the name, e.g.
+// two for costheta.le.0.3.gt.0.Emu.le.250 (edges may be decimal or negative: the name is split at the dots, a number is its token
+// plus the next one if that is all digits; a token that is not le / gt / a number starts the next variable); none without a variable
+std::vector<std::pair<TString, TString> > bin_dims(TString name){
+  std::vector<std::pair<TString, TString> > dims;
   TString rest = bin_rest(name);
-  if (rest == "") return bin_group(name);
+  if (rest == "") return dims;
   TObjArray *tok = rest.Tokenize(".");
   std::vector<TString> t;
   for (int i=0; i<tok->GetEntries(); i++) t.push_back(((TObjString*)tok->At(i))->GetString());
   delete tok;
-  double le = 0, gt = 0;
-  bool has_le = false, has_gt = false;
-  size_t i = 1;                                          // t[0]: the variable
+  size_t i = 0;
   while (i < t.size()){
-    if (!(t[i] == "le" || t[i] == "gt") || i+1 >= t.size()) return rest;   // another variable: several dimensions
-    bool is_le = (t[i] == "le");
-    TString num = t[i+1];
-    i += 2;
-    if (i < t.size() && t[i].IsDigit()){ num += "." + t[i]; i++; }        // decimal edge, e.g. le.0.95
-    if (is_le){ has_le = true; le = num.Atof(); }
-    else { has_gt = true; gt = num.Atof(); }
+    TString var = t[i++];
+    double le = 0, gt = 0;
+    bool has_le = false, has_gt = false;
+    while (i+1 < t.size() && (t[i] == "le" || t[i] == "gt")){
+      bool is_le = (t[i] == "le");
+      TString num = t[i+1];
+      i += 2;
+      if (i < t.size() && t[i].IsDigit()){ num += "." + t[i]; i++; }      // decimal edge, e.g. le.0.95
+      if (is_le){ has_le = true; le = num.Atof(); }
+      else { has_gt = true; gt = num.Atof(); }
+    }
+    TString lab = (has_le && has_gt) ? Form("(%g, %g]", gt, le) : has_le ? Form("#leq%g", le) : has_gt ? Form(">%g", gt) : "";
+    dims.push_back(std::make_pair(var, lab));
   }
-  if (has_le && has_gt) return Form("(%g, %g]", gt, le);
-  if (has_le) return Form("#leq%g", le);
-  if (has_gt) return Form(">%g", gt);
-  return rest;
+  return dims;
+}
+
+// a short axis label of a bin: the range of a 1D bin, the group for a bin without a variable, the ranges of a bin of several
+// variables separated by "|"
+TString bin_label(TString name){
+  std::vector<std::pair<TString, TString> > dims = bin_dims(name);
+  if (dims.size() == 0) return bin_group(name);
+  TString lab = dims.at(0).second;
+  for (size_t d=1; d<dims.size(); d++) lab += " | " + dims.at(d).second;
+  return lab;
+}
+
+// the x axis label of bin i (from 0) of a measurement: its range for 1D bins, the bin number for multi-dimensional measurements
+// (the slice plots show the ranges)
+TString axis_label(TString name, int i, bool multi){
+  return multi ? TString(Form("%d", i+1)) : bin_label(name);
+}
+
+// short symbol of a variable (slice titles, multi-dimensional axis titles)
+TString var_short(TString var){
+  if (var == "Emu") return "E_{#mu}";
+  if (var == "costheta") return "cos#theta_{#mu}";
+  if (var == "pl") return "p_{L}^{#mu}";
+  if (var == "pt") return "p_{T}^{#mu}";
+  if (var == "Kp") return "K_{p}";
+  if (var == "Ksum") return "#SigmaK_{p}";
+  if (var == "costhetap") return "cos#theta_{p}";
+  if (var == "costhetamup") return "cos#theta_{#mu p}";
+  return var;
 }
 
 // x axis title of a variable
@@ -346,6 +377,19 @@ int main( int argc, char** argv )
     }
     TString var = "";
     for (int i=0; i<block_size.at(xs) && var == ""; i++) var = bin_var(bin_names.at(block_start.at(xs)+i));
+    // multi-dimensional measurement: the variables of its first bin of several variables (bins numbered on the combined plots,
+    // lines between the slices of the first variable; the slice plots below)
+    std::vector<TString> mvars;
+    for (int i=0; i<block_size.at(xs) && mvars.size() == 0; i++){
+      std::vector<std::pair<TString, TString> > dm = bin_dims(bin_names.at(block_start.at(xs)+i));
+      if (dm.size() > 1) for (size_t d=0; d!=dm.size(); d++) mvars.push_back(dm.at(d).first);
+    }
+    bool multi = mvars.size() > 1;
+    TString mtitle = "";
+    if (multi){
+      mtitle = "bin: " + var_short(mvars.at(0));
+      for (size_t d=1; d<mvars.size(); d++) mtitle += " #times " + var_short(mvars.at(d));
+    }
 
     for (size_t s=0; s!=scopes.size(); s++){
       const std::vector<int>& idx = scopes.at(s).second;
@@ -361,14 +405,25 @@ int main( int argc, char** argv )
         for (size_t p=0; p!=labels.size(); p++) ymax = TMath::Max(ymax, map_pred[labels.at(p)](ii));
       }
       TH1D *frame = new TH1D(Form("frame_%d_%s", xs, scope.Data()), "", n, 0, n);
-      for (int i=0;i!=n;i++) frame->GetXaxis()->SetBinLabel(i+1, (scope == "all" ? bin_group(bin_names.at(idx.at(i))) + " " : TString("")) + bin_label(bin_names.at(idx.at(i))));
+      for (int i=0;i!=n;i++) frame->GetXaxis()->SetBinLabel(i+1, (scope == "all" && !multi ? bin_group(bin_names.at(idx.at(i))) + " " : TString(""))
+                                                           + axis_label(bin_names.at(idx.at(i)), idx.at(i) - block_start.at(xs), multi));
       frame->SetMaximum(ymax * 1.55);
       frame->SetMinimum(0);
       frame->GetYaxis()->SetTitle("#sigma per bin width [10^{-36} cm^{2} / Ar / unit]");
-      frame->GetXaxis()->SetTitle(var_title(var) + (scope == "all" ? "" : " (" + scope + ")"));
+      frame->GetXaxis()->SetTitle((multi ? "true " + mtitle : var_title(var)) + (scope == "all" ? "" : " (" + scope + ")"));
       frame->GetXaxis()->SetTitleOffset(1.6);
       frame->GetXaxis()->SetLabelSize(n > 20 ? 0.025 : 0.035);
       frame->Draw();
+      if (multi){                                     // dashed lines between the slices of the first variable (and the groups)
+        TLine sl;
+        sl.SetLineStyle(2);
+        sl.SetLineColor(kGray+1);
+        for (int i=1;i<n;i++){
+          std::vector<std::pair<TString, TString> > a = bin_dims(bin_names.at(idx.at(i-1))), b = bin_dims(bin_names.at(idx.at(i)));
+          if (bin_group(bin_names.at(idx.at(i-1))) != bin_group(bin_names.at(idx.at(i))) || a.size() == 0 || b.size() == 0
+              || a.at(0).second != b.at(0).second) sl.DrawLine(i, 0, i, ymax * 1.2);
+        }
+      }
       TLegend *lg = new TLegend(0.14, 0.62, 0.94, 0.91);
       lg->SetBorderSize(0);
       lg->SetFillStyle(0);
@@ -410,6 +465,117 @@ int main( int argc, char** argv )
       TString f = out_dir + Form("/xs_%d_", xs+1) + meas_names[xs+1] + (scope == "all" ? "" : "_" + scope);
       c->SaveAs(f + ".png");
       c->Print(pdf);
+    }
+
+    // multi-dimensional measurement: each group (0p, Np, ...) in slices of the first variable, one pad per slice with the last
+    // variable on the x axis and the chi2/ndf of each prediction in the slice (its diagonal block of the covariance); the last pad:
+    // the legend and the chi2/ndf of the group -> xs_<k>_<name>_<group>_slices.png
+    if (multi){
+      for (size_t g=0; g!=group_order.size(); g++){
+        const std::vector<int>& gidx = groups[group_order.at(g)];
+        std::vector<TString> slice_order;
+        std::map<TString, std::vector<int> > slices;
+        TString v1 = "", v2 = "";
+        for (size_t i=0;i!=gidx.size();i++){
+          std::vector<std::pair<TString, TString> > dm = bin_dims(bin_names.at(gidx.at(i)));
+          if (dm.size() < 2) continue;                // e.g. the one 0p bin of the proton measurements
+          v1 = dm.front().first; v2 = dm.back().first;
+          if (slices.find(dm.front().second) == slices.end()) slice_order.push_back(dm.front().second);
+          slices[dm.front().second].push_back(gidx.at(i));
+        }
+        int ns = slice_order.size();
+        if (ns == 0) continue;
+        int ncol = (int)TMath::Ceil(TMath::Sqrt(ns + 1.)), nrow = (ns + 1 + ncol - 1) / ncol;
+        c->Clear();
+        c->SetLeftMargin(0.12); c->SetRightMargin(0.05); c->SetBottomMargin(0.16); c->SetTopMargin(0.07);
+        c->Divide(ncol, nrow, 0.002, 0.002);
+        std::vector<TH1D*> hleg(labels.size(), (TH1D*)0);
+        TGraphAsymmErrors *gleg = 0;
+        for (int s=0; s<ns; s++){
+          const std::vector<int>& idx = slices[slice_order.at(s)];
+          int n = idx.size();
+          TVirtualPad *pad = c->cd(s+1);
+          pad->SetLeftMargin(0.17); pad->SetRightMargin(0.03); pad->SetBottomMargin(0.22); pad->SetTopMargin(0.11);
+          double ymax = 0;
+          for (int i=0;i!=n;i++){
+            int ii = idx.at(i);
+            ymax = TMath::Max(ymax, (*unf)(ii) + TMath::Sqrt(TMath::Max(cov_tot(ii,ii), 0.)));
+            for (size_t p=0; p!=labels.size(); p++) ymax = TMath::Max(ymax, map_pred[labels.at(p)](ii));
+          }
+          TH1D *frame = new TH1D(Form("sframe_%d_%d_%d", xs, (int)g, s), "", n, 0, n);
+          for (int i=0;i!=n;i++) frame->GetXaxis()->SetBinLabel(i+1, bin_dims(bin_names.at(idx.at(i))).back().second);
+          frame->SetMaximum(ymax * (1.15 + 0.09 * labels.size()));
+          frame->SetMinimum(0);
+          frame->GetXaxis()->SetTitle(var_title(v2));
+          frame->GetXaxis()->SetTitleSize(0.065);
+          frame->GetXaxis()->SetTitleOffset(1.35);
+          frame->GetXaxis()->SetLabelSize(n > 8 ? 0.06 : 0.075);
+          frame->GetYaxis()->SetLabelSize(0.06);
+          frame->Draw();
+          TLatex lt;
+          lt.SetNDC();
+          lt.SetTextSize(0.07);
+          lt.DrawLatex(0.19, 0.91, var_short(v1) + " " + slice_order.at(s));
+          lt.SetTextAlign(33);
+          lt.SetTextSize(0.06);
+          summary << meas_names[xs+1] << " " << group_order.at(g) << " " << v1 << " " << slice_order.at(s) << ":";
+          for (size_t p=0; p!=labels.size(); p++){
+            TH1D *h = new TH1D(Form("spred_%d_%d_%d_%d", xs, (int)g, s, (int)p), "", n, 0, n);
+            for (int i=0;i!=n;i++) h->SetBinContent(i+1, map_pred[labels.at(p)](idx.at(i)));
+            h->SetLineColor(colors[p % 8]);
+            h->SetLineWidth(2);
+            h->SetLineStyle(labels.at(p).Contains("fake-data truth") ? 2 : 1);
+            h->Draw("hist same");
+            hleg.at(p) = h;
+            TVectorD d = *unf - map_pred[labels.at(p)];
+            double x2 = chi2(d, cov_tot, idx);
+            lt.SetTextColor(colors[p % 8]);
+            lt.DrawLatex(0.96, 0.87 - 0.075 * p, Form("%.1f/%d", x2, n));
+            summary << "  " << labels.at(p) << " " << Form("%.2f/%d", x2, n);
+          }
+          summary << std::endl;
+          TGraphAsymmErrors *gr = new TGraphAsymmErrors(n);
+          TGraphAsymmErrors *gr_stat = new TGraphAsymmErrors(n);
+          for (int i=0;i!=n;i++){
+            int ii = idx.at(i);
+            double et = TMath::Sqrt(TMath::Max(cov_tot(ii,ii), 0.));
+            double es = map_cov.find("stat") != map_cov.end() ? TMath::Sqrt(TMath::Max((*map_cov["stat"])(ii,ii), 0.)) : 0;
+            gr->SetPoint(i, i+0.5, (*unf)(ii));
+            gr->SetPointError(i, 0, 0, et, et);
+            gr_stat->SetPoint(i, i+0.5, (*unf)(ii));
+            gr_stat->SetPointError(i, 0.15, 0.15, es, es);
+          }
+          gr->SetMarkerStyle(20); gr->SetMarkerSize(0.7); gr->SetLineWidth(2);
+          gr_stat->SetLineWidth(2); gr_stat->SetFillStyle(0); gr_stat->SetLineColor(kBlack);
+          gr->Draw("P same");
+          gr_stat->Draw("[] same");
+          gleg = gr;
+        }
+        // the legend pad: the predictions with the chi2/ndf of the whole group
+        c->cd(ns+1);
+        TLegend *lg = new TLegend(0.03, 0.05, 0.97, 0.80);
+        lg->SetBorderSize(0);
+        lg->SetFillStyle(0);
+        lg->SetTextSize(0.055);
+        for (size_t p=0; p!=labels.size(); p++){
+          TVectorD d = *unf - map_pred[labels.at(p)];
+          lg->AddEntry(hleg.at(p), Form("%s (Ac), %s #chi^{2}/ndf = %.1f/%d", labels.at(p).Data(), group_order.at(g).Data(),
+                                        chi2(d, cov_tot, gidx), (int)gidx.size()), "l");
+        }
+        lg->AddEntry(gleg, "Fake data: " + fake_label + " (stat. #oplus syst.; [ ] stat.)", "pe");
+        lg->Draw();
+        TLatex lt;
+        lt.SetNDC();
+        lt.SetTextSize(0.065);
+        lt.DrawLatex(0.04, 0.90, meas_names[xs+1] + ", " + group_order.at(g) + ", slices of " + var_short(v1));
+        lt.SetTextSize(0.05);
+        lt.DrawLatex(0.04, 0.83, title + " (numbers: #chi^{2}/ndf in the slice)");
+        TString f = out_dir + Form("/xs_%d_", xs+1) + meas_names[xs+1] + "_" + group_order.at(g) + "_slices";
+        c->SaveAs(f + ".png");
+        c->Print(pdf);
+        c->Clear();
+        c->cd();
+      }
     }
   }
   // every measurement together
@@ -474,13 +640,15 @@ int main( int argc, char** argv )
   gStyle->SetPalette(kBird);
   for (int xs=0; xs<n_xs; xs++){
     int n = block_size.at(xs);
+    bool multi = false;                               // multi-dimensional measurement: numbered bins (as its cross-section plots)
+    for (int i=0; i<n && !multi; i++) multi = bin_dims(bin_names.at(block_start.at(xs)+i)).size() > 1;
     c->Clear();
     c->SetLeftMargin(0.12); c->SetRightMargin(0.05); c->SetBottomMargin(0.16); c->SetTopMargin(0.07);
     TH1D *htot = new TH1D(Form("unc_tot_%d", xs), "", n, 0, n);
     for (int i=0;i!=n;i++){
       int ii = block_start.at(xs)+i;
       htot->SetBinContent(i+1, (*unf)(ii) != 0 ? TMath::Sqrt(TMath::Max(cov_tot(ii,ii), 0.))/TMath::Abs((*unf)(ii)) : 0);
-      htot->GetXaxis()->SetBinLabel(i+1, bin_group(bin_names.at(ii)) + " " + bin_label(bin_names.at(ii)));
+      htot->GetXaxis()->SetBinLabel(i+1, multi ? axis_label(bin_names.at(ii), i, true) : bin_group(bin_names.at(ii)) + " " + bin_label(bin_names.at(ii)));
     }
     htot->SetLineColor(kBlack);
     htot->SetLineWidth(3);

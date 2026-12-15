@@ -70,7 +70,7 @@ CONF = os.path.join(ANA, 'configurations')
 # /exp areas with a /pnfs copy, for the grid
 EXP_TO_PNFS = {'/exp/uboone/data/users/bbogart/numucc/': '/pnfs/uboone/persistent/users/bbogart/numucc/'}
 XF_RUNS = list(range(1, 18))
-DET_SEED = 7
+DET_SEED = 7          # seed of every bootstrap (det_cov_matrix, stat_cov_matrix, stat_pred_cov_matrix): reproducible
 # memory grows with the number of bins (measured, MB at 608 / 1216 bins: det 2450 / 3240, xf 2270 / 2450, stat_pred 1550 /
 # 1740, tlee 2370 at 608 and over 8130 at 1216, ~ bins^2); tlee also sized for its run time (many tests)
 GRID_RES = {'conv': ('2GB', '4h'), 'stat': ('4GB', '12h'), 'xf': ('6GB', '8h'), 'det': ('8GB', '12h'),
@@ -241,9 +241,9 @@ def build_tasks(config, a):
         convs.append(n)
     stats = []
     if 'val' in config:
-        add(name='stat_data', kind='stat', cmd=['./bin/stat_cov_matrix', '-r0', '-h1'], out='hist_rootfiles/run_data_stat.root',
+        add(name='stat_data', kind='stat', cmd=['./bin/stat_cov_matrix', '-r0', '-h1', '-s%d' % DET_SEED], out='hist_rootfiles/run_data_stat.root',
             final='mcstat/run_data_stat.root', deps=[])
-        add(name='stat_pred', kind='stat', cmd=['./bin/stat_pred_cov_matrix', '-r0', '-h1'], out='hist_rootfiles/run_pred_stat.root',
+        add(name='stat_pred', kind='stat', cmd=['./bin/stat_pred_cov_matrix', '-r0', '-h1', '-s%d' % DET_SEED], out='hist_rootfiles/run_pred_stat.root',
             final='mcstat/run_pred_stat.root', deps=[])
         stats = ['stat_data', 'stat_pred']
     xfs = []
