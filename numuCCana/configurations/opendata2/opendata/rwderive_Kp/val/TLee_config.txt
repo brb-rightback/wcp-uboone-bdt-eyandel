@@ -1,0 +1,63 @@
+# opendata rwderive_Kp, val (make_fakedata_configs.py)
+#
+# channels_observation flag_lookelsewhere
+  8 0
+#
+# run index support target xsflux det add mcstat mcstatcor  (data: flux / XS, detector and dirt systematics)
+# reco of the proton-KE function derivation Np
+  1 91400 none 0-37 1 1 1 1 1
+# reco of the proton-KE function derivation PorLNp
+  1 91401 none 38-75 1 1 1 1 1
+# reco of the proton-KE function derivation Trk0p
+  1 91402 none 76-78,80-82 1 1 1 1 1
+# reco of the proton-KE function derivation G0p
+  1 91403 none 84,86 1 1 1 1 1
+# reco of the proton-KE function derivation all channels
+  1 91404 none 0-78,80-82,84,86 1 1 1 1 1
+# reco of the proton-KE function derivation Np HFC only
+  1 91405 none 0-18 1 1 1 1 1
+# reco of the proton-KE function derivation PorLNp HFC only
+  1 91406 none 38-56 1 1 1 1 1
+# reco of the proton-KE function derivation Trk0p HFC only
+  1 91407 none 76-78 1 1 1 1 1
+# reco of the proton-KE function derivation G0p HFC only
+  1 91408 none 84 1 1 1 1 1
+# reco of the proton-KE function derivation all channels HFC only
+  1 91409 none 0-18,38-56,76-78,84 1 1 1 1 1
+# reco of the proton-KE function derivation Np HPC only
+  1 91410 none 19-37 1 1 1 1 1
+# reco of the proton-KE function derivation PorLNp HPC only
+  1 91411 none 57-75 1 1 1 1 1
+# reco of the proton-KE function derivation Trk0p HPC only
+  1 91412 none 80-82 1 1 1 1 1
+# reco of the proton-KE function derivation G0p HPC only
+  1 91413 none 86 1 1 1 1 1
+# reco of the proton-KE function derivation all channels HPC only
+  1 91414 none 19-37,57-75,80-82,86 1 1 1 1 1
+# reco of the proton-KE function derivation HPC constrained by HFC, all channels
+  1 91415 0-18,38-56,76-78,84 19-37,57-75,80-82,86 1 1 1 1 1
+# reco of the proton-KE function derivation HPC constrained by HFC, Np
+  1 91416 0-18,38-56,76-78,84 19-37 1 1 1 1 1
+# reco of the proton-KE function derivation HPC constrained by HFC, PorLNp
+  1 91417 0-18,38-56,76-78,84 57-75 1 1 1 1 1
+# reco of the proton-KE function derivation HPC constrained by HFC, Trk0p
+  1 91418 0-18,38-56,76-78,84 80-82 1 1 1 1 1
+# reco of the proton-KE function derivation HPC constrained by HFC, G0p
+  1 91419 0-18,38-56,76-78,84 86 1 1 1 1 1
+# reco of the proton-KE function derivation 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 91420 0-75 76-78,80-82,84,86 1 1 1 1 1
+# reco of the proton-KE function derivation Trk0p constrained by Np + PorLNp
+  1 91421 0-75 76-78,80-82 1 1 1 1 1
+# reco of the proton-KE function derivation G0p constrained by Np + PorLNp
+  1 91422 0-75 84,86 1 1 1 1 1
+#
+# flux (1-13), reinteraction (14-16) and GENIE XS (17) files
+XsFlux 1-17
+#
+# covariance G + P + M (TLee::extra_cov, part of the flux / XS systematics; Cov on file matrix replace_index label)
+Cov  1  cov_18_pke.root   frac_cov_xf_mat_18  0  Proton_KE_uncor
+Cov  1  cov_19_pke.root   frac_cov_xf_mat_19  0  Proton_KE_cor
+Cov  1  cov_18_muon.root  frac_cov_xf_mat_18  0  Muon_cos_Emu_uncor
+Cov  1  cov_19_muon.root  frac_cov_xf_mat_19  0  Muon_cos_Emu_cor
+Cov  1  cov_20.root       frac_cov_xf_mat_20  0  GiBUU_unisim
+End

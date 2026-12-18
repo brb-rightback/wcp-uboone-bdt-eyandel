@@ -1,0 +1,4 @@
+# data-driven reweighting systematics (Data functions): name  reweighting configuration (in configurations/)
+pke    rw_cv_input_pke.txt
+muon   rw_cv_input_muon.txt
+end

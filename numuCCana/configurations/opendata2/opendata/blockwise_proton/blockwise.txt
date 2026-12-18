@@ -1,0 +1,14 @@
+# opendata, blockwise unfolding of the four single-differential proton measurements (leading KE, summed KE, cos(theta_p), cos(muon, proton)) (make_fakedata_configs.py; run_blockwise.py --base opendata2 --blockwise opendata/blockwise_proton)
+# the sample unfolded (plot legend); its generator predictions in the plots (the fake-data truth configurations)
+sample data Open data
+# meas <measurement configuration>: the blocks, in this order
+meas opendata/Kp_1d/unfold
+meas opendata/Ksum_1d/unfold
+meas opendata/costhetap_1d/unfold
+meas opendata/costhetamup_1d/unfold
+prediction GiBUU fakedata:gibuu
+prediction NuWro fakedata:nuwro
+prediction NEUT fakedata:neut
+# unfold <name> <C_type> <norm> <Wiener filter: 1 regularized, 0 not>
+unfold reg 2 0.5 1
+unfold noreg 2 0.5 0

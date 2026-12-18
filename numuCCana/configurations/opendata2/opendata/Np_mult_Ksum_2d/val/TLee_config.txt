@@ -1,0 +1,63 @@
+# opendata Np_mult_Ksum_2d, val (make_fakedata_configs.py)
+#
+# channels_observation flag_lookelsewhere
+  8 0
+#
+# run index support target xsflux det add mcstat mcstatcor  (data: flux / XS, detector and dirt systematics)
+# proton multiplicity x summed proton KE Np
+  1 91300 none 0-43,45-88 1 1 1 1 1
+# proton multiplicity x summed proton KE PorLNp
+  1 91301 none 90-133,135-178 1 1 1 1 1
+# proton multiplicity x summed proton KE Trk0p
+  1 91302 none 180,182 1 1 1 1 1
+# proton multiplicity x summed proton KE G0p
+  1 91303 none 184,186 1 1 1 1 1
+# proton multiplicity x summed proton KE all channels
+  1 91304 none 0-43,45-88,90-133,135-178,180,182,184,186 1 1 1 1 1
+# proton multiplicity x summed proton KE Np HFC only
+  1 91305 none 0-43 1 1 1 1 1
+# proton multiplicity x summed proton KE PorLNp HFC only
+  1 91306 none 90-133 1 1 1 1 1
+# proton multiplicity x summed proton KE Trk0p HFC only
+  1 91307 none 180 1 1 1 1 1
+# proton multiplicity x summed proton KE G0p HFC only
+  1 91308 none 184 1 1 1 1 1
+# proton multiplicity x summed proton KE all channels HFC only
+  1 91309 none 0-43,90-133,180,184 1 1 1 1 1
+# proton multiplicity x summed proton KE Np HPC only
+  1 91310 none 45-88 1 1 1 1 1
+# proton multiplicity x summed proton KE PorLNp HPC only
+  1 91311 none 135-178 1 1 1 1 1
+# proton multiplicity x summed proton KE Trk0p HPC only
+  1 91312 none 182 1 1 1 1 1
+# proton multiplicity x summed proton KE G0p HPC only
+  1 91313 none 186 1 1 1 1 1
+# proton multiplicity x summed proton KE all channels HPC only
+  1 91314 none 45-88,135-178,182,186 1 1 1 1 1
+# proton multiplicity x summed proton KE HPC constrained by HFC, all channels
+  1 91315 0-43,90-133,180,184 45-88,135-178,182,186 1 1 1 1 1
+# proton multiplicity x summed proton KE HPC constrained by HFC, Np
+  1 91316 0-43,90-133,180,184 45-88 1 1 1 1 1
+# proton multiplicity x summed proton KE HPC constrained by HFC, PorLNp
+  1 91317 0-43,90-133,180,184 135-178 1 1 1 1 1
+# proton multiplicity x summed proton KE HPC constrained by HFC, Trk0p
+  1 91318 0-43,90-133,180,184 182 1 1 1 1 1
+# proton multiplicity x summed proton KE HPC constrained by HFC, G0p
+  1 91319 0-43,90-133,180,184 186 1 1 1 1 1
+# proton multiplicity x summed proton KE 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 91320 0-43,45-88,90-133,135-178 180,182,184,186 1 1 1 1 1
+# proton multiplicity x summed proton KE Trk0p constrained by Np + PorLNp
+  1 91321 0-43,45-88,90-133,135-178 180,182 1 1 1 1 1
+# proton multiplicity x summed proton KE G0p constrained by Np + PorLNp
+  1 91322 0-43,45-88,90-133,135-178 184,186 1 1 1 1 1
+#
+# flux (1-13), reinteraction (14-16) and GENIE XS (17) files
+XsFlux 1-17
+#
+# covariance G + P + M (TLee::extra_cov, part of the flux / XS systematics; Cov on file matrix replace_index label)
+Cov  1  cov_18_pke.root   frac_cov_xf_mat_18  0  Proton_KE_uncor
+Cov  1  cov_19_pke.root   frac_cov_xf_mat_19  0  Proton_KE_cor
+Cov  1  cov_18_muon.root  frac_cov_xf_mat_18  0  Muon_cos_Emu_uncor
+Cov  1  cov_19_muon.root  frac_cov_xf_mat_19  0  Muon_cos_Emu_cor
+Cov  1  cov_20.root       frac_cov_xf_mat_20  0  GiBUU_unisim
+End

@@ -1,0 +1,50 @@
+numuCC_part_bdt_4chnoP_Np_LFC                      muon_pl                    30     -525     1725    1   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_Np_sig_LFC                  muon_pl                    30     -525     1725    1   1   1    0   0     1   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_Np_bck_LFC                  muon_pl                    30     -525     1725    1   1   1    0   0     2   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_Np_dirt_LFC                 muon_pl                    30     -525     1725    1   0   0  0.5   0     2   4  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_Np_ext_LFC                  muon_pl                    30     -525     1725    1   0   0    0   0    17   3  unity        0
+
+numuCC_part_bdt_4chnoP_Np_LPC                      muon_pl                    34     -525     2025    2   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_Np_sig_LPC                  muon_pl                    34     -525     2025    2   1   1    0   0     3   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_Np_bck_LPC                  muon_pl                    34     -525     2025    2   1   1    0   0     4   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_Np_dirt_LPC                 muon_pl                    34     -525     2025    2   0   0  0.5   0     4   4  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_Np_ext_LPC                  muon_pl                    34     -525     2025    2   0   0    0   0    18   3  unity        0
+
+numuCC_part_bdt_4chnoP_PorLNp_LFC                  muon_pl                    27     -525     1500    3   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_PorLNp_sig_LFC              muon_pl                    27     -525     1500    3   1   1    0   0     5   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_PorLNp_bck_LFC              muon_pl                    27     -525     1500    3   1   1    0   0     6   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_PorLNp_dirt_LFC             muon_pl                    27     -525     1500    3   0   0  0.5   0     6   4  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_PorLNp_ext_LFC              muon_pl                    27     -525     1500    3   0   0    0   0    19   3  unity        0
+
+numuCC_part_bdt_4chnoP_PorLNp_LPC                  muon_pl                    33     -525     1950    4   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_PorLNp_sig_LPC              muon_pl                    33     -525     1950    4   1   1    0   0     7   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_PorLNp_bck_LPC              muon_pl                    33     -525     1950    4   1   1    0   0     8   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_PorLNp_dirt_LPC             muon_pl                    33     -525     1950    4   0   0  0.5   0     8   4  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_PorLNp_ext_LPC              muon_pl                    33     -525     1950    4   0   0    0   0    20   3  unity        0
+
+numuCC_part_bdt_4chnoP_Trk0p_LFC                   muon_pl                    25     -525     1350    5   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_Trk0p_sig_LFC               muon_pl                    25     -525     1350    5   1   1    0   0     9   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_Trk0p_bck_LFC               muon_pl                    25     -525     1350    5   1   1    0   0    10   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_Trk0p_dirt_LFC              muon_pl                    25     -525     1350    5   0   0  0.5   0    10   4  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_Trk0p_ext_LFC               muon_pl                    25     -525     1350    5   0   0    0   0    21   3  unity        0
+
+numuCC_part_bdt_4chnoP_Trk0p_LPC                   muon_pl                    33     -525     1950    6   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_Trk0p_sig_LPC               muon_pl                    33     -525     1950    6   1   1    0   0    11   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_Trk0p_bck_LPC               muon_pl                    33     -525     1950    6   1   1    0   0    12   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_Trk0p_dirt_LPC              muon_pl                    33     -525     1950    6   0   0  0.5   0    12   4  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_Trk0p_ext_LPC               muon_pl                    33     -525     1950    6   0   0    0   0    22   3  unity        0
+
+numuCC_part_bdt_4chnoP_G0p_LFC                     muon_pl                    27     -525     1500    7   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_G0p_sig_LFC                 muon_pl                    27     -525     1500    7   1   1    0   0    13   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_G0p_bck_LFC                 muon_pl                    27     -525     1500    7   1   1    0   0    14   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_G0p_dirt_LFC                muon_pl                    27     -525     1500    7   0   0  0.5   0    14   4  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_G0p_ext_LFC                 muon_pl                    27     -525     1500    7   0   0    0   0    23   3  unity        0
+
+numuCC_part_bdt_4chnoP_G0p_LPC                     muon_pl                    33     -525     1950    8   0   0    0   0     0   5  unity        0
+numuCC_part_bdt_4chnoP_G0p_sig_LPC                 muon_pl                    33     -525     1950    8   1   1    0   0    15   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_G0p_bck_LPC                 muon_pl                    33     -525     1950    8   1   1    0   0    16   2  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_G0p_dirt_LPC                muon_pl                    33     -525     1950    8   0   0  0.5   0    16   4  cv_spline_rootino_1.9964 0
+numuCC_part_bdt_4chnoP_G0p_ext_LPC                 muon_pl                    33     -525     1950    8   0   0    0   0    24   3  unity        0
+
+End                                     End             -1      -1      -1      -1      -1              -1      -1              -1              -1              -1      end             -1
+Name:                                   #Var:           #bin    #start  #end    #obs    #xs_flux        #det    #add_sys        #same_mc        #cov_sec        #file   #weight         #le

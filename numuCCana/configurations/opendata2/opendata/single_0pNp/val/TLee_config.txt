@@ -1,0 +1,33 @@
+# opendata single_0pNp, val (make_fakedata_configs.py)
+#
+# channels_observation flag_lookelsewhere
+  4 0
+#
+# run index support target xsflux det add mcstat mcstatcor  (data: flux / XS, detector and dirt systematics)
+# single bins: true 0p / Np, one reco bin per channel Np
+  1 90000 none 0 1 1 1 1 1
+# single bins: true 0p / Np, one reco bin per channel PorLNp
+  1 90001 none 2 1 1 1 1 1
+# single bins: true 0p / Np, one reco bin per channel Trk0p
+  1 90002 none 4 1 1 1 1 1
+# single bins: true 0p / Np, one reco bin per channel G0p
+  1 90003 none 6 1 1 1 1 1
+# single bins: true 0p / Np, one reco bin per channel all channels
+  1 90004 none 0,2,4,6 1 1 1 1 1
+# single bins: true 0p / Np, one reco bin per channel 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 90005 0,2 4,6 1 1 1 1 1
+# single bins: true 0p / Np, one reco bin per channel Trk0p constrained by Np + PorLNp
+  1 90006 0,2 4 1 1 1 1 1
+# single bins: true 0p / Np, one reco bin per channel G0p constrained by Np + PorLNp
+  1 90007 0,2 6 1 1 1 1 1
+#
+# flux (1-13), reinteraction (14-16) and GENIE XS (17) files
+XsFlux 1-17
+#
+# covariance G + P + M (TLee::extra_cov, part of the flux / XS systematics; Cov on file matrix replace_index label)
+Cov  1  cov_18_pke.root   frac_cov_xf_mat_18  0  Proton_KE_uncor
+Cov  1  cov_19_pke.root   frac_cov_xf_mat_19  0  Proton_KE_cor
+Cov  1  cov_18_muon.root  frac_cov_xf_mat_18  0  Muon_cos_Emu_uncor
+Cov  1  cov_19_muon.root  frac_cov_xf_mat_19  0  Muon_cos_Emu_cor
+Cov  1  cov_20.root       frac_cov_xf_mat_20  0  GiBUU_unisim
+End

@@ -1,0 +1,77 @@
+# opendata emu_cos_kp_cosp_cosmup (muon KE + cos(theta) + leading proton KE + cos(theta_p) + cos(muon, proton)), val (make_fakedata_configs.py)
+#
+# channels_observation flag_lookelsewhere
+  40 0
+#
+# run index support target xsflux det add mcstat mcstatcor  (data: flux / XS, detector and dirt systematics)
+# muon energy (Emu) all channels
+  1 92100 none 0-169 1 1 1 1 1
+# muon cos(theta) all channels
+  1 92101 none 170-209,211-250,252-266,268-307,309-320,322-342,344-364,366-386 1 1 1 1 1
+# leading proton KE all channels
+  1 92102 none 388-464,466,468,470 1 1 1 1 1
+# leading proton cos(theta_p) all channels
+  1 92103 none 472-552,554,556,558,560,562 1 1 1 1 1
+# cos(muon, leading proton) all channels
+  1 92104 none 564-604,606,608,610,612,614 1 1 1 1 1
+# muon energy (Emu) + muon cos(theta) + leading proton KE + leading proton cos(theta_p) all channels (support of the constraint, the dependent bins removed)
+  1 92105 none 0-189,191-209,211-230,232-250,252-258,260-266,268-287,289-307,309-314,316-320,322-331,333-342,344-353,355-364,366-375,377-386,389-425,427-463,466,470,473-551,554,558,562 1 1 1 1 1
+# cos(muon, leading proton) constrained by muon energy (Emu) + muon cos(theta) + leading proton KE + leading proton cos(theta_p), all channels
+  1 92106 0-189,191-209,211-230,232-250,252-258,260-266,268-287,289-307,309-314,316-320,322-331,333-342,344-353,355-364,366-375,377-386,389-425,427-463,466,470,473-551,554,558,562 564-573,575-593,595-603 1 1 1 1 1
+# cos(muon, leading proton) constrained by muon energy (Emu) + muon cos(theta) + leading proton KE + leading proton cos(theta_p), Np
+  1 92107 0-189,191-209,211-230,232-250,252-258,260-266,268-287,289-307,309-314,316-320,322-331,333-342,344-353,355-364,366-375,377-386,389-425,427-463,466,470,473-551,554,558,562 564-573,575-593,595-603 1 1 1 1 1
+# cos(muon, leading proton) constrained by muon energy (Emu) + muon cos(theta) + leading proton KE + leading proton cos(theta_p), LFCHFC
+  1 92108 0-189,191-209,211-230,232-250,252-258,260-266,268-287,289-307,309-314,316-320,322-331,333-342,344-353,355-364,366-375,377-386,389-425,427-463,466,470,473-551,554,558,562 564-573,575-583 1 1 1 1 1
+# cos(muon, leading proton) constrained by muon energy (Emu) + muon cos(theta) + leading proton KE + leading proton cos(theta_p), LPCorHPC
+  1 92109 0-189,191-209,211-230,232-250,252-258,260-266,268-287,289-307,309-314,316-320,322-331,333-342,344-353,355-364,366-375,377-386,389-425,427-463,466,470,473-551,554,558,562 584-593,595-603 1 1 1 1 1
+# muon energy (Emu) LPC constrained by LFC
+  1 92110 0-33,48-80,95-108,123-155 34-47,81-94,109-122,156-169 1 1 1 1 1
+# muon cos(theta) LPC constrained by LFC
+  1 92111 170-209,252-266,309-320,344-364 211-250,268-307,322-342,366-386 1 1 1 1 1
+# leading proton KE HPC constrained by HFC
+  1 92112 388-406,426-444,464,468 407-425,445-463,466,470 1 1 1 1 1
+# leading proton cos(theta_p) LPCorHPC constrained by LFCHFC
+  1 92113 472-511,552,556,560 512-551,554,558,562 1 1 1 1 1
+# cos(muon, leading proton) LPCorHPC constrained by LFCHFC
+  1 92114 564-583,604,608,612 584-603,606,610,614 1 1 1 1 1
+# muon energy (Emu) 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 92115 0-94 95-169 1 1 1 1 1
+# muon energy (Emu) Trk0p constrained by Np + PorLNp
+  1 92116 0-94 95-122 1 1 1 1 1
+# muon energy (Emu) G0p constrained by Np + PorLNp
+  1 92117 0-94 123-169 1 1 1 1 1
+# muon cos(theta) 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 92118 170-209,211-250,252-266,268-307 309-320,322-342,344-364,366-386 1 1 1 1 1
+# muon cos(theta) Trk0p constrained by Np + PorLNp
+  1 92119 170-209,211-250,252-266,268-307 309-320,322-342 1 1 1 1 1
+# muon cos(theta) G0p constrained by Np + PorLNp
+  1 92120 170-209,211-250,252-266,268-307 344-364,366-386 1 1 1 1 1
+# leading proton KE 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 92121 388-463 464,466,468,470 1 1 1 1 1
+# leading proton KE Trk0p constrained by Np + PorLNp
+  1 92122 388-463 464,466 1 1 1 1 1
+# leading proton KE G0p constrained by Np + PorLNp
+  1 92123 388-463 468,470 1 1 1 1 1
+# leading proton cos(theta_p) 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 92124 472-552,554 556,558,560,562 1 1 1 1 1
+# leading proton cos(theta_p) Trk0p constrained by Np + PorLNp
+  1 92125 472-552,554 556,558 1 1 1 1 1
+# leading proton cos(theta_p) G0p constrained by Np + PorLNp
+  1 92126 472-552,554 560,562 1 1 1 1 1
+# cos(muon, leading proton) 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 92127 564-604,606 608,610,612,614 1 1 1 1 1
+# cos(muon, leading proton) Trk0p constrained by Np + PorLNp
+  1 92128 564-604,606 608,610 1 1 1 1 1
+# cos(muon, leading proton) G0p constrained by Np + PorLNp
+  1 92129 564-604,606 612,614 1 1 1 1 1
+#
+# flux (1-13), reinteraction (14-16) and GENIE XS (17) files
+XsFlux 1-17
+#
+# covariance G + P + M (TLee::extra_cov, part of the flux / XS systematics; Cov on file matrix replace_index label)
+Cov  1  cov_18_pke.root   frac_cov_xf_mat_18  0  Proton_KE_uncor
+Cov  1  cov_19_pke.root   frac_cov_xf_mat_19  0  Proton_KE_cor
+Cov  1  cov_18_muon.root  frac_cov_xf_mat_18  0  Muon_cos_Emu_uncor
+Cov  1  cov_19_muon.root  frac_cov_xf_mat_19  0  Muon_cos_Emu_cor
+Cov  1  cov_20.root       frac_cov_xf_mat_20  0  GiBUU_unisim
+End

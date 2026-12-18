@@ -1,0 +1,20 @@
+# opendata Ksum_1d, unfold (make_fakedata_configs.py)
+#
+# channels_observation flag_lookelsewhere
+  8 0
+#
+# run index support target xsflux det add mcstat mcstatcor  (data: flux / XS, detector and dirt systematics)
+# summed proton KE all channels (loads the response-only covariances for file_collapsed_covariance_matrix.root)
+  1 95800 none 0-148,150,152,154 1 1 1 1 1
+#
+# flux (1-13), reinteraction (14-16) and GENIE XS (17) files
+XsFlux 1-17
+#
+# covariance G + P + M (TLee::extra_cov, part of the flux / XS systematics; Cov on file matrix replace_index label)
+Cov  1  cov_xs.root          frac_cov_xf_mat_17  17  XS
+Cov  1  cov_rw_pke.root      frac_cov_xf_mat_18  0   Proton_KE_uncor
+Cov  1  cov_rw_cor_pke.root  frac_cov_xf_mat_19  0   Proton_KE_cor
+Cov  1  cov_rw_muon.root     frac_cov_xf_mat_18  0   Muon_cos_Emu_uncor
+Cov  1  cov_rw_cor_muon.root frac_cov_xf_mat_19  0   Muon_cos_Emu_cor
+Cov  1  cov_xs_20.root       frac_cov_xf_mat_20  0   GiBUU_unisim
+End

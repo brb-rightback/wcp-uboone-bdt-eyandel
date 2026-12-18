@@ -1,0 +1,12 @@
+# opendata, blockwise unfolding of the two double-differential muon measurements (cos(theta) x Emu, pL x pT) (make_fakedata_configs.py; run_blockwise.py --base opendata2 --blockwise opendata/blockwise_muon2d)
+# the sample unfolded (plot legend); its generator predictions in the plots (the fake-data truth configurations)
+sample data Open data
+# meas <measurement configuration>: the blocks, in this order
+meas opendata/costhetamu_Emu_2d/unfold
+meas opendata/plmu_ptmu_2d/unfold
+prediction GiBUU fakedata:gibuu
+prediction NuWro fakedata:nuwro
+prediction NEUT fakedata:neut
+# unfold <name> <C_type> <norm> <Wiener filter: 1 regularized, 0 not>
+unfold reg 2 0.5 1
+unfold noreg 2 0.5 0

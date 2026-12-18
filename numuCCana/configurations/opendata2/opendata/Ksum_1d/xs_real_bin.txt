@@ -1,0 +1,15 @@
+1       27    numuCC.0p.inside                                                                            65060.2         0.022  0.011
+2       27    numuCC.Np.inside.Ksum.le.70                                                                 1626.5          0.022  0.011
+3       27    numuCC.Np.inside.Ksum.le.95.gt.70                                                           1626.5          0.022  0.011
+4       27    numuCC.Np.inside.Ksum.le.120.gt.95                                                          1626.5          0.022  0.011
+5       27    numuCC.Np.inside.Ksum.le.145.gt.120                                                         1626.5          0.022  0.011
+6       27    numuCC.Np.inside.Ksum.le.170.gt.145                                                         1626.5          0.022  0.011
+7       27    numuCC.Np.inside.Ksum.le.220.gt.170                                                         3253.01         0.022  0.011
+8       27    numuCC.Np.inside.Ksum.le.270.gt.220                                                         3253.01         0.022  0.011
+9       27    numuCC.Np.inside.Ksum.le.345.gt.270                                                         4879.51         0.022  0.011
+10      27    numuCC.Np.inside.Ksum.le.470.gt.345                                                         8132.52         0.022  0.011
+11      27    numuCC.Np.inside.Ksum.le.650.gt.470                                                         11710.8         0.022  0.011
+12      27    numuCC.Np.inside.Ksum.le.900.gt.650                                                         16265           0.022  0.011
+13      27    numuCC.Np.inside.Ksum.gt.900                                                                16265           0.022  0.011
+-1      -1    End
+#bin    #cut_file  #cut  #flux_constant  #pot_err  #target_err
