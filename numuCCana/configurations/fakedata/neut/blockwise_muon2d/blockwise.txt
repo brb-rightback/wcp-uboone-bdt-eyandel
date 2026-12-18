@@ -1,0 +1,7 @@
+# neut, blockwise unfolding of the two double-differential muon measurements (cos(theta) x Emu, pL x pT) (make_fakedata_configs.py; run_blockwise.py --base fakedata --blockwise neut/blockwise_muon2d)
+# meas <measurement configuration> truth <truth configuration>: the blocks, in this order
+meas neut/costhetamu_Emu_2d/unfold truth neut/costhetamu_Emu_2d/truth
+meas neut/plmu_ptmu_2d/unfold truth neut/plmu_ptmu_2d/truth
+# unfold <name> <C_type> <norm> <Wiener filter: 1 regularized, 0 not>
+unfold reg 2 0.5 1
+unfold noreg 2 0.5 0

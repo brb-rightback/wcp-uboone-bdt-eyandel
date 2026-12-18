@@ -1,0 +1,65 @@
+# fakedata rwderive_Eavail, val (make_fakedata_configs.py)
+#
+# channels_observation flag_lookelsewhere
+  8 0
+#
+# run index support target xsflux det add mcstat mcstatcor  (no detector / dirt systematics: fake data)
+# reco of the Eavail function derivation Np
+  1 92300 none 0-40 1 0 0 1 1
+# reco of the Eavail function derivation PorLNp
+  1 92301 none 41-68 1 0 0 1 1
+# reco of the Eavail function derivation Trk0p
+  1 92302 none 69-84 1 0 0 1 1
+# reco of the Eavail function derivation G0p
+  1 92303 none 85-111 1 0 0 1 1
+# reco of the Eavail function derivation all channels
+  1 92304 none 0-111 1 0 0 1 1
+# reco of the Eavail function derivation Np LFCHFC only
+  1 92305 none 0-13 1 0 0 1 1
+# reco of the Eavail function derivation PorLNp LFCHFC only
+  1 92306 none 41-54 1 0 0 1 1
+# reco of the Eavail function derivation Trk0p LFCHFC only
+  1 92307 none 69-77 1 0 0 1 1
+# reco of the Eavail function derivation G0p LFCHFC only
+  1 92308 none 85-98 1 0 0 1 1
+# reco of the Eavail function derivation all channels LFCHFC only
+  1 92309 none 0-13,41-54,69-77,85-98 1 0 0 1 1
+# reco of the Eavail function derivation Np LPCorHPC only
+  1 92310 none 14-40 1 0 0 1 1
+# reco of the Eavail function derivation PorLNp LPCorHPC only
+  1 92311 none 55-68 1 0 0 1 1
+# reco of the Eavail function derivation Trk0p LPCorHPC only
+  1 92312 none 78-84 1 0 0 1 1
+# reco of the Eavail function derivation G0p LPCorHPC only
+  1 92313 none 99-111 1 0 0 1 1
+# reco of the Eavail function derivation all channels LPCorHPC only
+  1 92314 none 14-40,55-68,78-84,99-111 1 0 0 1 1
+# reco of the Eavail function derivation LPCorHPC constrained by LFCHFC, all channels
+  1 92315 0-13,41-54,69-77,85-98 14-40,55-68,78-84,99-111 1 0 0 1 1
+# reco of the Eavail function derivation LPCorHPC constrained by LFCHFC, Np
+  1 92316 0-13,41-54,69-77,85-98 14-40 1 0 0 1 1
+# reco of the Eavail function derivation LPCorHPC constrained by LFCHFC, PorLNp
+  1 92317 0-13,41-54,69-77,85-98 55-68 1 0 0 1 1
+# reco of the Eavail function derivation LPCorHPC constrained by LFCHFC, Trk0p
+  1 92318 0-13,41-54,69-77,85-98 78-84 1 0 0 1 1
+# reco of the Eavail function derivation LPCorHPC constrained by LFCHFC, G0p
+  1 92319 0-13,41-54,69-77,85-98 99-111 1 0 0 1 1
+# reco of the Eavail function derivation 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 92320 0-68 69-111 1 0 0 1 1
+# reco of the Eavail function derivation Trk0p constrained by Np + PorLNp
+  1 92321 0-68 69-84 1 0 0 1 1
+# reco of the Eavail function derivation G0p constrained by Np + PorLNp
+  1 92322 0-68 85-111 1 0 0 1 1
+#
+# flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
+XsFlux 17
+#
+# covariance G + P + M (TLee::extra_cov, part of the flux / XS systematics; Cov on file matrix replace_index label)
+Cov  1  cov_18_pke.root   frac_cov_xf_mat_18  0  Proton_KE_uncor
+Cov  1  cov_19_pke.root   frac_cov_xf_mat_19  0  Proton_KE_cor
+Cov  1  cov_18_muon.root  frac_cov_xf_mat_18  0  Muon_cos_Emu_uncor
+Cov  1  cov_19_muon.root  frac_cov_xf_mat_19  0  Muon_cos_Emu_cor
+Cov  1  cov_20.root       frac_cov_xf_mat_20  0  GiBUU_unisim
+Cov  1  cov_18_eavail.root  frac_cov_xf_mat_18  0  Eavail_uncor
+Cov  1  cov_19_eavail.root  frac_cov_xf_mat_19  0  Eavail_cor
+End

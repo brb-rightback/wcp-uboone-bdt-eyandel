@@ -1,0 +1,9 @@
+# nuwro, blockwise unfolding of the four single-differential proton measurements (leading KE, summed KE, cos(theta_p), cos(muon, proton)) (make_fakedata_configs.py; run_blockwise.py --base fakedata --blockwise nuwro/blockwise_proton)
+# meas <measurement configuration> truth <truth configuration>: the blocks, in this order
+meas nuwro/Kp_1d/unfold truth nuwro/Kp_1d/truth
+meas nuwro/Ksum_1d/unfold truth nuwro/Ksum_1d/truth
+meas nuwro/costhetap_1d/unfold truth nuwro/costhetap_1d/truth
+meas nuwro/costhetamup_1d/unfold truth nuwro/costhetamup_1d/truth
+# unfold <name> <C_type> <norm> <Wiener filter: 1 regularized, 0 not>
+unfold reg 2 0.5 1
+unfold noreg 2 0.5 0

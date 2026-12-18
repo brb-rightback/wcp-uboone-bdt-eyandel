@@ -106,6 +106,8 @@ namespace LEEana{
     int part_wc_bin;
     bool part_4ch_bins_set = false; // cached get_particle_0pNp_4ch_bins result for this event
     std::pair<int,int> part_4ch_bins;
+    bool part_wc_KE_set = false;    // cached leading primary WireCell proton range KE (WC0p / WCTrk0p / WCG0p 4-channel names)
+    double part_wc_KE;
   };
   void fill_cut_event_info(CutEventInfo& info, bool flag_data, EvalInfo& eval, PFevalInfo& pfeval, TaggerInfo& tagger, KineInfo& kine, SpaceInfo& space, PandoraInfo& pandora, LanternInfo& lantern);
   bool get_cut_pass(TString ch_name, TString add_cut, bool flag_data, CutEventInfo& info, EvalInfo& eval, PFevalInfo& pfeval, TaggerInfo& tagger, KineInfo& kine, SpaceInfo& space, PandoraInfo& pandora, LanternInfo& lantern);
@@ -2353,22 +2355,28 @@ double LEEana::get_kine_var(KineInfo& kine, EvalInfo& eval, PFevalInfo& pfeval, 
       // muon_costheta_fwd_<nb>_<hi>: reco muon cos(theta) in non-uniform bins, bin index + 0.5 (cov_input.txt: <N> bins from 0 to
       // <N>): the uniform bins of a channel (nb from -1 to hi) plus the edges 0.8, 0.9, 0.95 and 1, so the forward truth bins
       // (0.8-0.9, 0.9-0.95, > 0.95) are resolved in every channel (as ff_unfold_emu.py --fwd split); cos(theta) = 1 in the last
-      // bin, no muon (-2) in the underflow
-      int nb = 0;
-      double hi = 0;
-      if (sscanf(var_name.Data(), "muon_costheta_fwd_%d_%lf", &nb, &hi) != 2 || nb <= 0 || hi <= -1){
-	std::cout << "get_kine_var: cannot read the binning of " << var_name << std::endl;
-	return -1;
+      // bin, no muon (-1) in the underflow. The edges of each variable name are made once and kept (this runs for every event).
+      static std::map<TString, std::vector<double> > fwd_edges_of_name;
+      auto found = fwd_edges_of_name.find(var_name);
+      if (found == fwd_edges_of_name.end()){
+	int nb = 0;
+	double hi = 0;
+	if (sscanf(var_name.Data(), "muon_costheta_fwd_%d_%lf", &nb, &hi) != 2 || nb <= 0 || hi <= -1){
+	  std::cout << "get_kine_var: cannot read the binning of " << var_name << std::endl;
+	  return -1;
+	}
+	std::vector<double> edges;
+	for (int k=0; k<=nb; k++) edges.push_back(-1 + k*(hi+1)/nb);
+	double extra[4] = {0.8, 0.9, 0.95, 1.0};
+	for (int k=0; k<4; k++) edges.push_back(extra[k]);
+	std::sort(edges.begin(), edges.end());
+	std::vector<double> unique_edges;
+	for (size_t k=0; k<edges.size(); k++){
+	  if (unique_edges.empty() || edges[k] - unique_edges.back() > 1e-6) unique_edges.push_back(edges[k]);
+	}
+	found = fwd_edges_of_name.insert(std::make_pair(var_name, unique_edges)).first;
       }
-      std::vector<double> edges;
-      for (int k=0; k<=nb; k++) edges.push_back(-1 + k*(hi+1)/nb);
-      double extra[4] = {0.8, 0.9, 0.95, 1.0};
-      for (int k=0; k<4; k++) edges.push_back(extra[k]);
-      std::sort(edges.begin(), edges.end());
-      std::vector<double> uedges;
-      for (size_t k=0; k<edges.size(); k++){
-	if (uedges.empty() || edges[k] - uedges.back() > 1e-6) uedges.push_back(edges[k]);
-      }
+      const std::vector<double>& uedges = found->second;
       TLorentzVector muonMomentum(pfeval.reco_muonMomentum[0], pfeval.reco_muonMomentum[1], pfeval.reco_muonMomentum[2], pfeval.reco_muonMomentum[3]);
       if (pfeval.reco_muonMomentum[3] <= 0) return -1;
       double cos_theta = TMath::Cos(muonMomentum.Theta());
@@ -2930,6 +2938,7 @@ void LEEana::fill_cut_event_info(CutEventInfo& info, bool flag_data, EvalInfo& e
   info.part_bin_set = false;
   info.part_wc_bin_set = false;
   info.part_4ch_bins_set = false;
+  info.part_wc_KE_set = false;
 }
 
 bool LEEana::get_cut_pass(TString ch_name, TString add_cut, bool flag_data, EvalInfo& eval, PFevalInfo& pfeval, TaggerInfo& tagger, KineInfo& kine, SpaceInfo& space, PandoraInfo& pandora, LanternInfo& lantern){
@@ -3019,7 +3028,10 @@ bool LEEana::get_cut_pass(TString ch_name, TString add_cut, bool flag_data, CutE
   // 4-channel categories (get_particle_0pNp_4ch_bins, no spacepoint BDTs): numuCC_part_bdt_4ch_<cat>[_<type>] (PorLNp from
   // Pandora, LArPID or Lantern) and numuCC_part_bdt_4chnoP_<cat>[_<type>] (PorLNp from LArPID or Lantern), with
   // <cat> = Np, PorLNp, Trk0p, G0p or 0p (Trk0p + G0p) and <type> = sig, bck, ext, dirt or none (as the channels below),
-  // then the containment suffix and copy index above, e.g. numuCC_part_bdt_4chnoP_PorLNp_sig_LFCHFC
+  // then the containment suffix and copy index above, e.g. numuCC_part_bdt_4chnoP_PorLNp_sig_LFCHFC.
+  // WireCell-only 0p categories (no PorL channel, the taggers ignored; with Np above they give the 2- and 3-channel
+  // selections of the selection studies): <cat> = WC0p (everything but Np), WCTrk0p (not Np, leading WireCell proton
+  // KE >= 1 MeV), WCG0p (leading WireCell proton KE < 1 MeV); the PorL set of the name does not matter for them
   if(ch_name_string.find("numuCC_part_bdt_4ch") == 0){
     std::string rest = ch_name_string.substr(std::string("numuCC_part_bdt_4ch").size());
     int flag_noP = 0;
@@ -3030,7 +3042,8 @@ bool LEEana::get_cut_pass(TString ch_name, TString add_cut, bool flag_data, CutE
       cat = rest.substr(1, posType == std::string::npos ? std::string::npos : posType-1);
       if(posType != std::string::npos) type = rest.substr(posType+1);
     }
-    int want = (cat == "Np") ? 3 : (cat == "PorLNp") ? 2 : (cat == "Trk0p") ? 1 : (cat == "G0p") ? 0 : (cat == "0p") ? -2 : -1;
+    int want = (cat == "Np") ? 3 : (cat == "PorLNp") ? 2 : (cat == "Trk0p") ? 1 : (cat == "G0p") ? 0 : (cat == "0p") ? -2
+             : (cat == "WC0p") ? -3 : (cat == "WCTrk0p") ? -4 : (cat == "WCG0p") ? -5 : -1;
     if(want == -1 || !(type == "" || type == "sig" || type == "bck" || type == "ext" || type == "dirt")){
       std::cout << "get_cut_pass: unknown 4-channel name " << ch_name << std::endl;
       return false;
@@ -3050,6 +3063,15 @@ bool LEEana::get_cut_pass(TString ch_name, TString add_cut, bool flag_data, CutE
       info.part_4ch_bins_set = true;
     }
     int bin = flag_noP ? info.part_4ch_bins.second : info.part_4ch_bins.first;
+    if(want <= -3){                                  // WireCell-only 0p categories: Np (bin 3) is the same in both PorL sets
+      if(bin == 3) return false;
+      if(want == -3) return true;
+      if(!info.part_wc_KE_set){
+        info.part_wc_KE = std::get<0>(get_range_proton_KE(pfeval, space, true)).at(0);
+        info.part_wc_KE_set = true;
+      }
+      return (want == -4) ? (info.part_wc_KE >= 1) : (info.part_wc_KE < 1);
+    }
     return (want == -2) ? (bin < 2) : (bin == want);
   }
 

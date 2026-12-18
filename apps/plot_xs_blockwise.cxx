@@ -10,7 +10,9 @@
 //
 // input list (lines starting with # are comments):
 //   results <results file>             the output of print_xs_blockwise (unf, cov_<component>, cor_tot, smear, model, hunf_<k>)
-//   fakedata <label>                   the sample unfolded, for the legend (e.g. NuWro); without it: "Data"
+//   fakedata <label> | data <label>    the sample unfolded, for the legend: fake data of a generator (e.g. fakedata NuWro;
+//                                      its own prediction is marked as the fake-data truth) or data (e.g. data Open data);
+//                                      without it: data, "Data"
 //   title <text>                       a line of text on every plot (e.g. the regularization)
 //   meas <k> <name>                    the name of measurement k (from 1), for the file names (e.g. KEmuon_1d)
 //   pred <label> <k> <merge_xs.root>   the true cross section of a sample for measurement k (vec_signal of its merge_xs.root),
@@ -28,6 +30,7 @@
 #include <algorithm>
 
 #include "WCPLEEANA/cmd_options.h"
+#include "WCPLEEANA/blockwise_tools.h"
 
 #include "TROOT.h"
 #include "TMath.h"
@@ -51,129 +54,12 @@
 
 using namespace std;
 
-// chi2 = d^T V^-1 d of the bins idx (pseudo-inverse: singular values below 1e-12 of the largest dropped), as print_xs_blockwise
-double chi2(const TVectorD& d, const TMatrixD& V, const std::vector<int>& idx){
-  int n = idx.size();
-  if (n == 0) return 0;
-  TMatrixD Vs(n, n);
-  TVectorD ds(n);
-  for (int i=0;i!=n;i++){
-    ds(i) = d(idx.at(i));
-    for (int j=0;j!=n;j++) Vs(i,j) = V(idx.at(i), idx.at(j));
-  }
-  TDecompSVD svd(Vs);
-  TMatrixD U = svd.GetU();
-  TMatrixD Vv = svd.GetV();
-  TVectorD sig = svd.GetSig();
-  double smax = sig.GetNrows() ? sig(0) : 0;
-  double val = 0;
-  for (int k=0;k!=sig.GetNrows();k++){
-    if (sig(k) <= 1e-12*smax) continue;
-    double a = 0, b = 0;
-    for (int i=0;i!=n;i++){
-      a += U(i,k) * ds(i);
-      b += Vv(i,k) * ds(i);
-    }
-    val += a*b/sig(k);
-  }
-  return val;
-}
-
-// the group of a bin name: the token after "numuCC." (0p, Np, ...), else "all"
-TString bin_group(TString name){
-  if (!name.BeginsWith("numuCC.")) return "all";
-  TString rest = name(7, name.Length());
-  Ssiz_t pos = rest.Index(".");
-  return pos == kNPOS ? rest : TString(rest(0, pos));
-}
-
-// the part of a bin name after "numuCC.<group>.inside." ("" for a bin without a variable)
-TString bin_rest(TString name){
-  Ssiz_t pos = name.Index(".inside");
-  if (pos == kNPOS) return name;
-  TString rest = name(pos + 7, name.Length());
-  if (rest.BeginsWith(".")) rest = rest(1, rest.Length());
-  return rest;
-}
-
-// the variable of a 1D bin name (e.g. Emu of Emu.le.250.gt.200), "" if none
-TString bin_var(TString name){
-  TString rest = bin_rest(name);
-  Ssiz_t pos = rest.Index(".");
-  return pos == kNPOS ? rest : TString(rest(0, pos));
-}
-
-// the variables of a bin name and the range of each: (variable, "(200, 250]" / "<=200" / ">1600"), in the order of the name, e.g.
-// two for costheta.le.0.3.gt.0.Emu.le.250 (edges may be decimal or negative: the name is split at the dots, a number is its token
-// plus the next one if that is all digits; a token that is not le / gt / a number starts the next variable); none without a variable
-std::vector<std::pair<TString, TString> > bin_dims(TString name){
-  std::vector<std::pair<TString, TString> > dims;
-  TString rest = bin_rest(name);
-  if (rest == "") return dims;
-  TObjArray *tok = rest.Tokenize(".");
-  std::vector<TString> t;
-  for (int i=0; i<tok->GetEntries(); i++) t.push_back(((TObjString*)tok->At(i))->GetString());
-  delete tok;
-  size_t i = 0;
-  while (i < t.size()){
-    TString var = t[i++];
-    double le = 0, gt = 0;
-    bool has_le = false, has_gt = false;
-    while (i+1 < t.size() && (t[i] == "le" || t[i] == "gt")){
-      bool is_le = (t[i] == "le");
-      TString num = t[i+1];
-      i += 2;
-      if (i < t.size() && t[i].IsDigit()){ num += "." + t[i]; i++; }      // decimal edge, e.g. le.0.95
-      if (is_le){ has_le = true; le = num.Atof(); }
-      else { has_gt = true; gt = num.Atof(); }
-    }
-    TString lab = (has_le && has_gt) ? Form("(%g, %g]", gt, le) : has_le ? Form("#leq%g", le) : has_gt ? Form(">%g", gt) : "";
-    dims.push_back(std::make_pair(var, lab));
-  }
-  return dims;
-}
-
-// a short axis label of a bin: the range of a 1D bin, the group for a bin without a variable, the ranges of a bin of several
-// variables separated by "|"
-TString bin_label(TString name){
-  std::vector<std::pair<TString, TString> > dims = bin_dims(name);
-  if (dims.size() == 0) return bin_group(name);
-  TString lab = dims.at(0).second;
-  for (size_t d=1; d<dims.size(); d++) lab += " | " + dims.at(d).second;
-  return lab;
-}
+using namespace blockwise;   // chi2, read_input_list, bin_group, bin_dims, bin_var, bin_label, var_short, var_title
 
 // the x axis label of bin i (from 0) of a measurement: its range for 1D bins, the bin number for multi-dimensional measurements
 // (the slice plots show the ranges)
 TString axis_label(TString name, int i, bool multi){
   return multi ? TString(Form("%d", i+1)) : bin_label(name);
-}
-
-// short symbol of a variable (slice titles, multi-dimensional axis titles)
-TString var_short(TString var){
-  if (var == "Emu") return "E_{#mu}";
-  if (var == "costheta") return "cos#theta_{#mu}";
-  if (var == "pl") return "p_{L}^{#mu}";
-  if (var == "pt") return "p_{T}^{#mu}";
-  if (var == "Kp") return "K_{p}";
-  if (var == "Ksum") return "#SigmaK_{p}";
-  if (var == "costhetap") return "cos#theta_{p}";
-  if (var == "costhetamup") return "cos#theta_{#mu p}";
-  return var;
-}
-
-// x axis title of a variable
-TString var_title(TString var){
-  if (var == "Emu") return "true E_{#mu} [MeV]";
-  if (var == "costheta") return "true cos#theta_{#mu}";
-  if (var == "pl") return "true p_{L}^{#mu} [MeV/c]";
-  if (var == "pt") return "true p_{T}^{#mu} [MeV/c]";
-  if (var == "Kp") return "true leading proton KE [MeV]";
-  if (var == "Ksum") return "true summed proton KE [MeV]";
-  if (var == "costhetap") return "true cos#theta_{p}";
-  if (var == "costhetamup") return "true cos#theta_{#mu p}";
-  if (var == "") return "true 0p / Np";
-  return "true " + var;
 }
 
 // the category of a covariance component (the uncertainty breakdown)
@@ -236,37 +122,37 @@ int main( int argc, char** argv )
   }
 
   // the input list
-  TString results_filename = "", fake_label = "Data", title = "", out_dir = "./plots";
+  TString results_filename = "", title = "", out_dir = "./plots";
+  bool is_fakedata = false;                                          // fake data (a generator) or data
+  TString sample_label = "Data";
   std::map<int, TString> meas_names;
   std::vector<TString> pred_labels;                                  // in the order of the list
   std::map<TString, std::map<int, TString> > pred_files;             // label -> k -> merge_xs.root
-  std::ifstream infile(input_filename);
-  if (!infile.good()){
-    std::cout << "ERROR: cannot read " << input_filename << std::endl;
-    return 1;
-  }
-  std::string line;
-  while(std::getline(infile, line)){
-    std::istringstream ss(line);
-    std::string key;
-    if (!(ss >> key) || key[0] == '#') continue;
-    if (key == "results") ss >> line, results_filename = line;
-    else if (key == "fakedata") ss >> line, fake_label = line;
-    else if (key == "title"){ std::getline(ss, line); title = TString(line).Strip(TString::kBoth); }
-    else if (key == "meas"){ int k; std::string nm; ss >> k >> nm; meas_names[k] = nm; }
-    else if (key == "pred"){
-      std::string lab, f;
-      int k;
-      ss >> lab >> k >> f;
-      if (std::find(pred_labels.begin(), pred_labels.end(), TString(lab)) == pred_labels.end()) pred_labels.push_back(lab);
-      pred_files[lab][k] = f;
+  std::vector<std::vector<std::string> > input_lines;
+  if (!read_input_list(input_filename, input_lines)) return 1;
+  for (size_t l=0; l!=input_lines.size(); l++){
+    const std::vector<std::string>& t = input_lines.at(l);
+    std::vector<std::string> rest(t.begin() + 1, t.end());           // everything after the key
+    if (t[0] == "results" && t.size() == 2) results_filename = t[1];
+    else if ((t[0] == "fakedata" || t[0] == "data") && t.size() >= 2){
+      is_fakedata = (t[0] == "fakedata");
+      sample_label = join_tokens(rest);
     }
-    else if (key == "out") ss >> line, out_dir = line;
+    else if (t[0] == "title") title = join_tokens(rest);
+    else if (t[0] == "meas" && t.size() == 3) meas_names[atoi(t[1].c_str())] = t[2];
+    else if (t[0] == "pred" && t.size() == 4){
+      TString lab = t[1];
+      if (std::find(pred_labels.begin(), pred_labels.end(), lab) == pred_labels.end()) pred_labels.push_back(lab);
+      pred_files[lab][atoi(t[2].c_str())] = t[3];
+    }
+    else if (t[0] == "out" && t.size() == 2) out_dir = t[1];
     else{
-      std::cout << "ERROR: cannot read the line \"" << line << "\" of " << input_filename << std::endl;
+      std::cout << "ERROR: cannot read the line \"" << join_tokens(t) << "\" of " << input_filename << std::endl;
       return 1;
     }
   }
+  // the legend entry of the unfolded result
+  TString result_label = is_fakedata ? "Fake data: " + sample_label : sample_label;
 
   // the result
   TFile *file = new TFile(results_filename);
@@ -340,7 +226,7 @@ int main( int argc, char** argv )
       for (int i=0; i<block_size.at(xs); i++) truth(block_start.at(xs)+i) = (*vec)(i);
     }
     if (!complete) continue;
-    TString l = (lab == fake_label) ? lab + " (fake-data truth)" : lab;
+    TString l = (is_fakedata && lab == sample_label) ? lab + " (fake-data truth)" : lab;
     labels.push_back(l);
     map_pred[l].ResizeTo(m);
     map_pred[l] = (*smear) * truth;
@@ -354,7 +240,7 @@ int main( int argc, char** argv )
   TString pdf = out_dir + "/plots.pdf";
   c->Print(pdf + "[");
   std::ofstream summary(out_dir + "/chi2_summary.txt");
-  summary << "chi2 / ndf of each prediction (smeared with Ac) against the unfolded " << fake_label << " (total rotated covariance)";
+  summary << "chi2 / ndf of each prediction (smeared with Ac) against the unfolded " << result_label << " (total rotated covariance)";
   if (title != "") summary << ", " << title;
   summary << std::endl;
 
@@ -459,7 +345,7 @@ int main( int argc, char** argv )
       gr_stat->SetLineWidth(2); gr_stat->SetFillStyle(0); gr_stat->SetLineColor(kBlack);
       gr->Draw("P same");
       gr_stat->Draw("[] same");
-      lg->AddEntry(gr, "Fake data: " + fake_label + ", unfolded (stat. #oplus syst.; [ ] stat.)", "pe");
+      lg->AddEntry(gr, result_label + ", unfolded (stat. #oplus syst.; [ ] stat.)", "pe");
       lg->Draw();
       draw_text(meas_names[xs+1] + (scope == "all" ? "" : ", " + scope), title);
       TString f = out_dir + Form("/xs_%d_", xs+1) + meas_names[xs+1] + (scope == "all" ? "" : "_" + scope);
@@ -562,7 +448,7 @@ int main( int argc, char** argv )
           lg->AddEntry(hleg.at(p), Form("%s (Ac), %s #chi^{2}/ndf = %.1f/%d", labels.at(p).Data(), group_order.at(g).Data(),
                                         chi2(d, cov_tot, gidx), (int)gidx.size()), "l");
         }
-        lg->AddEntry(gleg, "Fake data: " + fake_label + " (stat. #oplus syst.; [ ] stat.)", "pe");
+        lg->AddEntry(gleg, result_label + " (stat. #oplus syst.; [ ] stat.)", "pe");
         lg->Draw();
         TLatex lt;
         lt.SetNDC();
@@ -676,7 +562,7 @@ int main( int argc, char** argv )
       lg->AddEntry(h, cats.at(k), "l");
     }
     lg->Draw();
-    draw_text("Fractional uncertainty, " + meas_names[xs+1] + " (" + fake_label + ")", title);
+    draw_text("Fractional uncertainty, " + meas_names[xs+1] + " (" + result_label + ")", title);
     c->SaveAs(out_dir + Form("/unc_%d_", xs+1) + meas_names[xs+1] + ".png");
     c->Print(pdf);
   }

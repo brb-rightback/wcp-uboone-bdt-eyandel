@@ -1,0 +1,65 @@
+# fakedata Kp_1d, val (make_fakedata_configs.py)
+#
+# channels_observation flag_lookelsewhere
+  8 0
+#
+# run index support target xsflux det add mcstat mcstatcor  (no detector / dirt systematics: fake data)
+# leading proton KE Np
+  1 90700 none 0-37 1 0 0 1 1
+# leading proton KE PorLNp
+  1 90701 none 38-75 1 0 0 1 1
+# leading proton KE Trk0p
+  1 90702 none 76,78 1 0 0 1 1
+# leading proton KE G0p
+  1 90703 none 80,82 1 0 0 1 1
+# leading proton KE all channels
+  1 90704 none 0-76,78,80,82 1 0 0 1 1
+# leading proton KE Np HFC only
+  1 90705 none 0-18 1 0 0 1 1
+# leading proton KE PorLNp HFC only
+  1 90706 none 38-56 1 0 0 1 1
+# leading proton KE Trk0p HFC only
+  1 90707 none 76 1 0 0 1 1
+# leading proton KE G0p HFC only
+  1 90708 none 80 1 0 0 1 1
+# leading proton KE all channels HFC only
+  1 90709 none 0-18,38-56,76,80 1 0 0 1 1
+# leading proton KE Np HPC only
+  1 90710 none 19-37 1 0 0 1 1
+# leading proton KE PorLNp HPC only
+  1 90711 none 57-75 1 0 0 1 1
+# leading proton KE Trk0p HPC only
+  1 90712 none 78 1 0 0 1 1
+# leading proton KE G0p HPC only
+  1 90713 none 82 1 0 0 1 1
+# leading proton KE all channels HPC only
+  1 90714 none 19-37,57-75,78,82 1 0 0 1 1
+# leading proton KE HPC constrained by HFC, all channels
+  1 90715 0-18,38-56,76,80 19-37,57-75,78,82 1 0 0 1 1
+# leading proton KE HPC constrained by HFC, Np
+  1 90716 0-18,38-56,76,80 19-37 1 0 0 1 1
+# leading proton KE HPC constrained by HFC, PorLNp
+  1 90717 0-18,38-56,76,80 57-75 1 0 0 1 1
+# leading proton KE HPC constrained by HFC, Trk0p
+  1 90718 0-18,38-56,76,80 78 1 0 0 1 1
+# leading proton KE HPC constrained by HFC, G0p
+  1 90719 0-18,38-56,76,80 82 1 0 0 1 1
+# leading proton KE 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 90720 0-75 76,78,80,82 1 0 0 1 1
+# leading proton KE Trk0p constrained by Np + PorLNp
+  1 90721 0-75 76,78 1 0 0 1 1
+# leading proton KE G0p constrained by Np + PorLNp
+  1 90722 0-75 80,82 1 0 0 1 1
+#
+# flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
+XsFlux 17
+#
+# covariance G + P + M (TLee::extra_cov, part of the flux / XS systematics; Cov on file matrix replace_index label)
+Cov  1  cov_18_pke.root   frac_cov_xf_mat_18  0  Proton_KE_uncor
+Cov  1  cov_19_pke.root   frac_cov_xf_mat_19  0  Proton_KE_cor
+Cov  1  cov_18_muon.root  frac_cov_xf_mat_18  0  Muon_cos_Emu_uncor
+Cov  1  cov_19_muon.root  frac_cov_xf_mat_19  0  Muon_cos_Emu_cor
+Cov  1  cov_20.root       frac_cov_xf_mat_20  0  GiBUU_unisim
+Cov  1  cov_18_eavail.root  frac_cov_xf_mat_18  0  Eavail_uncor
+Cov  1  cov_19_eavail.root  frac_cov_xf_mat_19  0  Eavail_cor
+End

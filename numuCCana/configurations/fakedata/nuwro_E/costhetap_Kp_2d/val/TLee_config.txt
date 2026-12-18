@@ -1,0 +1,65 @@
+# fakedata costhetap_Kp_2d, val (make_fakedata_configs.py)
+#
+# channels_observation flag_lookelsewhere
+  8 0
+#
+# run index support target xsflux det add mcstat mcstatcor  (no detector / dirt systematics: fake data)
+# leading proton KE x cos(theta_p) Np
+  1 91100 none 0-93,95-188 1 0 0 1 1
+# leading proton KE x cos(theta_p) PorLNp
+  1 91101 none 190-227 1 0 0 1 1
+# leading proton KE x cos(theta_p) Trk0p
+  1 91102 none 228,230 1 0 0 1 1
+# leading proton KE x cos(theta_p) G0p
+  1 91103 none 232,234 1 0 0 1 1
+# leading proton KE x cos(theta_p) all channels
+  1 91104 none 0-93,95-188,190-228,230,232,234 1 0 0 1 1
+# leading proton KE x cos(theta_p) Np LFCHFC only
+  1 91105 none 0-93 1 0 0 1 1
+# leading proton KE x cos(theta_p) PorLNp LFCHFC only
+  1 91106 none 190-208 1 0 0 1 1
+# leading proton KE x cos(theta_p) Trk0p LFCHFC only
+  1 91107 none 228 1 0 0 1 1
+# leading proton KE x cos(theta_p) G0p LFCHFC only
+  1 91108 none 232 1 0 0 1 1
+# leading proton KE x cos(theta_p) all channels LFCHFC only
+  1 91109 none 0-93,190-208,228,232 1 0 0 1 1
+# leading proton KE x cos(theta_p) Np LPCorHPC only
+  1 91110 none 95-188 1 0 0 1 1
+# leading proton KE x cos(theta_p) PorLNp LPCorHPC only
+  1 91111 none 209-227 1 0 0 1 1
+# leading proton KE x cos(theta_p) Trk0p LPCorHPC only
+  1 91112 none 230 1 0 0 1 1
+# leading proton KE x cos(theta_p) G0p LPCorHPC only
+  1 91113 none 234 1 0 0 1 1
+# leading proton KE x cos(theta_p) all channels LPCorHPC only
+  1 91114 none 95-188,209-227,230,234 1 0 0 1 1
+# leading proton KE x cos(theta_p) LPCorHPC constrained by LFCHFC, all channels
+  1 91115 0-93,190-208,228,232 95-188,209-227,230,234 1 0 0 1 1
+# leading proton KE x cos(theta_p) LPCorHPC constrained by LFCHFC, Np
+  1 91116 0-93,190-208,228,232 95-188 1 0 0 1 1
+# leading proton KE x cos(theta_p) LPCorHPC constrained by LFCHFC, PorLNp
+  1 91117 0-93,190-208,228,232 209-227 1 0 0 1 1
+# leading proton KE x cos(theta_p) LPCorHPC constrained by LFCHFC, Trk0p
+  1 91118 0-93,190-208,228,232 230 1 0 0 1 1
+# leading proton KE x cos(theta_p) LPCorHPC constrained by LFCHFC, G0p
+  1 91119 0-93,190-208,228,232 234 1 0 0 1 1
+# leading proton KE x cos(theta_p) 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 91120 0-93,95-188,190-227 228,230,232,234 1 0 0 1 1
+# leading proton KE x cos(theta_p) Trk0p constrained by Np + PorLNp
+  1 91121 0-93,95-188,190-227 228,230 1 0 0 1 1
+# leading proton KE x cos(theta_p) G0p constrained by Np + PorLNp
+  1 91122 0-93,95-188,190-227 232,234 1 0 0 1 1
+#
+# flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
+XsFlux 17
+#
+# covariance G + P + M (TLee::extra_cov, part of the flux / XS systematics; Cov on file matrix replace_index label)
+Cov  1  cov_18_pke.root   frac_cov_xf_mat_18  0  Proton_KE_uncor
+Cov  1  cov_19_pke.root   frac_cov_xf_mat_19  0  Proton_KE_cor
+Cov  1  cov_18_muon.root  frac_cov_xf_mat_18  0  Muon_cos_Emu_uncor
+Cov  1  cov_19_muon.root  frac_cov_xf_mat_19  0  Muon_cos_Emu_cor
+Cov  1  cov_20.root       frac_cov_xf_mat_20  0  GiBUU_unisim
+Cov  1  cov_18_eavail.root  frac_cov_xf_mat_18  0  Eavail_uncor
+Cov  1  cov_19_eavail.root  frac_cov_xf_mat_19  0  Eavail_cor
+End

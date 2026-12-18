@@ -2069,6 +2069,282 @@ static bool get_fakedata_plot_style(int index, TLeeGoFPlotStyle& style)
 	style.segment_divisions = 505;
 	style.segments = { {0, 0, 0, 1, "G0p HFC", "all"}, {1, 1, 0, 1, "G0p HPC", "all"} };
 	return true;
+  case 92200:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation Np";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "Np LFCHFC"}, {31, 176, 0, 145, "Np LPCorHPC"} };
+	return true;
+  case 92201:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "PorL LFCHFC"}, {31, 62, 0, 31, "PorL LPCorHPC"} };
+	return true;
+  case 92202:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation Trk0p";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "Trk0p LFCHFC"}, {31, 62, 0, 31, "Trk0p LPCorHPC"} };
+	return true;
+  case 92203:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation G0p";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "G0p LFCHFC"}, {31, 62, 0, 31, "G0p LPCorHPC"} };
+	return true;
+  case 92204:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "Np LFCHFC"}, {31, 176, 0, 145, "Np LPCorHPC"}, {176, 207, 0, 31, "PorL LFCHFC"}, {207, 238, 0, 31, "PorL LPCorHPC"}, {238, 269, 0, 31, "Trk0p LFCHFC"}, {269, 300, 0, 31, "Trk0p LPCorHPC"}, {300, 331, 0, 31, "G0p LFCHFC"}, {331, 362, 0, 31, "G0p LPCorHPC"} };
+	return true;
+  case 92205:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation Np LFCHFC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "Np LFCHFC"} };
+	return true;
+  case 92206:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation PorLNp LFCHFC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "PorL LFCHFC"} };
+	return true;
+  case 92207:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation Trk0p LFCHFC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "Trk0p LFCHFC"} };
+	return true;
+  case 92208:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation G0p LFCHFC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "G0p LFCHFC"} };
+	return true;
+  case 92209:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation all channels LFCHFC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "Np LFCHFC"}, {31, 62, 0, 31, "PorL LFCHFC"}, {62, 93, 0, 31, "Trk0p LFCHFC"}, {93, 124, 0, 31, "G0p LFCHFC"} };
+	return true;
+  case 92210:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation Np LPCorHPC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 145, 0, 145, "Np LPCorHPC"} };
+	return true;
+  case 92211:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation PorLNp LPCorHPC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "PorL LPCorHPC"} };
+	return true;
+  case 92212:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation Trk0p LPCorHPC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "Trk0p LPCorHPC"} };
+	return true;
+  case 92213:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation G0p LPCorHPC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "G0p LPCorHPC"} };
+	return true;
+  case 92214:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation all channels LPCorHPC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 145, 0, 145, "Np LPCorHPC"}, {145, 176, 0, 31, "PorL LPCorHPC"}, {176, 207, 0, 31, "Trk0p LPCorHPC"}, {207, 238, 0, 31, "G0p LPCorHPC"} };
+	return true;
+  case 92215:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation LPCorHPC constrained by LFCHFC, all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 145, 0, 145, "Np LPCorHPC"}, {145, 176, 0, 31, "PorL LPCorHPC"}, {176, 207, 0, 31, "Trk0p LPCorHPC"}, {207, 238, 0, 31, "G0p LPCorHPC"} };
+	return true;
+  case 92216:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation LPCorHPC constrained by LFCHFC, Np";
+	style.segment_divisions = 505;
+	style.segments = { {0, 145, 0, 145, "Np LPCorHPC"} };
+	return true;
+  case 92217:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation LPCorHPC constrained by LFCHFC, PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "PorL LPCorHPC"} };
+	return true;
+  case 92218:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation LPCorHPC constrained by LFCHFC, Trk0p";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "Trk0p LPCorHPC"} };
+	return true;
+  case 92219:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation LPCorHPC constrained by LFCHFC, G0p";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "G0p LPCorHPC"} };
+	return true;
+  case 92220:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "Trk0p LFCHFC"}, {31, 62, 0, 31, "Trk0p LPCorHPC"}, {62, 93, 0, 31, "G0p LFCHFC"}, {93, 124, 0, 31, "G0p LPCorHPC"} };
+	return true;
+  case 92221:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "Trk0p LFCHFC"}, {31, 62, 0, 31, "Trk0p LPCorHPC"} };
+	return true;
+  case 92222:   // fakedata rwderive_muon val
+	style.title_axis_user = "Reco cos#theta_{#mu} #times E_{#mu} bin";
+	style.description = "reco of the muon cos(theta) x Emu function derivation G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 31, 0, 31, "G0p LFCHFC"}, {31, 62, 0, 31, "G0p LPCorHPC"} };
+	return true;
+  case 92300:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation Np";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "Np LFCHFC"}, {14, 40, 0, 1300, "Np LPCorHPC"} };
+	return true;
+  case 92301:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "PorL LFCHFC"}, {14, 27, 0, 1300, "PorL LPCorHPC"} };
+	return true;
+  case 92302:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation Trk0p";
+	style.segment_divisions = 505;
+	style.segments = { {0, 8, 0, 800, "Trk0p LFCHFC"}, {9, 15, 0, 600, "Trk0p LPCorHPC"} };
+	return true;
+  case 92303:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation G0p";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "G0p LFCHFC"}, {14, 26, 0, 1200, "G0p LPCorHPC"} };
+	return true;
+  case 92304:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "Np LFCHFC"}, {14, 40, 0, 1300, "Np LPCorHPC"}, {41, 54, 0, 1300, "PorL LFCHFC"}, {55, 68, 0, 1300, "PorL LPCorHPC"}, {69, 77, 0, 800, "Trk0p LFCHFC"}, {78, 84, 0, 600, "Trk0p LPCorHPC"}, {85, 98, 0, 1300, "G0p LFCHFC"}, {99, 111, 0, 1200, "G0p LPCorHPC"} };
+	return true;
+  case 92305:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation Np LFCHFC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "Np LFCHFC"} };
+	return true;
+  case 92306:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation PorLNp LFCHFC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "PorL LFCHFC"} };
+	return true;
+  case 92307:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation Trk0p LFCHFC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 8, 0, 800, "Trk0p LFCHFC"} };
+	return true;
+  case 92308:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation G0p LFCHFC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "G0p LFCHFC"} };
+	return true;
+  case 92309:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation all channels LFCHFC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "Np LFCHFC"}, {14, 27, 0, 1300, "PorL LFCHFC"}, {28, 36, 0, 800, "Trk0p LFCHFC"}, {37, 50, 0, 1300, "G0p LFCHFC"} };
+	return true;
+  case 92310:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation Np LPCorHPC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 26, 0, 1300, "Np LPCorHPC"} };
+	return true;
+  case 92311:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation PorLNp LPCorHPC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "PorL LPCorHPC"} };
+	return true;
+  case 92312:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation Trk0p LPCorHPC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 6, 0, 600, "Trk0p LPCorHPC"} };
+	return true;
+  case 92313:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation G0p LPCorHPC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 12, 0, 1200, "G0p LPCorHPC"} };
+	return true;
+  case 92314:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation all channels LPCorHPC only";
+	style.segment_divisions = 505;
+	style.segments = { {0, 26, 0, 1300, "Np LPCorHPC"}, {27, 40, 0, 1300, "PorL LPCorHPC"}, {41, 47, 0, 600, "Trk0p LPCorHPC"}, {48, 60, 0, 1200, "G0p LPCorHPC"} };
+	return true;
+  case 92315:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation LPCorHPC constrained by LFCHFC, all channels";
+	style.segment_divisions = 505;
+	style.segments = { {0, 26, 0, 1300, "Np LPCorHPC"}, {27, 40, 0, 1300, "PorL LPCorHPC"}, {41, 47, 0, 600, "Trk0p LPCorHPC"}, {48, 60, 0, 1200, "G0p LPCorHPC"} };
+	return true;
+  case 92316:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation LPCorHPC constrained by LFCHFC, Np";
+	style.segment_divisions = 505;
+	style.segments = { {0, 26, 0, 1300, "Np LPCorHPC"} };
+	return true;
+  case 92317:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation LPCorHPC constrained by LFCHFC, PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "PorL LPCorHPC"} };
+	return true;
+  case 92318:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation LPCorHPC constrained by LFCHFC, Trk0p";
+	style.segment_divisions = 505;
+	style.segments = { {0, 6, 0, 600, "Trk0p LPCorHPC"} };
+	return true;
+  case 92319:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation LPCorHPC constrained by LFCHFC, G0p";
+	style.segment_divisions = 505;
+	style.segments = { {0, 12, 0, 1200, "G0p LPCorHPC"} };
+	return true;
+  case 92320:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation 0p channels (Trk0p + G0p) constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 8, 0, 800, "Trk0p LFCHFC"}, {9, 15, 0, 600, "Trk0p LPCorHPC"}, {16, 29, 0, 1300, "G0p LFCHFC"}, {30, 42, 0, 1200, "G0p LPCorHPC"} };
+	return true;
+  case 92321:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation Trk0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 8, 0, 800, "Trk0p LFCHFC"}, {9, 15, 0, 600, "Trk0p LPCorHPC"} };
+	return true;
+  case 92322:   // fakedata rwderive_Eavail val
+	style.title_axis_user = "Reco E_{avail} (MeV)";
+	style.description = "reco of the Eavail function derivation G0p constrained by Np + PorLNp";
+	style.segment_divisions = 505;
+	style.segments = { {0, 13, 0, 1300, "G0p LFCHFC"}, {14, 26, 0, 1200, "G0p LPCorHPC"} };
+	return true;
   case 91500:   // fakedata emu_cos_Kp val
 	style.title_axis_user = "Reco muon KE (MeV)";
 	style.description = "muon energy (Emu) all channels";

@@ -23,6 +23,7 @@
 #include <string>
 
 #include "WCPLEEANA/cmd_options.h"
+#include "WCPLEEANA/blockwise_tools.h"
 
 #include "TROOT.h"
 #include "TMath.h"
@@ -72,21 +73,13 @@ int main( int argc, char** argv )
   std::vector<TString> universe_files;
   std::vector<TString> std_files;
   std::vector<TString> std_names;
-  std::ifstream infile(input_filename);
-  if (!infile.good()){
-    std::cout << "ERROR: cannot read " << input_filename << std::endl;
-    return 1;
-  }
-  std::string line;
-  while(std::getline(infile, line)){
-    if (line.empty() || line[0] == '#') continue;
-    std::istringstream ss(line);
-    std::string f1, f2, f3;
-    ss >> f1 >> f2 >> f3;
-    if (f1.empty()) continue;
-    universe_files.push_back(f1);
-    std_files.push_back(f2);
-    std_names.push_back(f3);
+  std::vector<std::vector<std::string> > input_lines;
+  if (!blockwise::read_input_list(input_filename, input_lines)) return 1;
+  for (size_t l=0; l!=input_lines.size(); l++){
+    const std::vector<std::string>& t = input_lines.at(l);
+    universe_files.push_back(t.at(0));
+    std_files.push_back(t.size() > 1 ? t.at(1) : "");
+    std_names.push_back(t.size() > 2 ? t.at(2) : "");
   }
   int n_xs = universe_files.size();
   std::cout << "Measurements: " << n_xs << std::endl;
@@ -163,7 +156,7 @@ int main( int argc, char** argv )
   TMatrixD* cov = new TMatrixD(reco_bins,reco_bins);
   cov->Zero();
 
-  // Loop over all the knobs to get the contribution to the covarience matrix for each
+  // the contribution of every knob to the covariance matrix
   for (int k=0; k<nknobs; k++){
     int universes = knob_universes.at(k);
     // the difference vectors of every universe of this knob (rows), all the measurements one after the other (columns)
@@ -245,7 +238,7 @@ int main( int argc, char** argv )
     start += nb;
   }
 
-  // Build the fractionsl covarience matrices
+  // the fractional covariance matrices
   TMatrixD* frac_cov = frac_matrix(cov, vec_mean);
   TMatrixD* frac_cov_pot = frac_matrix(cov_pot, vec_mean);
   TMatrixD* frac_cov_target = frac_matrix(cov_target, vec_mean);

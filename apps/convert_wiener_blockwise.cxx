@@ -19,8 +19,9 @@
 //                                     output of xs_cov_matrix: no covariance between the measurements (a check of the blockwise one)
 //   add <component>                   the additional (dirt) uncertainty of every merge_xs.root (cov_mat_add), its diagonal only
 //
-// Within a measurement the data and MC statistics are diagonal (CNP data variance, MC statistics of xs_tot.log), as
-// convert_wiener_sim.C; between the measurements their bootstrapped correlations. The measured spectrum is the data minus every
+// Within a measurement the data and MC statistics are diagonal (data: CNP with TLee's low-count protection,
+// blockwise::data_stat_variance; MC statistics of xs_tot.log), as convert_wiener_sim.C; between the measurements their
+// bootstrapped correlations. The measured spectrum is the data minus every
 // covariance channel that is not a signal channel of xs_ch.txt (background, dirt, EXT). Total = statistics + every component.
 //
 // output: wiener<k>.root (hmeas, hpred, htrue_signal, hR, hcov_tot, hcov_stat, hcov_mcstat, hcov_<component>) and wiener.root
@@ -38,6 +39,7 @@
 #include <algorithm>
 
 #include "WCPLEEANA/cmd_options.h"
+#include "WCPLEEANA/blockwise_tools.h"
 
 #include "TROOT.h"
 #include "TMath.h"
@@ -200,23 +202,6 @@ bool read_measurement(Measurement& m){
   return true;
 }
 
-// a matrix as a TH2D (bins from 0.5)
-TH2D* matrix_histo(TString name, const TMatrixD& mat){
-  TH2D *h = new TH2D(name, name, mat.GetNrows(), 0.5, mat.GetNrows()+0.5, mat.GetNcols(), 0.5, mat.GetNcols()+0.5);
-  for (Int_t i=0;i!=mat.GetNrows();i++){
-    for (Int_t j=0;j!=mat.GetNcols();j++){
-      h->SetBinContent(i+1, j+1, mat(i,j));
-    }
-  }
-  return h;
-}
-
-TH1D* vector_histo(TString name, const TVectorD& vec){
-  TH1D *h = new TH1D(name, name, vec.GetNrows(), 0.5, vec.GetNrows()+0.5);
-  for (Int_t i=0;i!=vec.GetNrows();i++) h->SetBinContent(i+1, vec(i));
-  return h;
-}
-
 int main( int argc, char** argv )
 {
   TString input_filename = "./blockwise_input.txt";
@@ -245,18 +230,10 @@ int main( int argc, char** argv )
   std::map<TString, std::vector<std::pair<TString, TString> > > map_comp_frac; // component -> fractional matrices (blockwise)
   std::map<TString, std::vector<std::tuple<int, TString, TString> > > map_comp_block; // component -> (k, file, matrix)
   std::set<TString> add_comps;
-  std::ifstream infile(input_filename);
-  if (!infile.good()){
-    std::cout << "ERROR: cannot read " << input_filename << std::endl;
-    return 1;
-  }
-  std::string line;
-  while(std::getline(infile, line)){
-    std::istringstream ss(line);
-    std::vector<std::string> t;
-    std::string tok;
-    while(ss >> tok) t.push_back(tok);
-    if (t.empty() || t[0][0] == '#') continue;
+  std::vector<std::vector<std::string> > input_lines;
+  if (!blockwise::read_input_list(input_filename, input_lines)) return 1;
+  for (size_t l=0; l!=input_lines.size(); l++){
+    const std::vector<std::string>& t = input_lines.at(l);
     TString comp = t.size() > 1 ? t[1].c_str() : "";
     if (t[0] == "meas" && t.size() == 2){
       Measurement m;
@@ -276,7 +253,7 @@ int main( int argc, char** argv )
     }else if (t[0] == "add" && t.size() == 2){
       add_comps.insert(comp);
     }else{
-      std::cout << "ERROR: cannot read the line \"" << line << "\" of " << input_filename << std::endl;
+      std::cout << "ERROR: cannot read the line \"" << blockwise::join_tokens(t) << "\" of " << input_filename << std::endl;
       return 1;
     }
     if (std::find(comp_names.begin(), comp_names.end(), comp) == comp_names.end()) comp_names.push_back(comp);
@@ -326,13 +303,8 @@ int main( int argc, char** argv )
       int ii = meas_index.at(xs)+i;
       vec_meas(ii) = m.vec_data(i) - m.vec_bkg(i);
       vec_pred(ii) = m.vec_pred(i);
-      // CNP data statistics with the prediction (convert_wiener_sim.C)
-      double meas_val = m.vec_data(i), pred_val = m.vec_pred(i), content = 0;
-      if (pred_val != 0){
-        if (meas_val == 0) content = pred_val/2.;
-        else content = 3./(1./meas_val+2./pred_val);
-      }
-      cov_stat(ii, ii) = content;
+      // data statistics: CNP with the prediction (convert_wiener_sim.C) and TLee's low-count protection
+      cov_stat(ii, ii) = blockwise::data_stat_variance(m.vec_pred(i), m.vec_data(i));
       cov_mcstat(ii, ii) = m.vec_mcstat(i);
     }
     for (int j=0;j!=m.nbin_true;j++) vec_true(true_index.at(xs)+j) = (*m.vec_signal)(j);
@@ -467,19 +439,19 @@ int main( int argc, char** argv )
     int nm = meas.at(xs).nbin_meas, nt = meas.at(xs).nbin_true, im = meas_index.at(xs), it = true_index.at(xs);
     TString ifilename = output_dir + Form("/wiener%d.root", xs+1);
     TFile *ifile = new TFile(ifilename, "RECREATE");
-    vector_histo("hmeas", vec_meas.GetSub(im, im+nm-1))->SetDirectory(ifile);
-    vector_histo("hpred", vec_pred.GetSub(im, im+nm-1))->SetDirectory(ifile);
-    vector_histo("htrue_signal", vec_true.GetSub(it, it+nt-1))->SetDirectory(ifile);
+    blockwise::vector_to_histo("hmeas", vec_meas.GetSub(im, im+nm-1))->SetDirectory(ifile);
+    blockwise::vector_to_histo("hpred", vec_pred.GetSub(im, im+nm-1))->SetDirectory(ifile);
+    blockwise::vector_to_histo("htrue_signal", vec_true.GetSub(it, it+nt-1))->SetDirectory(ifile);
     TH2D *ihR = new TH2D("hR", "hR", nm, 0.5, nm+0.5, nt, 0.5, nt+0.5);
     for (int i=0;i!=nm;i++){
       for (int j=0;j!=nt;j++) ihR->SetBinContent(i+1, j+1, mat_R_collapse(im+i, it+j));
     }
     ihR->SetDirectory(ifile);
-    matrix_histo("hcov_tot", cov_tot.GetSub(im, im+nm-1, im, im+nm-1))->SetDirectory(ifile);
-    matrix_histo("hcov_stat", cov_stat.GetSub(im, im+nm-1, im, im+nm-1))->SetDirectory(ifile);
-    matrix_histo("hcov_mcstat", cov_mcstat.GetSub(im, im+nm-1, im, im+nm-1))->SetDirectory(ifile);
+    blockwise::matrix_to_histo("hcov_tot", cov_tot.GetSub(im, im+nm-1, im, im+nm-1))->SetDirectory(ifile);
+    blockwise::matrix_to_histo("hcov_stat", cov_stat.GetSub(im, im+nm-1, im, im+nm-1))->SetDirectory(ifile);
+    blockwise::matrix_to_histo("hcov_mcstat", cov_mcstat.GetSub(im, im+nm-1, im, im+nm-1))->SetDirectory(ifile);
     for (size_t c=0; c!=comp_names.size(); c++){
-      matrix_histo("hcov_" + comp_names.at(c), map_comp_cov[comp_names.at(c)].GetSub(im, im+nm-1, im, im+nm-1))->SetDirectory(ifile);
+      blockwise::matrix_to_histo("hcov_" + comp_names.at(c), map_comp_cov[comp_names.at(c)].GetSub(im, im+nm-1, im, im+nm-1))->SetDirectory(ifile);
     }
     ifile->Write();
     ifile->Close();
@@ -489,15 +461,15 @@ int main( int argc, char** argv )
   // every measurement together, with the covariance between them
   TString filename = output_dir + "/wiener.root";
   TFile *file = new TFile(filename, "RECREATE");
-  vector_histo("full_hmeas", vec_meas)->SetDirectory(file);
-  vector_histo("full_hpred", vec_pred)->SetDirectory(file);
-  vector_histo("htrue_full_signal", vec_true)->SetDirectory(file);
-  matrix_histo("hR_full", mat_R_collapse)->SetDirectory(file);
-  matrix_histo("hcov_full_tot", cov_tot)->SetDirectory(file);
-  matrix_histo("hcov_full_stat", cov_stat)->SetDirectory(file);
-  matrix_histo("hcov_full_mcstat", cov_mcstat)->SetDirectory(file);
+  blockwise::vector_to_histo("full_hmeas", vec_meas)->SetDirectory(file);
+  blockwise::vector_to_histo("full_hpred", vec_pred)->SetDirectory(file);
+  blockwise::vector_to_histo("htrue_full_signal", vec_true)->SetDirectory(file);
+  blockwise::matrix_to_histo("hR_full", mat_R_collapse)->SetDirectory(file);
+  blockwise::matrix_to_histo("hcov_full_tot", cov_tot)->SetDirectory(file);
+  blockwise::matrix_to_histo("hcov_full_stat", cov_stat)->SetDirectory(file);
+  blockwise::matrix_to_histo("hcov_full_mcstat", cov_mcstat)->SetDirectory(file);
   for (size_t c=0; c!=comp_names.size(); c++){
-    matrix_histo("hcov_full_" + comp_names.at(c), map_comp_cov[comp_names.at(c)])->SetDirectory(file);
+    blockwise::matrix_to_histo("hcov_full_" + comp_names.at(c), map_comp_cov[comp_names.at(c)])->SetDirectory(file);
   }
   TVectorD vec_block_meas(n_xs), vec_block_true(n_xs);
   for (int xs=0; xs<n_xs; xs++){

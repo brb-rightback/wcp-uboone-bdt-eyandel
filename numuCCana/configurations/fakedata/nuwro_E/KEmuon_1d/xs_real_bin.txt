@@ -1,0 +1,24 @@
+1       2     numuCC.0p.inside.Emu.le.200                                                                 15213.6         0.022  0.011
+2       2     numuCC.0p.inside.Emu.le.250.gt.200                                                          8063.19         0.022  0.011
+3       2     numuCC.0p.inside.Emu.le.300.gt.250                                                          8063.19         0.022  0.011
+4       2     numuCC.0p.inside.Emu.le.350.gt.300                                                          8063.19         0.022  0.011
+5       2     numuCC.0p.inside.Emu.le.450.gt.350                                                          16126.4         0.022  0.011
+6       2     numuCC.0p.inside.Emu.le.550.gt.450                                                          16126.4         0.022  0.011
+7       2     numuCC.0p.inside.Emu.le.700.gt.550                                                          24189.6         0.022  0.011
+8       2     numuCC.0p.inside.Emu.le.900.gt.700                                                          32252.8         0.022  0.011
+9       2     numuCC.0p.inside.Emu.le.1150.gt.900                                                         40316           0.022  0.011
+10      2     numuCC.0p.inside.Emu.le.1600.gt.1150                                                        72568.7         0.022  0.011
+11      2     numuCC.0p.inside.Emu.gt.1600                                                                145137          0.022  0.011
+12      2     numuCC.Np.inside.Emu.le.200                                                                 15213.6         0.022  0.011
+13      2     numuCC.Np.inside.Emu.le.250.gt.200                                                          8063.19         0.022  0.011
+14      2     numuCC.Np.inside.Emu.le.300.gt.250                                                          8063.19         0.022  0.011
+15      2     numuCC.Np.inside.Emu.le.350.gt.300                                                          8063.19         0.022  0.011
+16      2     numuCC.Np.inside.Emu.le.450.gt.350                                                          16126.4         0.022  0.011
+17      2     numuCC.Np.inside.Emu.le.550.gt.450                                                          16126.4         0.022  0.011
+18      2     numuCC.Np.inside.Emu.le.700.gt.550                                                          24189.6         0.022  0.011
+19      2     numuCC.Np.inside.Emu.le.900.gt.700                                                          32252.8         0.022  0.011
+20      2     numuCC.Np.inside.Emu.le.1150.gt.900                                                         40316           0.022  0.011
+21      2     numuCC.Np.inside.Emu.le.1600.gt.1150                                                        72568.7         0.022  0.011
+22      2     numuCC.Np.inside.Emu.gt.1600                                                                145137          0.022  0.011
+-1      -1    End
+#bin    #cut_file  #cut  #flux_constant  #pot_err  #target_err

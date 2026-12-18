@@ -1,0 +1,15 @@
+1       10    numuCC.0p.inside                                                                            161264          0.022  0.011
+2       10    numuCC.Np.inside.costhetap.le.-0.5                                                          80631.9         0.022  0.011
+3       10    numuCC.Np.inside.costhetap.le.-0.2.gt.-0.5                                                  48379.1         0.022  0.011
+4       10    numuCC.Np.inside.costhetap.le.0.gt.-0.2                                                     32252.8         0.022  0.011
+5       10    numuCC.Np.inside.costhetap.le.0.15.gt.0                                                     24189.6         0.022  0.011
+6       10    numuCC.Np.inside.costhetap.le.0.3.gt.0.15                                                   24189.6         0.022  0.011
+7       10    numuCC.Np.inside.costhetap.le.0.4.gt.0.3                                                    16126.4         0.022  0.011
+8       10    numuCC.Np.inside.costhetap.le.0.5.gt.0.4                                                    16126.4         0.022  0.011
+9       10    numuCC.Np.inside.costhetap.le.0.6.gt.0.5                                                    16126.4         0.022  0.011
+10      10    numuCC.Np.inside.costhetap.le.0.7.gt.0.6                                                    16126.4         0.022  0.011
+11      10    numuCC.Np.inside.costhetap.le.0.8.gt.0.7                                                    16126.4         0.022  0.011
+12      10    numuCC.Np.inside.costhetap.le.0.9.gt.0.8                                                    16126.4         0.022  0.011
+13      10    numuCC.Np.inside.costhetap.gt.0.9                                                           16126.4         0.022  0.011
+-1      -1    End
+#bin    #cut_file  #cut  #flux_constant  #pot_err  #target_err

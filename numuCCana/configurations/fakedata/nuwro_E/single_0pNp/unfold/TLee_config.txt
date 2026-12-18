@@ -1,0 +1,22 @@
+# fakedata single_0pNp, unfold (make_fakedata_configs.py)
+#
+# channels_observation flag_lookelsewhere
+  4 0
+#
+# run index support target xsflux det add mcstat mcstatcor  (no detector / dirt systematics: fake data)
+# single bins: true 0p / Np, one reco bin per channel all channels (loads the response-only covariances for file_collapsed_covariance_matrix.root)
+  1 95000 none 0,2,4,6 1 0 0 1 1
+#
+# flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
+XsFlux 17
+#
+# covariance G + P + M (TLee::extra_cov, part of the flux / XS systematics; Cov on file matrix replace_index label)
+Cov  1  cov_xs.root          frac_cov_xf_mat_17  17  XS
+Cov  1  cov_rw_pke.root      frac_cov_xf_mat_18  0   Proton_KE_uncor
+Cov  1  cov_rw_cor_pke.root  frac_cov_xf_mat_19  0   Proton_KE_cor
+Cov  1  cov_rw_muon.root     frac_cov_xf_mat_18  0   Muon_cos_Emu_uncor
+Cov  1  cov_rw_cor_muon.root frac_cov_xf_mat_19  0   Muon_cos_Emu_cor
+Cov  1  cov_xs_20.root       frac_cov_xf_mat_20  0   GiBUU_unisim
+Cov  1  cov_rw_eavail.root  frac_cov_xf_mat_18  0   Eavail_uncor
+Cov  1  cov_rw_cor_eavail.root  frac_cov_xf_mat_19  0   Eavail_cor
+End

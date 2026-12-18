@@ -1,0 +1,65 @@
+# fakedata ptmu_1d, val (make_fakedata_configs.py)
+#
+# channels_observation flag_lookelsewhere
+  8 0
+#
+# run index support target xsflux det add mcstat mcstatcor  (no detector / dirt systematics: fake data)
+# muon pT Np
+  1 90300 none 0-30 1 0 0 1 1
+# muon pT PorLNp
+  1 90301 none 31-51 1 0 0 1 1
+# muon pT Trk0p
+  1 90302 none 52-67 1 0 0 1 1
+# muon pT G0p
+  1 90303 none 68-98 1 0 0 1 1
+# muon pT all channels
+  1 90304 none 0-98 1 0 0 1 1
+# muon pT Np LFC only
+  1 90305 none 0-17 1 0 0 1 1
+# muon pT PorLNp LFC only
+  1 90306 none 31-42 1 0 0 1 1
+# muon pT Trk0p LFC only
+  1 90307 none 52-58 1 0 0 1 1
+# muon pT G0p LFC only
+  1 90308 none 68-85 1 0 0 1 1
+# muon pT all channels LFC only
+  1 90309 none 0-17,31-42,52-58,68-85 1 0 0 1 1
+# muon pT Np LPC only
+  1 90310 none 18-30 1 0 0 1 1
+# muon pT PorLNp LPC only
+  1 90311 none 43-51 1 0 0 1 1
+# muon pT Trk0p LPC only
+  1 90312 none 59-67 1 0 0 1 1
+# muon pT G0p LPC only
+  1 90313 none 86-98 1 0 0 1 1
+# muon pT all channels LPC only
+  1 90314 none 18-30,43-51,59-67,86-98 1 0 0 1 1
+# muon pT LPC constrained by LFC, all channels
+  1 90315 0-17,31-42,52-58,68-85 18-30,43-51,59-67,86-98 1 0 0 1 1
+# muon pT LPC constrained by LFC, Np
+  1 90316 0-17,31-42,52-58,68-85 18-30 1 0 0 1 1
+# muon pT LPC constrained by LFC, PorLNp
+  1 90317 0-17,31-42,52-58,68-85 43-51 1 0 0 1 1
+# muon pT LPC constrained by LFC, Trk0p
+  1 90318 0-17,31-42,52-58,68-85 59-67 1 0 0 1 1
+# muon pT LPC constrained by LFC, G0p
+  1 90319 0-17,31-42,52-58,68-85 86-98 1 0 0 1 1
+# muon pT 0p channels (Trk0p + G0p) constrained by Np + PorLNp
+  1 90320 0-51 52-98 1 0 0 1 1
+# muon pT Trk0p constrained by Np + PorLNp
+  1 90321 0-51 52-67 1 0 0 1 1
+# muon pT G0p constrained by Np + PorLNp
+  1 90322 0-51 68-98 1 0 0 1 1
+#
+# flux / XS files: the GENIE XS knobs only (cov_17), as the studies (no flux or reinteraction uncertainty)
+XsFlux 17
+#
+# covariance G + P + M (TLee::extra_cov, part of the flux / XS systematics; Cov on file matrix replace_index label)
+Cov  1  cov_18_pke.root   frac_cov_xf_mat_18  0  Proton_KE_uncor
+Cov  1  cov_19_pke.root   frac_cov_xf_mat_19  0  Proton_KE_cor
+Cov  1  cov_18_muon.root  frac_cov_xf_mat_18  0  Muon_cos_Emu_uncor
+Cov  1  cov_19_muon.root  frac_cov_xf_mat_19  0  Muon_cos_Emu_cor
+Cov  1  cov_20.root       frac_cov_xf_mat_20  0  GiBUU_unisim
+Cov  1  cov_18_eavail.root  frac_cov_xf_mat_18  0  Eavail_uncor
+Cov  1  cov_19_eavail.root  frac_cov_xf_mat_19  0  Eavail_cor
+End

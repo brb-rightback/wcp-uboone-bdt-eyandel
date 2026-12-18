@@ -31,6 +31,7 @@
 #include <algorithm>
 
 #include "WCPLEEANA/cmd_options.h"
+#include "WCPLEEANA/blockwise_tools.h"
 
 #include "TROOT.h"
 #include "TMath.h"
@@ -44,67 +45,7 @@
 
 using namespace std;
 
-void histo_to_matrix(const TH2D* histo, TMatrixD& mat)
-{
-  for (Int_t i=0; i<histo->GetNbinsX(); i++){
-    for (Int_t j=0; j<histo->GetNbinsY(); j++){
-      mat(i, j) = histo->GetBinContent(i+1, j+1);
-    }
-  }
-}
-
-// chi2 = d^T V^-1 d of the bins idx (pseudo-inverse: singular values below 1e-12 of the largest dropped)
-double chi2(const TVectorD& d, const TMatrixD& V, const std::vector<int>& idx){
-  int n = idx.size();
-  if (n == 0) return 0;
-  TMatrixD Vs(n, n);
-  TVectorD ds(n);
-  for (int i=0;i!=n;i++){
-    ds(i) = d(idx.at(i));
-    for (int j=0;j!=n;j++) Vs(i,j) = V(idx.at(i), idx.at(j));
-  }
-  TDecompSVD svd(Vs);
-  TMatrixD U = svd.GetU();
-  TMatrixD Vv = svd.GetV();
-  TVectorD sig = svd.GetSig();
-  double smax = sig.GetNrows() ? sig(0) : 0;
-  double val = 0;
-  for (int k=0;k!=sig.GetNrows();k++){
-    if (sig(k) <= 1e-12*smax) continue;
-    double a = 0, b = 0;
-    for (int i=0;i!=n;i++){
-      a += U(i,k) * ds(i);
-      b += Vv(i,k) * ds(i);
-    }
-    val += a*b/sig(k);
-  }
-  return val;
-}
-
-// the truth bin names of an xs_real_bin.txt (bin, cut_file, name, constant, pot_err, target_err; ends with -1)
-std::vector<TString> read_bin_names(TString filename){
-  std::vector<TString> names;
-  std::ifstream infile(filename);
-  std::string line;
-  while(std::getline(infile, line)){
-    std::istringstream ss(line);
-    std::vector<std::string> t;
-    std::string tok;
-    while(ss >> tok) t.push_back(tok);
-    if (t.size() < 3 || t[0][0] == '#') continue;
-    if (t[0] == "-1") break;
-    names.push_back(t[2].c_str());
-  }
-  return names;
-}
-
-// the group of a bin name: the token after "numuCC." (0p, Np, 1p, ...), else "all"
-TString bin_group(TString name){
-  if (!name.BeginsWith("numuCC.")) return "all";
-  TString rest = name(7, name.Length());
-  Ssiz_t pos = rest.Index(".");
-  return pos == kNPOS ? rest : TString(rest(0, pos));
-}
+using namespace blockwise;   // read_input_list, chi2, histo_to_matrix, read_bin_names, bin_group
 
 int main( int argc, char** argv )
 {
@@ -129,25 +70,17 @@ int main( int argc, char** argv )
 
   TString wiener_filename = "";
   std::vector<TString> output_files, real_bin_files, truth_files;
-  std::ifstream infile(input_filename);
-  if (!infile.good()){
-    std::cout << "ERROR: cannot read " << input_filename << std::endl;
-    return 1;
-  }
-  std::string line;
-  while(std::getline(infile, line)){
-    std::istringstream ss(line);
-    std::vector<std::string> t;
-    std::string tok;
-    while(ss >> tok) t.push_back(tok);
-    if (t.empty() || t[0][0] == '#') continue;
+  std::vector<std::vector<std::string> > input_lines;
+  if (!read_input_list(input_filename, input_lines)) return 1;
+  for (size_t l=0; l!=input_lines.size(); l++){
+    const std::vector<std::string>& t = input_lines.at(l);
     if (t[0] == "full" && t.size() == 2) wiener_filename = t[1];
     else if (t[0] == "meas" && (t.size() == 3 || t.size() == 4)){
       output_files.push_back(t[1]);
       real_bin_files.push_back(t[2]);
       truth_files.push_back(t.size() == 4 ? t[3] : "");
     }else{
-      std::cout << "ERROR: cannot read the line \"" << line << "\" of " << input_filename << std::endl;
+      std::cout << "ERROR: cannot read the line \"" << join_tokens(t) << "\" of " << input_filename << std::endl;
       return 1;
     }
   }
